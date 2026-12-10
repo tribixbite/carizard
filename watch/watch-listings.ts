@@ -242,7 +242,16 @@ const CARS_SEARCHES: CarsSearch[] = [
 /** Carvana colour facets worth fetching; "Gray" is kept for Heavy Metal / Predawn Gray Toyotas. */
 const CARVANA_COLORS = ["Blue", "Silver", "Green", "Red", "Brown", "Gray", "Orange", "Purple"];
 
-interface CarvanaSearch { id: string; filters: Record<string, unknown> }
+interface CarvanaSearch {
+  id: string;
+  filters: Record<string, unknown>;
+  /**
+   * Colours (as listings name them, lower case) taken out of `filters` after the search had listed
+   * cars in them. Those cars end as untracked rather than sold (searchCovers). Explicit, because
+   * a colour facet's results don't all carry that colour: "Green" returns black and red Siennas.
+   */
+  dropped?: string[];
+}
 const CARVANA_SEARCHES: CarvanaSearch[] = [
   {
     id: "cv-toyota",
@@ -298,6 +307,7 @@ const CARVANA_SEARCHES: CarvanaSearch[] = [
       year: { min: 2021 },
       price: { max: CAP_ALL_IN },
     },
+    dropped: ["gray"],
   },
   {
     id: "cv-ascent",
@@ -309,6 +319,16 @@ const CARVANA_SEARCHES: CarvanaSearch[] = [
     },
   },
 ];
+
+/**
+ * Whether a search still takes in a listing; inventory.ts ends a car none of its searches covers
+ * as untracked rather than sold. Only a Carvana search's `dropped` colours are excluded: dropping
+ * "Gray" from cv-rav4 (2026-12-10) otherwise turned 79 listed gray RAV4s into sales.
+ */
+export function searchCovers(key: string, l: Pick<Listing, "colorGeneric">): boolean {
+  const dropped = CARVANA_SEARCHES.find((s) => s.id === key)?.dropped ?? [];
+  return !dropped.includes(l.colorGeneric.toLowerCase());
+}
 
 // ---------------------------------------------------------------- types
 
@@ -1498,7 +1518,7 @@ async function main(): Promise<void> {
 
   // A listing counts as missing only when every search that has listed it ran completely; failed,
   // capped, skipped (--only, Edmunds off-cycle) searches leave it as it was.
-  const ch = reconcile(inv, [...best.values()], (key) => okSearches.has(key), judge, now);
+  const ch = reconcile(inv, [...best.values()], (key) => okSearches.has(key), judge, now, searchCovers);
   // A search's first successful run only builds its baseline: cars that only it returned aren't announced.
   const firstTime = new Set([...okSearches].filter((k) => !inv.health?.[k]?.lastOk));
   const quiet = (vin: string): boolean => (best.get(vin)?.keys ?? []).every((k) => firstTime.has(k));
@@ -1526,7 +1546,7 @@ async function main(): Promise<void> {
 
   const counts = Object.values(inv.items).reduce((m, it) => m.set(it.status, (m.get(it.status) ?? 0) + 1), new Map<string, number>());
   const bySource = seen.reduce((m, l) => m.set(l.searchId, (m.get(l.searchId) ?? 0) + 1), new Map<string, number>());
-  log(`seen ${seen.length} (${best.size} VINs), matches ${matches.length}, new ${ch.newMatches.size}, drops ${ch.drops.size}, gone ${ch.gone.length}, back ${ch.back.size}, pending ${pending.length}, `
+  log(`seen ${seen.length} (${best.size} VINs), matches ${matches.length}, new ${ch.newMatches.size}, drops ${ch.drops.size}, gone ${ch.gone.length}, untracked ${ch.untracked}, back ${ch.back.size}, pending ${pending.length}, `
     + `green listed ${greenNew.length} sold ${greenSold.length}, inventory ${JSON.stringify(Object.fromEntries(counts))}, `
     + `by search ${JSON.stringify(Object.fromEntries(bySource))}, errors [${errors.join(",")}]; rejected ${JSON.stringify(Object.fromEntries(rejected))}`);
 
@@ -1628,7 +1648,7 @@ function pageRows(inv: Inventory): PageRow[] {
     const standard = sienna ? equipmentOf(l).standard : [];
     return {
       vin: it.vin, status: it.status, pending: l.pending,
-      firstSeen: it.firstSeen, firstMatched: it.firstMatched ?? null, lastSeen: it.lastSeen, goneAt: it.goneAt ?? null,
+      firstSeen: it.firstSeen, firstMatched: it.firstMatched ?? null, lastSeen: it.lastSeen, goneAt: it.goneAt ?? null, untracked: it.untracked ?? false,
       prices: it.prices, ok: it.verdict.ok, reason: it.verdict.reason, family: it.verdict.family ?? familyOf(l), seating: it.verdict.seating,
       notes: [it.verdict.colorNote, it.verdict.trimNote, l.trimSource && l.trimSource !== "listing" ? `trim from ${l.trimSource}` : "",
         l.alsoOn?.length ? `also on ${l.alsoOn.join(", ")}` : "", historyText(l),

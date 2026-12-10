@@ -24,9 +24,9 @@ let dir = "";
 afterEach(() => { if (dir) rmSync(dir, { recursive: true, force: true }); dir = ""; });
 
 /** Run reconcile + recordHistory for one watcher run that saw `ls`. */
-function run(inv: Inventory, db: string, ls: Listing[]): string {
+function run(inv: Inventory, db: string, ls: Listing[], covers?: (key: string, l: Listing) => boolean): string {
   const at = t();
-  reconcile(inv, ls.map((l) => ({ l, v: ok })), () => true, () => ok, at);
+  reconcile(inv, ls.map((l) => ({ l, v: ok })), () => true, () => ok, at, covers);
   const summary: RunSummary = { at, seen: ls.length, vins: ls.length, ok: [KEY], errors: [], bySource: {} };
   recordHistory(db, inv, summary, rules);
   return at;
@@ -67,6 +67,17 @@ describe("recordHistory", () => {
     run(inv, db, [listing("A", 29_000)]);
     expect(d.query("SELECT COUNT(*) AS n FROM episodes WHERE ended_at IS NULL").get()).toEqual({ n: 1 });
     expect(d.query("SELECT COUNT(*) AS n FROM episodes").get()).toEqual({ n: 2 });
+    d.close();
+  });
+
+  test("a car no search covers any more ends as untracked, not sold", () => {
+    dir = mkdtempSync(join(tmpdir(), "hist-"));
+    const db = join(dir, "h.db"), inv = emptyInventory();
+    run(inv, db, [listing("A", 30_000), listing("U", 30_000)]);
+    run(inv, db, [listing("A", 30_000)], (_k, l) => l.vin !== "U");
+    const d = new Database(db);
+    expect(d.query("SELECT ended_at IS NOT NULL AS ended, end_reason FROM episodes WHERE vin = 'U'").get()).toEqual({ ended: 1, end_reason: "untracked" });
+    expect(loadRows(d).find((r) => r.vin === "U")?.status).toBe("untracked");
     d.close();
   });
 });

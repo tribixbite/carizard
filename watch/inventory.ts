@@ -9,6 +9,8 @@
  *             cars.com result sets vary run to run, so one absence is not a sale, and a car also
  *             on Edmunds (every 3 h) isn't counted missing by the hourly runs that skip Edmunds.
  *  - gone:    absent GONE_AFTER_MISSES successful runs in a row; pruned after PRUNE_GONE_DAYS.
+ *             Also, with `untracked` set, a car that no search covers any more (its filters were
+ *             narrowed, e.g. a colour dropped): it wasn't sold, so it isn't counted as a sale.
  * A VIN only counts as "new" the first time it ever passes the criteria, so a listing that drops
  * out of one scrape and comes back is not re-announced.
  */
@@ -37,6 +39,8 @@ export interface InvItem {
   /** Consecutive successful runs of its search that did not return it. */
   missedRuns: number;
   goneAt?: string;
+  /** Gone because no search covers it any more, not because it left the market. */
+  untracked?: boolean;
   listing: Listing;
   verdict: Verdict;
   /** One point per price change, oldest first. */
@@ -88,6 +92,8 @@ export interface Changes {
   seenNew: Set<string>;
   /** Every item that reached "gone" this run, match or not (the green tracker's sales). */
   goneAll: InvItem[];
+  /** Items ended this run because no search covers them any more (not sales). */
+  untracked: number;
 }
 
 /** The key a search reports in its ok/error lists for a listing: "searchId@origin", or "searchId". */
@@ -144,6 +150,8 @@ export function saveInventory(path: string, inv: Inventory): void {
  * @param searchOk Whether a search key ran completely this run. A listing counts as missing only
  *                 when every search that has listed it recently did; otherwise it is left as is.
  * @param judge    Re-judges unseen items so criteria changes apply to the whole inventory.
+ * @param covers   Whether a search's current filters still take in a listing. An unseen car that
+ *                 none of its searches covers is ended as untracked at once, without a sale.
  */
 export function reconcile(
   inv: Inventory,
@@ -151,9 +159,10 @@ export function reconcile(
   searchOk: (key: string) => boolean,
   judge: (l: Listing) => Verdict,
   now: string,
+  covers: (key: string, l: Listing) => boolean = () => true,
 ): Changes {
   const firstRun = inv.lastRun === null;
-  const changes: Changes = { newMatches: new Set(), drops: new Map(), gone: [], back: new Set(), seenNew: new Set(), goneAll: [] };
+  const changes: Changes = { newMatches: new Set(), drops: new Map(), gone: [], back: new Set(), seenNew: new Set(), goneAll: [], untracked: 0 };
   const seenVins = new Set<string>();
 
   for (const { l, v, keys } of seen) {
@@ -179,6 +188,7 @@ export function reconcile(
       }
       Object.assign(it, { lastSeen: now, status: "active" as Status, missedRuns: 0, listing: l, verdict: v });
       delete it.goneAt;
+      delete it.untracked;
     }
     it.seenBy ??= {};
     for (const k of keys ?? [searchKey(l)]) it.seenBy[k] = now;
@@ -196,7 +206,13 @@ export function reconcile(
       if (Date.parse(it.goneAt ?? it.lastSeen) < pruneBefore) delete inv.items[vin];
       continue;
     }
-    if (!vouchers(it).every(searchOk)) continue;
+    const keys = vouchers(it).filter((k) => covers(k, it.listing));
+    if (!keys.length) {
+      Object.assign(it, { status: "gone" as Status, goneAt: now, untracked: true });
+      changes.untracked++;
+      continue;
+    }
+    if (!keys.every(searchOk)) continue;
     it.missedRuns++;
     if (it.missedRuns >= GONE_AFTER_MISSES) {
       it.status = "gone";

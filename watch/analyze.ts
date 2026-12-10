@@ -17,7 +17,8 @@ import { canonicalPaint } from "./paints.ts";
 
 /** One episode joined with its vehicle, as exported. */
 export interface HistRow {
-  id: number; vin: string; status: "listed" | "sold"; year: number; make: string; model: string; family: string | null;
+  /** "untracked": ended because no search covers it any more; neither listed nor sold. */
+  id: number; vin: string; status: "listed" | "sold" | "untracked"; year: number; make: string; model: string; family: string | null;
   trim: string; trim_group: string; drivetrain: string | null; awd: number | null; paint: string | null; color_generic: string;
   green: number; paint_name: string | null; paint_family: string | null; msrp_new: number | null; msrp_build: number | null;
   packages: string | null; seats: number | null; is_new: number | null; interior: string | null; cpo: number | null; toyota_cpo: number | null; no_accidents: number | null;
@@ -25,7 +26,7 @@ export interface HistRow {
   ever_matched: number; reject_reason: string | null; source: string; sources: string; seller: string;
   seller_city: string | null; seller_state: string | null; seller_zip: string | null; distance_mi: number | null;
   ship_from: string | null; ship_price: number | null; url: string; listed_at: string | null; first_seen: string;
-  last_seen: string; ended_at: string | null; censored: number; first_price: number; last_price: number;
+  last_seen: string; ended_at: string | null; end_reason: string | null; censored: number; first_price: number; last_price: number;
   first_all_in: number; last_all_in: number; min_all_in: number; max_all_in: number; first_miles: number; last_miles: number;
   deal_rating: string | null; below_market: number | null; days_listed: number; pending: number;
   /** Earliest asking price recorded on the episode's current source (price cuts compare like with like). */
@@ -55,7 +56,7 @@ export function loadRows(db: Database, now = Date.now()): HistRow[] {
   return raw.map((r) => {
     const end = r.ended_at ? Date.parse(r.ended_at) : Math.min(now, Date.parse(r.last_seen) + STALE_DAYS * DAY);
     return {
-      ...r, status: r.ended_at ? "sold" : "listed", trim_group: trimGroup(r.trim ?? ""),
+      ...r, status: !r.ended_at ? "listed" : r.end_reason === "untracked" ? "untracked" : "sold", trim_group: trimGroup(r.trim ?? ""),
       days_listed: Math.max(0, Math.round((end - Date.parse(r.listed_at ?? r.first_seen)) / DAY)),
     };
   });
@@ -258,8 +259,9 @@ export function report(rows: HistRow[], meta: { since: string | null; runs: numb
   if (!pm) out.push("Not enough data yet for the price model.", "");
   else {
     const { model, sample } = pm;
-    const sold = sample.filter((r) => r.status === "sold").length;
-    out.push(`Linear model over ${model.n} Siennas, one per VIN (${model.n - sold} listed now, ${sold} sold; R² ${model.r2.toFixed(2)}). Price is the asking price with dealer fees (stated or the $314 Michigan estimate), shipping removed. Each line is the dollar difference against a ${pm.base} FWD XLE at a cars.com dealer, with a 95% range from robust (HC3) errors.`, "",
+    const sold = sample.filter((r) => r.status === "sold").length, listed = sample.filter((r) => r.status === "listed").length;
+    const dropped = model.n - sold - listed;
+    out.push(`Linear model over ${model.n} Siennas, one per VIN (${listed} listed now, ${sold} sold${dropped ? `, ${dropped} no longer searched` : ""}; R² ${model.r2.toFixed(2)}). Price is the asking price with dealer fees (stated or the $314 Michigan estimate), shipping removed. Each line is the dollar difference against a ${pm.base} FWD XLE at a cars.com dealer, with a 95% range from robust (HC3) errors.`, "",
       ...table(["Term", "Effect", "95% range"], model.names.map((nm, i) => [nm, usd(model.coef[i]), `${usd(model.coef[i] - 1.96 * model.se[i])} to ${usd(model.coef[i] + 1.96 * model.se[i])}`])),
       "");
     // Colour premiums from the AWD-only fit: the buyer's market, and green is sampled nationwide.

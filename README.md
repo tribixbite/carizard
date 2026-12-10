@@ -162,6 +162,7 @@ An hourly used-car listings watcher for 3-row AWD hybrids (mainly the 2021+ Toyo
     - RAV4s that fail another rule stay under "Rejected only" / "All tracked".
     - Gas RAV4s aren't tracked.
     - Carvana's RAV4 search leaves out gray (from 2026-12-10): with gray it ran to 8 pages, past the 6-page cap, and the colour rule rejects grays anyway.
+    - A colour taken out of a Carvana search is listed in that search's `dropped`. Its cars then end as "no longer searched" (`untracked`; `end_reason = 'untracked'` in history.db) instead of counting as sales. The 79 gray RAV4s marked gone at 21:07Z on 2026-12-10, before this existed, were corrected by hand. It isn't inferred from the filter, because Carvana's "Green" results include cars it labels black, silver and red.
     - analysis.md's "RAV4 Hybrid and Prime for comparison": AWD asking prices by year and grade, used and new (any colour, as the market sample), then the used ones that pass every other rule, cheapest first.
     - Safety: IIHS gave the 2021 RAV4 Prime a TSP (specific headlights) and the 2022–24 RAV4 a TSP. 2025–26 awards and NHTSA ratings weren't checked.
     - Highlanders stay hybrid-only (the buyer's call, 2026-12-09).
@@ -270,6 +271,7 @@ An hourly used-car listings watcher for 3-row AWD hybrids (mainly the 2021+ Toyo
 - Seating for Highlander, Grand Highlander and Ascent listings without a "7-Passenger" label shows as "check seating".
 - Carvana's "Gray" Toyotas are kept but flagged, since Carvana doesn't name the shade.
 - A failed search leaves its listings as they were instead of counting them as missing.
+- Narrowing a search's filters makes the cars it no longer covers look sold, unless the change is declared (Carvana colours via `dropped`). Nothing else is detected automatically.
 - A sold car is announced up to about 3 hours late, the price of not reporting scrape gaps as sales. A car that was also on Edmunds waits for 3 Edmunds runs, about 9 hours.
 - CarMax distances are from its Kentwood store, and every other CarMax store counts as a transfer, including those near Detroit. Their fee to Kentwood is added even though the car could be picked up there.
 - A cars.com history flag of "no" can mean the report says so or the report is missing.

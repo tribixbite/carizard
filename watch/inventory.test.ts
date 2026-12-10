@@ -139,6 +139,20 @@ describe("missing needs every search that listed the car", () => {
     expect(last.goneAll.map((it) => it.vin)).toEqual(["R"]);
     expect(last.gone).toHaveLength(0); // never a match, so not a "sold" match
   });
+
+  test("a car its searches no longer cover is ended as untracked, not sold, and revives if seen", () => {
+    const gray = listing("G", 30_000, { searchId: "cv-rav4", origin: null, colorGeneric: "gray" });
+    const inv = seeded(gray, listing("A", 30_000));
+    const noGray = (k: string, l: Listing): boolean => !(k === "cv-rav4" && l.colorGeneric === "gray");
+    const ch = reconcile(inv, [{ l: listing("A", 30_000), v: ok }], allOk, judgeOk, t(), noGray);
+    expect(inv.items.G).toMatchObject({ status: "gone", untracked: true });
+    expect(ch.untracked).toBe(1);
+    expect(ch.goneAll).toHaveLength(0);
+    expect(ch.gone).toHaveLength(0);
+    reconcile(inv, [{ l: gray, v: ok }], allOk, judgeOk, t(), noGray);
+    expect(inv.items.G.status).toBe("active");
+    expect(inv.items.G.untracked).toBeUndefined();
+  });
 });
 
 describe("updateHealth", () => {

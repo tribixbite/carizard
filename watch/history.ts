@@ -6,6 +6,7 @@
  *                  CPO and history flags, the criteria verdict) and first/last sighting.
  *  - episodes:     one row per time on the market: from first sighting to the run in which the
  *                  inventory declared it gone (sold or delisted; `ended_at` is its last sighting).
+ *                  `end_reason` 'untracked' = no search covers it any more, so not a sale.
  *                  A car back within RELIST_GAP_DAYS reopens its episode; later, it's a relisting.
  *                  `censored` = probably already listed when first seen, so days listed is a floor:
  *                  first seen in a baseline run (the inventory's first, or only by a search on its
@@ -82,7 +83,7 @@ const hours = (a: string, b: string): number => (Date.parse(b) - Date.parse(a)) 
 const ADDED_COLUMNS: [table: string, column: string, type: string][] = [
   ["vehicles", "paint_name", "TEXT"], ["vehicles", "paint_family", "TEXT"],
   ["vehicles", "msrp_new", "INTEGER"], ["vehicles", "msrp_build", "INTEGER"], ["vehicles", "packages", "TEXT"], ["vehicles", "seats", "INTEGER"],
-  ["vehicles", "is_new", "INTEGER"],
+  ["vehicles", "is_new", "INTEGER"], ["episodes", "end_reason", "TEXT"],
 ];
 
 export function openHistory(path: string): Database {
@@ -135,12 +136,13 @@ function syncAll(db: Database, inv: Inventory, run: RunSummary, rules: HistoryRu
       updateEpisode(db, ep.id, it);
       if (seenNow) stats.observations += observe(db, it, false);
       if (it.status === "gone") {
-        db.query("UPDATE episodes SET ended_at = ?, end_detected = ? WHERE id = ?").run(it.lastSeen, it.goneAt ?? run.at, ep.id);
+        db.query("UPDATE episodes SET ended_at = ?, end_detected = ?, end_reason = ? WHERE id = ?")
+          .run(it.lastSeen, it.goneAt ?? run.at, it.untracked ? "untracked" : null, ep.id);
         stats.episodesClosed++;
       }
     } else if (it.status !== "gone" && it.lastSeen > ep.ended_at) {
       if (hours(ep.ended_at, it.lastSeen) <= RELIST_GAP_DAYS * 24) {
-        db.query("UPDATE episodes SET ended_at = NULL, end_detected = NULL WHERE id = ?").run(ep.id);
+        db.query("UPDATE episodes SET ended_at = NULL, end_detected = NULL, end_reason = NULL WHERE id = ?").run(ep.id);
         updateEpisode(db, ep.id, it);
         stats.episodesReopened++;
       } else {

@@ -8,6 +8,8 @@
 export interface PageRow {
   vin: string; status: "active" | "missing" | "gone"; pending: boolean;
   firstSeen: string; firstMatched: string | null; lastSeen: string; goneAt: string | null;
+  /** Gone because no search covers it any more (not sold). Optional: older pages lack it. */
+  untracked?: boolean;
   prices: { t: string; allIn: number }[];
   ok: boolean; reason: string; family: string | null; seating: string; notes: string[];
   year: number; make: string; model: string; trim: string; paint: string;
@@ -224,7 +226,10 @@ function badges(r: PageRow): string {
   const d = dropOf(r);
   if (d >= 500) b.push(`<span class="b drop">−${usd(d)}</span>`);
   if (r.status === "missing") b.push(`<span class="b warn" title="Not in the last search results; marked gone after 3 misses">missing</span>`);
-  if (r.status === "gone") b.push(`<span class="b gone">gone ${r.goneAt ? ago(r.goneAt) : ""}</span>`);
+  if (r.status === "gone") {
+    b.push(r.untracked ? `<span class="b gone" title="No search covers it any more; not counted as sold">no longer searched</span>`
+      : `<span class="b gone">gone ${r.goneAt ? ago(r.goneAt) : ""}</span>`);
+  }
   if (r.pending) b.push(`<span class="b warn">purchase pending</span>`);
   if (!r.ok) b.push(`<span class="b rej">${esc(r.reason)}</span>`);
   return b.join("");

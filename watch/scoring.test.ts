@@ -1,6 +1,6 @@
 /** The buyer's rules and the Sienna value score (watch-listings.ts). Dates are fixed for repeatability. */
 import { describe, expect, test } from "bun:test";
-import { applyBuild, buildSeatMaterial, historyPenalty, trimCreditGrade, isNewCar, judge, resaleDiscount, mergeHistory, mergeSightings, siennaValue, warrantyUse, type Listing } from "./watch-listings.ts";
+import { applyBuild, buildSeatMaterial, searchCovers, historyPenalty, trimCreditGrade, isNewCar, judge, resaleDiscount, mergeHistory, mergeSightings, siennaValue, warrantyUse, type Listing } from "./watch-listings.ts";
 
 const NOW = Date.UTC(2026, 11, 8); // 2026-12-08
 const van = (extra: Partial<Listing> = {}): Listing => ({
@@ -154,5 +154,15 @@ describe("build-record seat material", () => {
     expect(buildSeatMaterial({ options: [opt("Leather Seat Trim"), opt("Leather Seat Material")] })).toBe("leather");
     expect(buildSeatMaterial({ options: [opt("Fabric Seat Trim"), opt("Leather Seat Trim")] })).toBe(null);
     expect(buildSeatMaterial(null)).toBe(null);
+  });
+});
+
+describe("searchCovers", () => {
+  test("only a Carvana search's dropped colours are out of scope", () => {
+    expect(searchCovers("cv-rav4", { colorGeneric: "gray" })).toBe(false);
+    expect(searchCovers("cv-rav4", { colorGeneric: "Silver" })).toBe(true);
+    // The green facet also returns black Siennas; they stay covered.
+    expect(searchCovers("cv-sienna-green", { colorGeneric: "black" })).toBe(true);
+    expect(searchCovers("toyota-sienna@GRR", { colorGeneric: "gray" })).toBe(true);
   });
 });
