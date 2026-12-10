@@ -1,0 +1,3230 @@
+{
+ "meta": {
+  "generated": "2026-12-08",
+  "market": "US",
+  "sources": [
+   "https://engage.toyota.com/static/sourcebooks/2021_sienna_en_SourceBook.pdf (2021-2025; 2026/2027 return 403)",
+   "https://pressroom.toyota.com/2021-toyota-sienna-hits-dealerships-this-november/",
+   "https://pressroom.toyota.com/2022-toyota-sienna-expands-adventure-possibilities-with-new-woodland-edition/",
+   "https://pressroom.toyota.com/toyota-marks-25th-anniversary-of-sienna-with-special-limited-edition/",
+   "https://pressroom.toyota.com/seize-the-day-in-style-with-the-2024-toyota-sienna/",
+   "https://pressroom.toyota.com/toyota-sienna-adds-new-seat-reminder-tech-and-interior-updates-for-2025/",
+   "https://pressroom.toyota.com/2026-toyota-sienna-packs-in-more-standard-features/",
+   "https://pressroom.toyota.com/toyota-enhances-the-2027-sienna-with-comprehensive-powertrain-and-safety-upgrades/",
+   "https://pressroom.toyota.com/toyota-full-line-pricing/ (price lists)",
+   "https://www.toyota.com/content/dam/toyota/brochures/pdf/{2021..2024}/sienna_ebrochure.pdf, .../2026/sienna_brochure.pdf",
+   "https://importarchive.com/toyota/sienna/2021- (paint codes)",
+   "https://www.toyota.com/sienna/features/ (2027)"
+  ],
+  "caveats": "Standard-equipment lists are buyer-relevant summaries, not complete. Paint grade lists for 2021-2025 come from SourceBook colour matrices. For 2026-2027 they are null unless a press release states them."
+ },
+ "paints": [
+  {
+   "name": "Super White",
+   "code": "040",
+   "family": "white",
+   "years": [
+    2021
+   ],
+   "trims": [
+    "LE",
+    "XSE"
+   ],
+   "trimsByYear": {
+    "2021": [
+     "LE",
+     "XSE"
+    ]
+   },
+   "extraCostUsd": null,
+   "notes": "2021 name for code 040. Same paint as 2022 'White' and 2023+ 'Ice Cap'. Never offered on XLE/Limited/Platinum, which get the pearl white instead."
+  },
+  {
+   "name": "White",
+   "code": "040",
+   "family": "white",
+   "years": [
+    2022
+   ],
+   "trims": [
+    "LE",
+    "XSE"
+   ],
+   "trimsByYear": {
+    "2022": [
+     "LE",
+     "XSE"
+    ]
+   },
+   "extraCostUsd": null,
+   "notes": "2022 name for code 040 (2022 brochure and SourceBook). Same paint as Super White / Ice Cap."
+  },
+  {
+   "name": "Ice Cap",
+   "code": "040",
+   "family": "white",
+   "years": [
+    2023,
+    2024,
+    2025,
+    2026,
+    2027
+   ],
+   "trims": [
+    "LE",
+    "XSE",
+    "Woodland Edition"
+   ],
+   "trimsByYear": {
+    "2023": [
+     "LE",
+     "XSE"
+    ],
+    "2024": [
+     "LE",
+     "XSE"
+    ],
+    "2025": [
+     "LE",
+     "XSE"
+    ],
+    "2026": null,
+    "2027": null
+   },
+   "extraCostUsd": null,
+   "notes": "2023+ name for code 040 (renamed from Super White/White; ImportArchive calls it 'White-Ice Cap'). LE/XSE only 2023-25; added to Woodland for 2026 (press release). 2026/2027 grade list not published by Toyota in a form I could read: null. Woodland added for 2026. Grades for [2026, 2027] are null (not published or not readable)."
+  },
+  {
+   "name": "Blizzard Pearl",
+   "code": "070",
+   "family": "white",
+   "years": [
+    2021
+   ],
+   "trims": [
+    "XLE",
+    "Limited",
+    "Platinum"
+   ],
+   "trimsByYear": {
+    "2021": [
+     "XLE",
+     "Limited",
+     "Platinum"
+    ]
+   },
+   "extraCostUsd": 425,
+   "notes": "2021 only, extra-cost ($425 per Toyota special-colour pricing 2021-24; the 2021 SourceBook does not print the amount itself). Replaced by Wind Chill Pearl for 2022 (2022 press release). The 2022 eBrochure still printed Blizzard Pearl, but the 2022 SourceBook and press release show Wind Chill Pearl."
+  },
+  {
+   "name": "Wind Chill Pearl",
+   "code": "089",
+   "family": "white",
+   "years": [
+    2022,
+    2023,
+    2024,
+    2025,
+    2026,
+    2027
+   ],
+   "trims": [
+    "XLE",
+    "25th Anniversary Edition",
+    "Limited",
+    "Platinum"
+   ],
+   "trimsByYear": {
+    "2022": [
+     "XLE",
+     "Limited",
+     "Platinum"
+    ],
+    "2023": [
+     "XLE",
+     "25th Anniversary Edition",
+     "Limited",
+     "Platinum"
+    ],
+    "2024": [
+     "XLE",
+     "Limited",
+     "Platinum"
+    ],
+    "2025": [
+     "XLE",
+     "Limited",
+     "Platinum"
+    ],
+    "2026": null,
+    "2027": null
+   },
+   "extraCostUsd": 425,
+   "notes": "Extra-cost: $425 2022-24, $475 2025, $475 2026 (CarGurus listing data, not Toyota). Never offered on LE. 2023 25th Anniversary second colour. 2026/2027 grades unknown (brochure marks it extra-cost). Grades for [2026, 2027] are null (not published or not readable)."
+  },
+  {
+   "name": "Celestial Silver Metallic",
+   "code": "1J9",
+   "family": "silver",
+   "years": [
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+   ],
+   "trims": [
+    "LE",
+    "XLE",
+    "XSE",
+    "25th Anniversary Edition",
+    "Limited",
+    "Platinum"
+   ],
+   "trimsByYear": {
+    "2021": [
+     "LE",
+     "XLE",
+     "XSE",
+     "Limited",
+     "Platinum"
+    ],
+    "2022": [
+     "LE",
+     "XLE",
+     "XSE",
+     "Limited",
+     "Platinum"
+    ],
+    "2023": [
+     "LE",
+     "XLE",
+     "XSE",
+     "25th Anniversary Edition",
+     "Limited",
+     "Platinum"
+    ],
+    "2024": [
+     "LE",
+     "XLE",
+     "XSE",
+     "Limited",
+     "Platinum"
+    ],
+    "2025": [
+     "LE",
+     "XLE",
+     "XSE",
+     "Limited",
+     "Platinum"
+    ]
+   },
+   "extraCostUsd": null,
+   "notes": "2021-2025. Dropped for 2026 (2026 press release). Hero colour of 2023 25th Anniversary Edition. Never on Woodland."
+  },
+  {
+   "name": "Predawn Gray Mica",
+   "code": "1H1",
+   "family": "gray",
+   "years": [
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "trims": [
+    "LE",
+    "XLE",
+    "XSE",
+    "Limited",
+    "Platinum"
+   ],
+   "trimsByYear": {
+    "2021": [
+     "LE",
+     "XLE",
+     "XSE",
+     "Limited",
+     "Platinum"
+    ],
+    "2022": [
+     "LE",
+     "XLE",
+     "XSE",
+     "Limited",
+     "Platinum"
+    ],
+    "2023": [
+     "LE",
+     "XLE",
+     "Limited",
+     "Platinum"
+    ],
+    "2024": [
+     "LE",
+     "XLE",
+     "Limited",
+     "Platinum"
+    ]
+   },
+   "extraCostUsd": null,
+   "notes": "2021-2024. XSE lost it after 2022. ImportArchive lists code 1H1 (some sites list 1H5, which is Cement)."
+  },
+  {
+   "name": "Magnetic Gray Metallic",
+   "code": "1G3",
+   "family": "gray",
+   "years": [
+    2025
+   ],
+   "trims": [
+    "LE",
+    "XLE",
+    "XSE",
+    "Limited",
+    "Platinum"
+   ],
+   "trimsByYear": {
+    "2025": [
+     "LE",
+     "XLE",
+     "XSE",
+     "Limited",
+     "Platinum"
+    ]
+   },
+   "extraCostUsd": null,
+   "notes": "2025 only (2025 press release: new to Platinum, Limited, XSE, XLE, LE). Dropped for 2026."
+  },
+  {
+   "name": "Heavy Metal",
+   "code": "1L5",
+   "family": "gray",
+   "years": [
+    2026,
+    2027
+   ],
+   "trims": [
+    "LE",
+    "XLE",
+    "XSE",
+    "Limited",
+    "Platinum"
+   ],
+   "trimsByYear": {
+    "2026": [
+     "LE",
+     "XLE",
+     "XSE",
+     "Limited",
+     "Platinum"
+    ],
+    "2027": null
+   },
+   "extraCostUsd": 475,
+   "notes": "New for 2026 on LE, XLE, XSE, Limited, Platinum; not Woodland (2026 press release). Extra-cost in 2026 brochure (footnote 70). Price $475 for 2026 from CarGurus, $475 for 2027 from one dealer listing; neither confirmed by Toyota. Code 1L5 per ImportArchive (unconfirmed by Toyota). Continues for 2027; 2027 grades not published. Grades for [2027] are null (not published or not readable)."
+  },
+  {
+   "name": "Storm Cloud",
+   "code": "1L6",
+   "family": "gray",
+   "years": [
+    2027
+   ],
+   "trims": [],
+   "trimsByYear": {
+    "2027": null
+   },
+   "extraCostUsd": null,
+   "notes": "New for 2027 (2027 press release). Code 1L6 per ImportArchive only. Grades not published. Toyota uses the same name on RAV4; I did not verify whether the shade is the same. Grades for [2027] are null (not published or not readable)."
+  },
+  {
+   "name": "Cement",
+   "code": "1H5",
+   "family": "gray",
+   "years": [
+    2022,
+    2023,
+    2024,
+    2025,
+    2026,
+    2027
+   ],
+   "trims": [
+    "XSE",
+    "Woodland Edition"
+   ],
+   "trimsByYear": {
+    "2022": [
+     "Woodland Edition"
+    ],
+    "2023": [
+     "XSE",
+     "Woodland Edition"
+    ],
+    "2024": [
+     "XSE",
+     "Woodland Edition"
+    ],
+    "2025": [
+     "XSE",
+     "Woodland Edition"
+    ],
+    "2026": null,
+    "2027": null
+   },
+   "extraCostUsd": null,
+   "notes": "Flat gray-green-ish 'Cement' (gray family). Woodland-only in 2022. The 2023-2025 SourceBooks also list it on XSE, although the press releases still call it 'exclusive' to Woodland. On Woodland every year 2022-2027. 2026/2027 non-Woodland grades not published. Grades for [2026, 2027] are null (not published or not readable)."
+  },
+  {
+   "name": "Midnight Black Metallic",
+   "code": "218",
+   "family": "black",
+   "years": [
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026,
+    2027
+   ],
+   "trims": [
+    "LE",
+    "XLE",
+    "XSE",
+    "Woodland Edition",
+    "Limited",
+    "Platinum"
+   ],
+   "trimsByYear": {
+    "2021": [
+     "LE",
+     "XLE",
+     "XSE",
+     "Limited",
+     "Platinum"
+    ],
+    "2022": [
+     "LE",
+     "XLE",
+     "XSE",
+     "Woodland Edition",
+     "Limited",
+     "Platinum"
+    ],
+    "2023": [
+     "LE",
+     "XLE",
+     "XSE",
+     "Woodland Edition",
+     "Limited",
+     "Platinum"
+    ],
+    "2024": [
+     "LE",
+     "XLE",
+     "XSE",
+     "Woodland Edition",
+     "Limited",
+     "Platinum"
+    ],
+    "2025": [
+     "LE",
+     "XLE",
+     "XSE",
+     "Woodland Edition",
+     "Limited",
+     "Platinum"
+    ],
+    "2026": null,
+    "2027": null
+   },
+   "extraCostUsd": null,
+   "notes": "All years and all grades, including Woodland and the 2023 25th Anniversary (black accents only; 25th was silver or Wind Chill). Grades for [2026, 2027] are null (not published or not readable)."
+  },
+  {
+   "name": "Sunset Bronze Mica",
+   "code": "4U3",
+   "family": "bronze",
+   "years": [
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "trims": [
+    "LE",
+    "XLE",
+    "Limited"
+   ],
+   "trimsByYear": {
+    "2021": [
+     "LE",
+     "XLE",
+     "Limited"
+    ],
+    "2022": [
+     "LE",
+     "XLE",
+     "Limited"
+    ],
+    "2023": [
+     "LE",
+     "XLE",
+     "Limited"
+    ],
+    "2024": [
+     "LE",
+     "XLE",
+     "Limited"
+    ]
+   },
+   "extraCostUsd": null,
+   "notes": "2021-2024, LE/XLE/Limited only (never XSE, Platinum, Woodland). Dropped for 2025."
+  },
+  {
+   "name": "Ruby Flare Pearl",
+   "code": "3T3",
+   "family": "red",
+   "years": [
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026,
+    2027
+   ],
+   "trims": [
+    "LE",
+    "XLE",
+    "XSE",
+    "Limited",
+    "Platinum"
+   ],
+   "trimsByYear": {
+    "2021": [
+     "LE",
+     "XLE",
+     "XSE",
+     "Limited",
+     "Platinum"
+    ],
+    "2022": [
+     "LE",
+     "XLE",
+     "XSE",
+     "Limited",
+     "Platinum"
+    ],
+    "2023": [
+     "LE",
+     "XLE",
+     "XSE",
+     "Limited",
+     "Platinum"
+    ],
+    "2024": [
+     "LE",
+     "XLE",
+     "XSE",
+     "Limited",
+     "Platinum"
+    ],
+    "2025": [
+     "LE",
+     "XLE",
+     "XSE",
+     "Limited",
+     "Platinum"
+    ],
+    "2026": null,
+    "2027": null
+   },
+   "extraCostUsd": 425,
+   "notes": "Extra-cost: $425 2021-24, $475 2025-26. Offered on LE/XLE/XSE/Limited/Platinum, never on Woodland or the 25th Anniversary Edition. Continues for 2027 (toyota.com lists it as extra-cost). Grades for [2026, 2027] are null (not published or not readable)."
+  },
+  {
+   "name": "Cypress",
+   "code": "6X5",
+   "family": "green",
+   "years": [
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "trims": [
+    "LE",
+    "XLE",
+    "Woodland Edition",
+    "Limited",
+    "Platinum"
+   ],
+   "trimsByYear": {
+    "2021": [
+     "LE",
+     "XLE",
+     "Limited",
+     "Platinum"
+    ],
+    "2022": [
+     "LE",
+     "XLE",
+     "Limited",
+     "Platinum"
+    ],
+    "2023": [
+     "LE",
+     "XLE",
+     "Limited",
+     "Platinum"
+    ],
+    "2024": [
+     "LE",
+     "XLE",
+     "Limited",
+     "Platinum"
+    ],
+    "2025": [
+     "LE",
+     "XLE",
+     "Woodland Edition",
+     "Limited",
+     "Platinum"
+    ],
+    "2026": null
+   },
+   "extraCostUsd": null,
+   "notes": "THE ONLY GREEN on the 2021-2027 Sienna: one name ('Cypress', never officially 'Cypress Green') and one code, 6X5, every year 2021-2026. 'Cypress Green' appears only in Toyota press-photo file names and dealer listings. Not on XSE or the 25th Anniversary in any year. Added to Woodland for 2025. Discontinued for 2027 (2027 press release). The 2021 brochure says it was exclusive to Sienna; Toyota later used a 'Cypress' on Highlander 2024-25 (not verified as the same code). NOT to be confused with the 2011-2014 Sienna 'Cypress Pearl' (different generation and paint). Grades for [2026] are null (not published or not readable)."
+  },
+  {
+   "name": "Blueprint",
+   "code": "8X8",
+   "family": "blue",
+   "years": [
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026,
+    2027
+   ],
+   "trims": [
+    "LE",
+    "XLE",
+    "XSE",
+    "Limited",
+    "Platinum"
+   ],
+   "trimsByYear": {
+    "2021": [
+     "LE",
+     "XLE",
+     "XSE",
+     "Limited",
+     "Platinum"
+    ],
+    "2022": [
+     "LE",
+     "XLE",
+     "XSE",
+     "Limited",
+     "Platinum"
+    ],
+    "2023": [
+     "LE",
+     "XLE",
+     "XSE",
+     "Limited",
+     "Platinum"
+    ],
+    "2024": [
+     "LE",
+     "XLE",
+     "XSE",
+     "Limited",
+     "Platinum"
+    ],
+    "2025": [
+     "LE",
+     "XLE",
+     "XSE",
+     "Limited",
+     "Platinum"
+    ],
+    "2026": null,
+    "2027": null
+   },
+   "extraCostUsd": null,
+   "notes": "THE ONLY BLUE on the 2021-2027 Sienna: one name and one code, 8X8, all years. LE/XLE/XSE/Limited/Platinum, never Woodland or 25th Anniversary. 2026 and 2027 listed, but grades unknown. Grades for [2026, 2027] are null (not published or not readable)."
+  }
+ ],
+ "trims": {
+  "2021": {
+   "LE": {
+    "drivetrain": [
+     "FWD",
+     "AWD"
+    ],
+    "seats": [
+     8
+    ],
+    "msrpBaseUsd": 34460,
+    "msrpByDriveUsd": {
+     "FWD": 34460,
+     "AWD": 36460
+    },
+    "priceNote": "Launch prices (Oct 2020 press release); DPH $1,175. Mid-year changes unknown.",
+    "standard": [
+     "Toyota Safety Sense 2.0",
+     "Blind Spot Monitor + Rear Cross-Traffic Alert",
+     "hybrid 2.5L, 245 hp",
+     "3,500 lb towing (hitch optional except Woodland)",
+     "Toyota Audio 9-in touchscreen, 6 speakers (Entune is NOT used on this generation); Apple CarPlay/Android Auto (press releases first mention WIRELESS CarPlay/AA for 2025; 2021-24 believed wired, unverified)",
+     "8 seats (2nd-row bench with stowable center seat)",
+     "fabric seats, 8-way power driver",
+     "3-zone auto climate",
+     "dual power sliding doors (not hands-free)",
+     "17-in alloy wheels",
+     "moonroof/roof rails/auto-dim mirror via LE Plus Pkg"
+    ],
+    "packages": [
+     {
+      "name": "LE Plus Package",
+      "priceUsd": 2300,
+      "contents": [
+       "power moonroof",
+       "auto-dim mirror + HomeLink",
+       "Qi wireless charging",
+       "black roof rails",
+       "Audio Plus 9-in, 8 speakers"
+      ]
+     },
+     {
+      "name": "Special (extra-cost) paint",
+      "priceUsd": 425,
+      "contents": [
+       "Ruby Flare Pearl / Wind Chill Pearl / Blizzard Pearl (2021) / Heavy Metal (2026+)"
+      ],
+      "note": "2026-27 price from listings, not Toyota"
+     }
+    ]
+   },
+   "XLE": {
+    "drivetrain": [
+     "FWD",
+     "AWD"
+    ],
+    "seats": [
+     7,
+     8
+    ],
+    "msrpBaseUsd": 39750,
+    "msrpByDriveUsd": {
+     "FWD": 39750,
+     "AWD": 41750
+    },
+    "priceNote": "Launch prices (Oct 2020 press release); DPH $1,175. Mid-year changes unknown.",
+    "standard": [
+     "Toyota Safety Sense 2.0",
+     "Blind Spot Monitor + Rear Cross-Traffic Alert",
+     "hybrid 2.5L, 245 hp",
+     "3,500 lb towing (hitch optional except Woodland)",
+     "Toyota Audio Plus 9-in, 8 speakers; Apple CarPlay/Android Auto (press releases first mention WIRELESS CarPlay/AA for 2025; 2021-24 believed wired, unverified)",
+     "SofTex heated front seats",
+     "4-zone climate",
+     "hands-free (kick) power sliding doors",
+     "power liftgate",
+     "power moonroof",
+     "17-in wheels (18-in optional)",
+     "7-seat captain's chairs (Super Long Slide) or 8-seat FWD"
+    ],
+    "packages": [
+     {
+      "name": "XLE Plus Package",
+      "priceUsd": 2000,
+      "contents": [
+       "JBL 12-speaker",
+       "black roof rails",
+       "Dynamic Navigation",
+       "wireless charging"
+      ]
+     },
+     {
+      "name": "Entertainment Package (rear seat entertainment)",
+      "priceUsd": 1415,
+      "contents": [
+       "ceiling-mounted 1080p 11.6-in screen",
+       "HDMI",
+       "remote",
+       "2 wireless headphones"
+      ],
+      "note": "XLE/XSE needed their Plus package through 2025"
+     },
+     {
+      "name": "1500W inverter (120V AC)",
+      "priceUsd": 300,
+      "contents": [
+       "two 120V outlets"
+      ]
+     },
+     {
+      "name": "Special (extra-cost) paint",
+      "priceUsd": 425,
+      "contents": [
+       "Ruby Flare Pearl / Wind Chill Pearl / Blizzard Pearl (2021) / Heavy Metal (2026+)"
+      ],
+      "note": "2026-27 price from listings, not Toyota"
+     }
+    ]
+   },
+   "XSE": {
+    "drivetrain": [
+     "FWD",
+     "AWD"
+    ],
+    "seats": [
+     7
+    ],
+    "msrpBaseUsd": 42000,
+    "msrpByDriveUsd": {
+     "FWD": 42000,
+     "AWD": 42760
+    },
+    "priceNote": "Launch prices (Oct 2020 press release); DPH $1,175. Mid-year changes unknown.",
+    "standard": [
+     "Toyota Safety Sense 2.0",
+     "Blind Spot Monitor + Rear Cross-Traffic Alert",
+     "hybrid 2.5L, 245 hp",
+     "3,500 lb towing (hitch optional except Woodland)",
+     "Premium Audio with Dynamic Navigation 9-in, JBL optional (XSE Plus Pkg); Apple CarPlay/Android Auto (press releases first mention WIRELESS CarPlay/AA for 2025; 2021-24 believed wired, unverified)",
+     "sport-tuned suspension",
+     "20-in dark wheels (FWD) / 18-in (AWD)",
+     "SofTex sport seats, heated",
+     "7 seats",
+     "hands-free sliding doors, moonroof"
+    ],
+    "packages": [
+     {
+      "name": "XSE Plus Package",
+      "priceUsd": 1000,
+      "contents": [
+       "JBL 12-speaker",
+       "black roof rails",
+       "Dynamic Navigation",
+       "wireless charging"
+      ]
+     },
+     {
+      "name": "Entertainment Package (rear seat entertainment)",
+      "priceUsd": 1415,
+      "contents": [
+       "ceiling-mounted 1080p 11.6-in screen",
+       "HDMI",
+       "remote",
+       "2 wireless headphones"
+      ],
+      "note": "XLE/XSE needed their Plus package through 2025"
+     },
+     {
+      "name": "1500W inverter (120V AC)",
+      "priceUsd": 300,
+      "contents": [
+       "two 120V outlets"
+      ]
+     },
+     {
+      "name": "Special (extra-cost) paint",
+      "priceUsd": 425,
+      "contents": [
+       "Ruby Flare Pearl / Wind Chill Pearl / Blizzard Pearl (2021) / Heavy Metal (2026+)"
+      ],
+      "note": "2026-27 price from listings, not Toyota"
+     }
+    ]
+   },
+   "Limited": {
+    "drivetrain": [
+     "FWD",
+     "AWD"
+    ],
+    "seats": [
+     7
+    ],
+    "msrpBaseUsd": 46700,
+    "msrpByDriveUsd": {
+     "FWD": 46700,
+     "AWD": 48500
+    },
+    "priceNote": "Launch prices (Oct 2020 press release); DPH $1,175. Mid-year changes unknown.",
+    "standard": [
+     "Toyota Safety Sense 2.0",
+     "Blind Spot Monitor + Rear Cross-Traffic Alert",
+     "hybrid 2.5L, 245 hp",
+     "3,500 lb towing (hitch optional except Woodland)",
+     "Premium Audio with Dynamic Navigation 9-in, JBL 12-speaker; Apple CarPlay/Android Auto (press releases first mention WIRELESS CarPlay/AA for 2025; 2021-24 believed wired, unverified)",
+     "leather heated + ventilated front seats with memory",
+     "2nd-row captain's chairs with ottomans (FWD; AWD from 2022)",
+     "JBL 12-speaker",
+     "power tilt/telescoping wheel",
+     "chrome roof rails",
+     "18-in bright wheels",
+     "Bird's Eye View 360 camera standard (2021 brochure)"
+    ],
+    "packages": [
+     {
+      "name": "Entertainment Package (rear seat entertainment)",
+      "priceUsd": 1415,
+      "contents": [
+       "ceiling-mounted 1080p 11.6-in screen",
+       "HDMI",
+       "remote",
+       "2 wireless headphones"
+      ],
+      "note": "XLE/XSE needed their Plus package through 2025"
+     },
+     {
+      "name": "Digital Rearview Mirror",
+      "priceUsd": 200,
+      "contents": [
+       "camera mirror with HomeLink"
+      ]
+     },
+     {
+      "name": "1500W inverter (120V AC)",
+      "priceUsd": 300,
+      "contents": [
+       "two 120V outlets"
+      ]
+     },
+     {
+      "name": "Special (extra-cost) paint",
+      "priceUsd": 425,
+      "contents": [
+       "Ruby Flare Pearl / Wind Chill Pearl / Blizzard Pearl (2021) / Heavy Metal (2026+)"
+      ],
+      "note": "2026-27 price from listings, not Toyota"
+     }
+    ]
+   },
+   "Platinum": {
+    "drivetrain": [
+     "FWD",
+     "AWD"
+    ],
+    "seats": [
+     7
+    ],
+    "msrpBaseUsd": 49900,
+    "msrpByDriveUsd": {
+     "FWD": 49900,
+     "AWD": 50460
+    },
+    "priceNote": "Launch prices (Oct 2020 press release); DPH $1,175. Mid-year changes unknown.",
+    "standard": [
+     "Toyota Safety Sense 2.0",
+     "Blind Spot Monitor + Rear Cross-Traffic Alert",
+     "hybrid 2.5L, 245 hp",
+     "3,500 lb towing (hitch optional except Woodland)",
+     "Premium Audio with Dynamic Navigation 9-in, JBL 12-speaker; Apple CarPlay/Android Auto (press releases first mention WIRELESS CarPlay/AA for 2025; 2021-24 believed wired, unverified)",
+     "everything in Limited",
+     "heated 2nd-row captain's chairs with ottomans",
+     "10-in color Head-Up Display",
+     "Bird's Eye / Panoramic View Monitor 360",
+     "heated steering wheel",
+     "rain-sensing wipers",
+     "20-in wheels (FWD) / 18-in (AWD)",
+     "leather heated + ventilated front seats with memory (as Limited)"
+    ],
+    "packages": [
+     {
+      "name": "Entertainment Package (rear seat entertainment)",
+      "priceUsd": 1415,
+      "contents": [
+       "ceiling-mounted 1080p 11.6-in screen",
+       "HDMI",
+       "remote",
+       "2 wireless headphones"
+      ],
+      "note": "XLE/XSE needed their Plus package through 2025"
+     },
+     {
+      "name": "Digital Rearview Mirror",
+      "priceUsd": 200,
+      "contents": [
+       "camera mirror with HomeLink"
+      ]
+     },
+     {
+      "name": "1500W inverter (120V AC)",
+      "priceUsd": 300,
+      "contents": [
+       "two 120V outlets"
+      ]
+     },
+     {
+      "name": "Special (extra-cost) paint",
+      "priceUsd": 425,
+      "contents": [
+       "Ruby Flare Pearl / Wind Chill Pearl / Blizzard Pearl (2021) / Heavy Metal (2026+)"
+      ],
+      "note": "2026-27 price from listings, not Toyota"
+     }
+    ]
+   }
+  },
+  "2022": {
+   "LE": {
+    "drivetrain": [
+     "FWD",
+     "AWD"
+    ],
+    "seats": [
+     8
+    ],
+    "msrpBaseUsd": 34710,
+    "msrpByDriveUsd": {
+     "FWD": 34710,
+     "AWD": 36710
+    },
+    "priceNote": "Toyota price list 2/1/22 (launch was $150 lower per grade); DPH $1,215.",
+    "standard": [
+     "Toyota Safety Sense 2.0",
+     "Blind Spot Monitor + Rear Cross-Traffic Alert",
+     "hybrid 2.5L, 245 hp",
+     "3,500 lb towing (hitch optional except Woodland)",
+     "Toyota Audio 9-in touchscreen, 6 speakers (Entune is NOT used on this generation); Apple CarPlay/Android Auto (press releases first mention WIRELESS CarPlay/AA for 2025; 2021-24 believed wired, unverified)",
+     "8 seats (2nd-row bench with stowable center seat)",
+     "fabric seats, 8-way power driver",
+     "3-zone auto climate",
+     "dual power sliding doors (not hands-free)",
+     "17-in alloy wheels",
+     "moonroof/roof rails/auto-dim mirror via LE Plus Pkg"
+    ],
+    "packages": [
+     {
+      "name": "LE Plus Package",
+      "priceUsd": 2300,
+      "contents": [
+       "power moonroof",
+       "auto-dim mirror + HomeLink",
+       "Qi wireless charging",
+       "black roof rails",
+       "Audio Plus 9-in, 8 speakers"
+      ]
+     },
+     {
+      "name": "Special (extra-cost) paint",
+      "priceUsd": 425,
+      "contents": [
+       "Ruby Flare Pearl / Wind Chill Pearl / Blizzard Pearl (2021) / Heavy Metal (2026+)"
+      ],
+      "note": "2026-27 price from listings, not Toyota"
+     }
+    ]
+   },
+   "XLE": {
+    "drivetrain": [
+     "FWD",
+     "AWD"
+    ],
+    "seats": [
+     7,
+     8
+    ],
+    "msrpBaseUsd": 40000,
+    "msrpByDriveUsd": {
+     "FWD": 40000,
+     "AWD": 42000
+    },
+    "priceNote": "Toyota price list 2/1/22 (launch was $150 lower per grade); DPH $1,215.",
+    "standard": [
+     "Toyota Safety Sense 2.0",
+     "Blind Spot Monitor + Rear Cross-Traffic Alert",
+     "hybrid 2.5L, 245 hp",
+     "3,500 lb towing (hitch optional except Woodland)",
+     "Toyota Audio Plus 9-in, 8 speakers; Apple CarPlay/Android Auto (press releases first mention WIRELESS CarPlay/AA for 2025; 2021-24 believed wired, unverified)",
+     "SofTex heated front seats",
+     "4-zone climate",
+     "hands-free (kick) power sliding doors",
+     "power liftgate",
+     "power moonroof",
+     "17-in wheels (18-in optional)",
+     "7-seat captain's chairs (Super Long Slide) or 8-seat FWD"
+    ],
+    "packages": [
+     {
+      "name": "XLE Plus Package",
+      "priceUsd": 2000,
+      "contents": [
+       "JBL 12-speaker",
+       "black roof rails",
+       "Dynamic Navigation",
+       "wireless charging"
+      ]
+     },
+     {
+      "name": "Entertainment Package (rear seat entertainment)",
+      "priceUsd": 1415,
+      "contents": [
+       "ceiling-mounted 1080p 11.6-in screen",
+       "HDMI",
+       "remote",
+       "2 wireless headphones"
+      ],
+      "note": "XLE/XSE needed their Plus package through 2025"
+     },
+     {
+      "name": "1500W inverter (120V AC)",
+      "priceUsd": 300,
+      "contents": [
+       "two 120V outlets"
+      ]
+     },
+     {
+      "name": "Special (extra-cost) paint",
+      "priceUsd": 425,
+      "contents": [
+       "Ruby Flare Pearl / Wind Chill Pearl / Blizzard Pearl (2021) / Heavy Metal (2026+)"
+      ],
+      "note": "2026-27 price from listings, not Toyota"
+     }
+    ]
+   },
+   "XSE": {
+    "drivetrain": [
+     "FWD",
+     "AWD"
+    ],
+    "seats": [
+     7
+    ],
+    "msrpBaseUsd": 42250,
+    "msrpByDriveUsd": {
+     "FWD": 42250,
+     "AWD": 43010
+    },
+    "priceNote": "Toyota price list 2/1/22 (launch was $150 lower per grade); DPH $1,215.",
+    "standard": [
+     "Toyota Safety Sense 2.0",
+     "Blind Spot Monitor + Rear Cross-Traffic Alert",
+     "hybrid 2.5L, 245 hp",
+     "3,500 lb towing (hitch optional except Woodland)",
+     "Premium Audio with Dynamic Navigation 9-in, JBL optional (XSE Plus Pkg); Apple CarPlay/Android Auto (press releases first mention WIRELESS CarPlay/AA for 2025; 2021-24 believed wired, unverified)",
+     "sport-tuned suspension",
+     "20-in dark wheels (FWD) / 18-in (AWD)",
+     "SofTex sport seats, heated",
+     "7 seats",
+     "hands-free sliding doors, moonroof"
+    ],
+    "packages": [
+     {
+      "name": "XSE Plus Package",
+      "priceUsd": 1000,
+      "contents": [
+       "JBL 12-speaker",
+       "black roof rails",
+       "Dynamic Navigation",
+       "wireless charging"
+      ]
+     },
+     {
+      "name": "Entertainment Package (rear seat entertainment)",
+      "priceUsd": 1415,
+      "contents": [
+       "ceiling-mounted 1080p 11.6-in screen",
+       "HDMI",
+       "remote",
+       "2 wireless headphones"
+      ],
+      "note": "XLE/XSE needed their Plus package through 2025"
+     },
+     {
+      "name": "1500W inverter (120V AC)",
+      "priceUsd": 300,
+      "contents": [
+       "two 120V outlets"
+      ]
+     },
+     {
+      "name": "Special (extra-cost) paint",
+      "priceUsd": 425,
+      "contents": [
+       "Ruby Flare Pearl / Wind Chill Pearl / Blizzard Pearl (2021) / Heavy Metal (2026+)"
+      ],
+      "note": "2026-27 price from listings, not Toyota"
+     }
+    ]
+   },
+   "Woodland Edition": {
+    "drivetrain": [
+     "AWD"
+    ],
+    "seats": [
+     7
+    ],
+    "msrpBaseUsd": 45500,
+    "msrpByDriveUsd": {
+     "FWD": null,
+     "AWD": 45500
+    },
+    "priceNote": "Toyota price list 2/1/22 (launch was $150 lower per grade); DPH $1,215.",
+    "standard": [
+     "Toyota Safety Sense 2.0",
+     "Blind Spot Monitor + Rear Cross-Traffic Alert",
+     "hybrid 2.5L, 245 hp",
+     "3,500 lb towing (hitch optional except Woodland)",
+     "Premium Audio with Dynamic Navigation 9-in, JBL 12-speaker; Apple CarPlay/Android Auto (press releases first mention WIRELESS CarPlay/AA for 2025; 2021-24 believed wired, unverified)",
+     "AWD only, nearly 0.5 in extra ground clearance",
+     "tow hitch (3,500 lb)",
+     "1500W/120V inverter",
+     "roof rails (crossbars through 2025)",
+     "JBL 12-speaker",
+     "18-in dark wheels",
+     "7 seats",
+     "SofTex heated front seats (Toyota 2026 release: XLE, XSE and Woodland get SofTex)"
+    ],
+    "packages": [
+     {
+      "name": "Entertainment Package (rear seat entertainment)",
+      "priceUsd": 1415,
+      "contents": [
+       "ceiling-mounted 1080p 11.6-in screen",
+       "HDMI",
+       "remote",
+       "2 wireless headphones"
+      ],
+      "note": "XLE/XSE needed their Plus package through 2025"
+     },
+     {
+      "name": "Special (extra-cost) paint",
+      "priceUsd": 425,
+      "contents": [
+       "Ruby Flare Pearl / Wind Chill Pearl / Blizzard Pearl (2021) / Heavy Metal (2026+)"
+      ],
+      "note": "2026-27 price from listings, not Toyota"
+     }
+    ]
+   },
+   "Limited": {
+    "drivetrain": [
+     "FWD",
+     "AWD"
+    ],
+    "seats": [
+     7
+    ],
+    "msrpBaseUsd": 46950,
+    "msrpByDriveUsd": {
+     "FWD": 46950,
+     "AWD": 48950
+    },
+    "priceNote": "Toyota price list 2/1/22 (launch was $150 lower per grade); DPH $1,215.",
+    "standard": [
+     "Toyota Safety Sense 2.0",
+     "Blind Spot Monitor + Rear Cross-Traffic Alert",
+     "hybrid 2.5L, 245 hp",
+     "3,500 lb towing (hitch optional except Woodland)",
+     "Premium Audio with Dynamic Navigation 9-in, JBL 12-speaker; Apple CarPlay/Android Auto (press releases first mention WIRELESS CarPlay/AA for 2025; 2021-24 believed wired, unverified)",
+     "leather heated + ventilated front seats with memory",
+     "2nd-row captain's chairs with ottomans (FWD; AWD from 2022)",
+     "JBL 12-speaker",
+     "power tilt/telescoping wheel",
+     "chrome roof rails",
+     "18-in bright wheels"
+    ],
+    "packages": [
+     {
+      "name": "Entertainment Package (rear seat entertainment)",
+      "priceUsd": 1415,
+      "contents": [
+       "ceiling-mounted 1080p 11.6-in screen",
+       "HDMI",
+       "remote",
+       "2 wireless headphones"
+      ],
+      "note": "XLE/XSE needed their Plus package through 2025"
+     },
+     {
+      "name": "Digital Rearview Mirror",
+      "priceUsd": 200,
+      "contents": [
+       "camera mirror with HomeLink"
+      ]
+     },
+     {
+      "name": "1500W inverter (120V AC)",
+      "priceUsd": 300,
+      "contents": [
+       "two 120V outlets"
+      ]
+     },
+     {
+      "name": "Special (extra-cost) paint",
+      "priceUsd": 425,
+      "contents": [
+       "Ruby Flare Pearl / Wind Chill Pearl / Blizzard Pearl (2021) / Heavy Metal (2026+)"
+      ],
+      "note": "2026-27 price from listings, not Toyota"
+     }
+    ]
+   },
+   "Platinum": {
+    "drivetrain": [
+     "FWD",
+     "AWD"
+    ],
+    "seats": [
+     7
+    ],
+    "msrpBaseUsd": 50150,
+    "msrpByDriveUsd": {
+     "FWD": 50150,
+     "AWD": 50910
+    },
+    "priceNote": "Toyota price list 2/1/22 (launch was $150 lower per grade); DPH $1,215.",
+    "standard": [
+     "Toyota Safety Sense 2.0",
+     "Blind Spot Monitor + Rear Cross-Traffic Alert",
+     "hybrid 2.5L, 245 hp",
+     "3,500 lb towing (hitch optional except Woodland)",
+     "Premium Audio with Dynamic Navigation 9-in, JBL 12-speaker; Apple CarPlay/Android Auto (press releases first mention WIRELESS CarPlay/AA for 2025; 2021-24 believed wired, unverified)",
+     "everything in Limited",
+     "heated 2nd-row captain's chairs with ottomans",
+     "10-in color Head-Up Display",
+     "Bird's Eye / Panoramic View Monitor 360",
+     "heated steering wheel",
+     "rain-sensing wipers",
+     "20-in wheels (FWD) / 18-in (AWD)",
+     "leather heated + ventilated front seats with memory (as Limited)"
+    ],
+    "packages": [
+     {
+      "name": "Entertainment Package (rear seat entertainment)",
+      "priceUsd": 1415,
+      "contents": [
+       "ceiling-mounted 1080p 11.6-in screen",
+       "HDMI",
+       "remote",
+       "2 wireless headphones"
+      ],
+      "note": "XLE/XSE needed their Plus package through 2025"
+     },
+     {
+      "name": "Digital Rearview Mirror",
+      "priceUsd": 200,
+      "contents": [
+       "camera mirror with HomeLink"
+      ]
+     },
+     {
+      "name": "1500W inverter (120V AC)",
+      "priceUsd": 300,
+      "contents": [
+       "two 120V outlets"
+      ]
+     },
+     {
+      "name": "Special (extra-cost) paint",
+      "priceUsd": 425,
+      "contents": [
+       "Ruby Flare Pearl / Wind Chill Pearl / Blizzard Pearl (2021) / Heavy Metal (2026+)"
+      ],
+      "note": "2026-27 price from listings, not Toyota"
+     }
+    ]
+   }
+  },
+  "2023": {
+   "LE": {
+    "drivetrain": [
+     "FWD",
+     "AWD"
+    ],
+    "seats": [
+     8
+    ],
+    "msrpBaseUsd": 36135,
+    "msrpByDriveUsd": {
+     "FWD": 36135,
+     "AWD": 38135
+    },
+    "priceNote": "Toyota price list 4/6/23 (launch was $750 lower per grade except Woodland); DPH $1,335 from 4/1/23.",
+    "standard": [
+     "Toyota Safety Sense 2.0",
+     "Blind Spot Monitor + Rear Cross-Traffic Alert",
+     "hybrid 2.5L, 245 hp",
+     "3,500 lb towing (hitch optional except Woodland)",
+     "Toyota Audio 9-in touchscreen, 6 speakers (Entune is NOT used on this generation); Apple CarPlay/Android Auto (press releases first mention WIRELESS CarPlay/AA for 2025; 2021-24 believed wired, unverified)",
+     "8 seats (2nd-row bench with stowable center seat)",
+     "fabric seats, 8-way power driver",
+     "3-zone auto climate",
+     "dual power sliding doors (not hands-free)",
+     "17-in alloy wheels",
+     "moonroof/roof rails/auto-dim mirror via LE Plus Pkg"
+    ],
+    "packages": [
+     {
+      "name": "LE Plus Package",
+      "priceUsd": 2300,
+      "contents": [
+       "power moonroof",
+       "auto-dim mirror + HomeLink",
+       "Qi wireless charging",
+       "black roof rails",
+       "Audio Plus 9-in, 8 speakers"
+      ]
+     },
+     {
+      "name": "Special (extra-cost) paint",
+      "priceUsd": 425,
+      "contents": [
+       "Ruby Flare Pearl / Wind Chill Pearl / Blizzard Pearl (2021) / Heavy Metal (2026+)"
+      ],
+      "note": "2026-27 price from listings, not Toyota"
+     }
+    ]
+   },
+   "XLE": {
+    "drivetrain": [
+     "FWD",
+     "AWD"
+    ],
+    "seats": [
+     7,
+     8
+    ],
+    "msrpBaseUsd": 41445,
+    "msrpByDriveUsd": {
+     "FWD": 41445,
+     "AWD": 43445
+    },
+    "priceNote": "Toyota price list 4/6/23 (launch was $750 lower per grade except Woodland); DPH $1,335 from 4/1/23.",
+    "standard": [
+     "Toyota Safety Sense 2.0",
+     "Blind Spot Monitor + Rear Cross-Traffic Alert",
+     "hybrid 2.5L, 245 hp",
+     "3,500 lb towing (hitch optional except Woodland)",
+     "Toyota Audio Plus 9-in, 8 speakers; Apple CarPlay/Android Auto (press releases first mention WIRELESS CarPlay/AA for 2025; 2021-24 believed wired, unverified)",
+     "SofTex heated front seats",
+     "4-zone climate",
+     "hands-free (kick) power sliding doors",
+     "power liftgate",
+     "power moonroof",
+     "17-in wheels (18-in optional)",
+     "7-seat captain's chairs (Super Long Slide) or 8-seat FWD"
+    ],
+    "packages": [
+     {
+      "name": "XLE Plus Package",
+      "priceUsd": 2000,
+      "contents": [
+       "JBL 12-speaker",
+       "black roof rails",
+       "Dynamic Navigation",
+       "wireless charging"
+      ]
+     },
+     {
+      "name": "Entertainment Package (rear seat entertainment)",
+      "priceUsd": 1415,
+      "contents": [
+       "ceiling-mounted 1080p 11.6-in screen",
+       "HDMI",
+       "remote",
+       "2 wireless headphones"
+      ],
+      "note": "XLE/XSE needed their Plus package through 2025"
+     },
+     {
+      "name": "1500W inverter (120V AC)",
+      "priceUsd": 300,
+      "contents": [
+       "two 120V outlets"
+      ]
+     },
+     {
+      "name": "Special (extra-cost) paint",
+      "priceUsd": 425,
+      "contents": [
+       "Ruby Flare Pearl / Wind Chill Pearl / Blizzard Pearl (2021) / Heavy Metal (2026+)"
+      ],
+      "note": "2026-27 price from listings, not Toyota"
+     }
+    ]
+   },
+   "XSE": {
+    "drivetrain": [
+     "FWD",
+     "AWD"
+    ],
+    "seats": [
+     7
+    ],
+    "msrpBaseUsd": 43695,
+    "msrpByDriveUsd": {
+     "FWD": 43695,
+     "AWD": 44455
+    },
+    "priceNote": "Toyota price list 4/6/23 (launch was $750 lower per grade except Woodland); DPH $1,335 from 4/1/23.",
+    "standard": [
+     "Toyota Safety Sense 2.0",
+     "Blind Spot Monitor + Rear Cross-Traffic Alert",
+     "hybrid 2.5L, 245 hp",
+     "3,500 lb towing (hitch optional except Woodland)",
+     "Premium Audio with Dynamic Navigation 9-in, JBL optional (XSE Plus Pkg); Apple CarPlay/Android Auto (press releases first mention WIRELESS CarPlay/AA for 2025; 2021-24 believed wired, unverified)",
+     "sport-tuned suspension",
+     "20-in dark wheels (FWD) / 18-in (AWD)",
+     "SofTex sport seats, heated",
+     "7 seats",
+     "hands-free sliding doors, moonroof"
+    ],
+    "packages": [
+     {
+      "name": "XSE Plus Package",
+      "priceUsd": 1000,
+      "contents": [
+       "JBL 12-speaker",
+       "black roof rails",
+       "Dynamic Navigation",
+       "wireless charging"
+      ]
+     },
+     {
+      "name": "Entertainment Package (rear seat entertainment)",
+      "priceUsd": 1415,
+      "contents": [
+       "ceiling-mounted 1080p 11.6-in screen",
+       "HDMI",
+       "remote",
+       "2 wireless headphones"
+      ],
+      "note": "XLE/XSE needed their Plus package through 2025"
+     },
+     {
+      "name": "1500W inverter (120V AC)",
+      "priceUsd": 300,
+      "contents": [
+       "two 120V outlets"
+      ]
+     },
+     {
+      "name": "Special (extra-cost) paint",
+      "priceUsd": 425,
+      "contents": [
+       "Ruby Flare Pearl / Wind Chill Pearl / Blizzard Pearl (2021) / Heavy Metal (2026+)"
+      ],
+      "note": "2026-27 price from listings, not Toyota"
+     }
+    ]
+   },
+   "Woodland Edition": {
+    "drivetrain": [
+     "AWD"
+    ],
+    "seats": [
+     7
+    ],
+    "msrpBaseUsd": 46195,
+    "msrpByDriveUsd": {
+     "FWD": null,
+     "AWD": 46195
+    },
+    "priceNote": "Toyota price list 4/6/23 (launch was $750 lower per grade except Woodland); DPH $1,335 from 4/1/23.",
+    "standard": [
+     "Toyota Safety Sense 2.0",
+     "Blind Spot Monitor + Rear Cross-Traffic Alert",
+     "hybrid 2.5L, 245 hp",
+     "3,500 lb towing (hitch optional except Woodland)",
+     "Premium Audio with Dynamic Navigation 9-in, JBL 12-speaker; Apple CarPlay/Android Auto (press releases first mention WIRELESS CarPlay/AA for 2025; 2021-24 believed wired, unverified)",
+     "AWD only, nearly 0.5 in extra ground clearance",
+     "tow hitch (3,500 lb)",
+     "1500W/120V inverter",
+     "roof rails (crossbars through 2025)",
+     "JBL 12-speaker",
+     "18-in dark wheels",
+     "7 seats",
+     "SofTex heated front seats (Toyota 2026 release: XLE, XSE and Woodland get SofTex)"
+    ],
+    "packages": [
+     {
+      "name": "Entertainment Package (rear seat entertainment)",
+      "priceUsd": 1415,
+      "contents": [
+       "ceiling-mounted 1080p 11.6-in screen",
+       "HDMI",
+       "remote",
+       "2 wireless headphones"
+      ],
+      "note": "XLE/XSE needed their Plus package through 2025"
+     },
+     {
+      "name": "Special (extra-cost) paint",
+      "priceUsd": 425,
+      "contents": [
+       "Ruby Flare Pearl / Wind Chill Pearl / Blizzard Pearl (2021) / Heavy Metal (2026+)"
+      ],
+      "note": "2026-27 price from listings, not Toyota"
+     }
+    ]
+   },
+   "25th Anniversary Edition": {
+    "drivetrain": [
+     "FWD",
+     "AWD"
+    ],
+    "seats": [
+     7
+    ],
+    "msrpBaseUsd": 47420,
+    "msrpByDriveUsd": {
+     "FWD": 47420,
+     "AWD": 48180
+    },
+    "priceNote": "Toyota price list 4/6/23 (launch was $750 lower per grade except Woodland); DPH $1,335 from 4/1/23.",
+    "standard": [
+     "Toyota Safety Sense 2.0",
+     "Blind Spot Monitor + Rear Cross-Traffic Alert",
+     "hybrid 2.5L, 245 hp",
+     "3,500 lb towing (hitch optional except Woodland)",
+     "Premium Audio with Dynamic Navigation 9-in, JBL 12-speaker; Apple CarPlay/Android Auto (press releases first mention WIRELESS CarPlay/AA for 2025; 2021-24 believed wired, unverified)",
+     "XSE-based, 2,525 units",
+     "XSE Plus Pkg contents (JBL, nav, roof rails, wireless charging, 1500W inverter)",
+     "Limited leather, heated/ventilated memory seats, 2nd-row ottomans",
+     "Limited mirrors (memory, auto-dim, puddle lights)",
+     "black badges"
+    ],
+    "packages": [
+     {
+      "name": "Entertainment Package (rear seat entertainment)",
+      "priceUsd": 1415,
+      "contents": [
+       "ceiling-mounted 1080p 11.6-in screen",
+       "HDMI",
+       "remote",
+       "2 wireless headphones"
+      ],
+      "note": "XLE/XSE needed their Plus package through 2025"
+     },
+     {
+      "name": "Special (extra-cost) paint",
+      "priceUsd": 425,
+      "contents": [
+       "Ruby Flare Pearl / Wind Chill Pearl / Blizzard Pearl (2021) / Heavy Metal (2026+)"
+      ],
+      "note": "2026-27 price from listings, not Toyota"
+     }
+    ]
+   },
+   "Limited": {
+    "drivetrain": [
+     "FWD",
+     "AWD"
+    ],
+    "seats": [
+     7
+    ],
+    "msrpBaseUsd": 48395,
+    "msrpByDriveUsd": {
+     "FWD": 48395,
+     "AWD": 50395
+    },
+    "priceNote": "Toyota price list 4/6/23 (launch was $750 lower per grade except Woodland); DPH $1,335 from 4/1/23.",
+    "standard": [
+     "Toyota Safety Sense 2.0",
+     "Blind Spot Monitor + Rear Cross-Traffic Alert",
+     "hybrid 2.5L, 245 hp",
+     "3,500 lb towing (hitch optional except Woodland)",
+     "Premium Audio with Dynamic Navigation 9-in, JBL 12-speaker; Apple CarPlay/Android Auto (press releases first mention WIRELESS CarPlay/AA for 2025; 2021-24 believed wired, unverified)",
+     "leather heated + ventilated front seats with memory",
+     "2nd-row captain's chairs with ottomans (FWD; AWD from 2022)",
+     "JBL 12-speaker",
+     "power tilt/telescoping wheel",
+     "chrome roof rails",
+     "18-in bright wheels"
+    ],
+    "packages": [
+     {
+      "name": "Entertainment Package (rear seat entertainment)",
+      "priceUsd": 1415,
+      "contents": [
+       "ceiling-mounted 1080p 11.6-in screen",
+       "HDMI",
+       "remote",
+       "2 wireless headphones"
+      ],
+      "note": "XLE/XSE needed their Plus package through 2025"
+     },
+     {
+      "name": "Digital Rearview Mirror",
+      "priceUsd": 200,
+      "contents": [
+       "camera mirror with HomeLink"
+      ]
+     },
+     {
+      "name": "1500W inverter (120V AC)",
+      "priceUsd": 300,
+      "contents": [
+       "two 120V outlets"
+      ]
+     },
+     {
+      "name": "Special (extra-cost) paint",
+      "priceUsd": 425,
+      "contents": [
+       "Ruby Flare Pearl / Wind Chill Pearl / Blizzard Pearl (2021) / Heavy Metal (2026+)"
+      ],
+      "note": "2026-27 price from listings, not Toyota"
+     }
+    ]
+   },
+   "Platinum": {
+    "drivetrain": [
+     "FWD",
+     "AWD"
+    ],
+    "seats": [
+     7
+    ],
+    "msrpBaseUsd": 51595,
+    "msrpByDriveUsd": {
+     "FWD": 51595,
+     "AWD": 52355
+    },
+    "priceNote": "Toyota price list 4/6/23 (launch was $750 lower per grade except Woodland); DPH $1,335 from 4/1/23.",
+    "standard": [
+     "Toyota Safety Sense 2.0",
+     "Blind Spot Monitor + Rear Cross-Traffic Alert",
+     "hybrid 2.5L, 245 hp",
+     "3,500 lb towing (hitch optional except Woodland)",
+     "Premium Audio with Dynamic Navigation 9-in, JBL 12-speaker; Apple CarPlay/Android Auto (press releases first mention WIRELESS CarPlay/AA for 2025; 2021-24 believed wired, unverified)",
+     "everything in Limited",
+     "heated 2nd-row captain's chairs with ottomans",
+     "10-in color Head-Up Display",
+     "Bird's Eye / Panoramic View Monitor 360",
+     "heated steering wheel",
+     "rain-sensing wipers",
+     "20-in wheels (FWD) / 18-in (AWD)",
+     "leather heated + ventilated front seats with memory (as Limited)"
+    ],
+    "packages": [
+     {
+      "name": "Entertainment Package (rear seat entertainment)",
+      "priceUsd": 1415,
+      "contents": [
+       "ceiling-mounted 1080p 11.6-in screen",
+       "HDMI",
+       "remote",
+       "2 wireless headphones"
+      ],
+      "note": "XLE/XSE needed their Plus package through 2025"
+     },
+     {
+      "name": "Digital Rearview Mirror",
+      "priceUsd": 200,
+      "contents": [
+       "camera mirror with HomeLink"
+      ]
+     },
+     {
+      "name": "1500W inverter (120V AC)",
+      "priceUsd": 300,
+      "contents": [
+       "two 120V outlets"
+      ]
+     },
+     {
+      "name": "Special (extra-cost) paint",
+      "priceUsd": 425,
+      "contents": [
+       "Ruby Flare Pearl / Wind Chill Pearl / Blizzard Pearl (2021) / Heavy Metal (2026+)"
+      ],
+      "note": "2026-27 price from listings, not Toyota"
+     }
+    ]
+   }
+  },
+  "2024": {
+   "LE": {
+    "drivetrain": [
+     "FWD",
+     "AWD"
+    ],
+    "seats": [
+     8
+    ],
+    "msrpBaseUsd": 37685,
+    "msrpByDriveUsd": {
+     "FWD": 37685,
+     "AWD": 39685
+    },
+    "priceNote": "Toyota price list 1/5/24 (launch LE FWD $37,185, $500 lower per grade); DPH $1,395.",
+    "standard": [
+     "Toyota Safety Sense 2.0",
+     "Blind Spot Monitor + Rear Cross-Traffic Alert",
+     "hybrid 2.5L, 245 hp",
+     "3,500 lb towing (hitch optional except Woodland)",
+     "Toyota Audio 9-in touchscreen, 6 speakers (Entune is NOT used on this generation); Apple CarPlay/Android Auto (press releases first mention WIRELESS CarPlay/AA for 2025; 2021-24 believed wired, unverified)",
+     "8 seats (2nd-row bench with stowable center seat)",
+     "fabric seats, 8-way power driver",
+     "3-zone auto climate",
+     "dual power sliding doors (not hands-free)",
+     "17-in alloy wheels",
+     "moonroof/roof rails/auto-dim mirror via LE Plus Pkg"
+    ],
+    "packages": [
+     {
+      "name": "LE Plus Package",
+      "priceUsd": 2300,
+      "contents": [
+       "power moonroof",
+       "auto-dim mirror + HomeLink",
+       "Qi wireless charging",
+       "black roof rails",
+       "Audio Plus 9-in, 8 speakers"
+      ]
+     },
+     {
+      "name": "Special (extra-cost) paint",
+      "priceUsd": 425,
+      "contents": [
+       "Ruby Flare Pearl / Wind Chill Pearl / Blizzard Pearl (2021) / Heavy Metal (2026+)"
+      ],
+      "note": "2026-27 price from listings, not Toyota"
+     }
+    ]
+   },
+   "XLE": {
+    "drivetrain": [
+     "FWD",
+     "AWD"
+    ],
+    "seats": [
+     7,
+     8
+    ],
+    "msrpBaseUsd": 42995,
+    "msrpByDriveUsd": {
+     "FWD": 42995,
+     "AWD": 44995
+    },
+    "priceNote": "Toyota price list 1/5/24 (launch LE FWD $37,185, $500 lower per grade); DPH $1,395.",
+    "standard": [
+     "Toyota Safety Sense 2.0",
+     "Blind Spot Monitor + Rear Cross-Traffic Alert",
+     "hybrid 2.5L, 245 hp",
+     "3,500 lb towing (hitch optional except Woodland)",
+     "Toyota Audio Plus 9-in, 8 speakers; Apple CarPlay/Android Auto (press releases first mention WIRELESS CarPlay/AA for 2025; 2021-24 believed wired, unverified)",
+     "SofTex heated front seats",
+     "4-zone climate",
+     "hands-free (kick) power sliding doors",
+     "power liftgate",
+     "power moonroof",
+     "17-in wheels (18-in optional)",
+     "7-seat captain's chairs (Super Long Slide) or 8-seat FWD"
+    ],
+    "packages": [
+     {
+      "name": "XLE Plus Package",
+      "priceUsd": 2000,
+      "contents": [
+       "JBL 12-speaker",
+       "black roof rails",
+       "Dynamic Navigation",
+       "wireless charging"
+      ]
+     },
+     {
+      "name": "Entertainment Package (rear seat entertainment)",
+      "priceUsd": 1415,
+      "contents": [
+       "ceiling-mounted 1080p 11.6-in screen",
+       "HDMI",
+       "remote",
+       "2 wireless headphones"
+      ],
+      "note": "XLE/XSE needed their Plus package through 2025"
+     },
+     {
+      "name": "1500W inverter (120V AC)",
+      "priceUsd": 300,
+      "contents": [
+       "two 120V outlets"
+      ]
+     },
+     {
+      "name": "Special (extra-cost) paint",
+      "priceUsd": 425,
+      "contents": [
+       "Ruby Flare Pearl / Wind Chill Pearl / Blizzard Pearl (2021) / Heavy Metal (2026+)"
+      ],
+      "note": "2026-27 price from listings, not Toyota"
+     }
+    ]
+   },
+   "XSE": {
+    "drivetrain": [
+     "FWD",
+     "AWD"
+    ],
+    "seats": [
+     7
+    ],
+    "msrpBaseUsd": 45245,
+    "msrpByDriveUsd": {
+     "FWD": 45245,
+     "AWD": 46135
+    },
+    "priceNote": "Toyota price list 1/5/24 (launch LE FWD $37,185, $500 lower per grade); DPH $1,395.",
+    "standard": [
+     "Toyota Safety Sense 2.0",
+     "Blind Spot Monitor + Rear Cross-Traffic Alert",
+     "hybrid 2.5L, 245 hp",
+     "3,500 lb towing (hitch optional except Woodland)",
+     "Premium Audio with Dynamic Navigation 9-in, JBL optional (XSE Plus Pkg); Apple CarPlay/Android Auto (press releases first mention WIRELESS CarPlay/AA for 2025; 2021-24 believed wired, unverified)",
+     "sport-tuned suspension",
+     "20-in dark wheels (FWD) / 18-in (AWD)",
+     "SofTex sport seats, heated",
+     "7 seats",
+     "hands-free sliding doors, moonroof",
+     "leather/ventilated seats via XSE Premium Pkg"
+    ],
+    "packages": [
+     {
+      "name": "XSE Plus Package",
+      "priceUsd": 1000,
+      "contents": [
+       "JBL 12-speaker",
+       "black roof rails",
+       "Dynamic Navigation",
+       "wireless charging"
+      ]
+     },
+     {
+      "name": "XSE Premium Package",
+      "priceUsd": 4000,
+      "contents": [
+       "XSE Plus contents",
+       "leather heated + ventilated front seats",
+       "driver memory (seat, wheel, mirrors)",
+       "power tilt/telescoping wheel",
+       "power-folding auto-dim mirrors with puddle lights",
+       "2nd/3rd-row sunshades"
+      ]
+     },
+     {
+      "name": "Entertainment Package (rear seat entertainment)",
+      "priceUsd": 1415,
+      "contents": [
+       "ceiling-mounted 1080p 11.6-in screen",
+       "HDMI",
+       "remote",
+       "2 wireless headphones"
+      ],
+      "note": "XLE/XSE needed their Plus package through 2025"
+     },
+     {
+      "name": "1500W inverter (120V AC)",
+      "priceUsd": 300,
+      "contents": [
+       "two 120V outlets"
+      ]
+     },
+     {
+      "name": "Special (extra-cost) paint",
+      "priceUsd": 425,
+      "contents": [
+       "Ruby Flare Pearl / Wind Chill Pearl / Blizzard Pearl (2021) / Heavy Metal (2026+)"
+      ],
+      "note": "2026-27 price from listings, not Toyota"
+     }
+    ]
+   },
+   "Woodland Edition": {
+    "drivetrain": [
+     "AWD"
+    ],
+    "seats": [
+     7
+    ],
+    "msrpBaseUsd": 48625,
+    "msrpByDriveUsd": {
+     "FWD": null,
+     "AWD": 48625
+    },
+    "priceNote": "Toyota price list 1/5/24 (launch LE FWD $37,185, $500 lower per grade); DPH $1,395.",
+    "standard": [
+     "Toyota Safety Sense 2.0",
+     "Blind Spot Monitor + Rear Cross-Traffic Alert",
+     "hybrid 2.5L, 245 hp",
+     "3,500 lb towing (hitch optional except Woodland)",
+     "Premium Audio with Dynamic Navigation 9-in, JBL 12-speaker; Apple CarPlay/Android Auto (press releases first mention WIRELESS CarPlay/AA for 2025; 2021-24 believed wired, unverified)",
+     "AWD only, nearly 0.5 in extra ground clearance",
+     "tow hitch (3,500 lb)",
+     "1500W/120V inverter",
+     "roof rails (crossbars through 2025)",
+     "JBL 12-speaker",
+     "18-in dark wheels",
+     "7 seats",
+     "SofTex heated front seats (Toyota 2026 release: XLE, XSE and Woodland get SofTex)"
+    ],
+    "packages": [
+     {
+      "name": "Entertainment Package (rear seat entertainment)",
+      "priceUsd": 1415,
+      "contents": [
+       "ceiling-mounted 1080p 11.6-in screen",
+       "HDMI",
+       "remote",
+       "2 wireless headphones"
+      ],
+      "note": "XLE/XSE needed their Plus package through 2025"
+     },
+     {
+      "name": "Special (extra-cost) paint",
+      "priceUsd": 425,
+      "contents": [
+       "Ruby Flare Pearl / Wind Chill Pearl / Blizzard Pearl (2021) / Heavy Metal (2026+)"
+      ],
+      "note": "2026-27 price from listings, not Toyota"
+     }
+    ]
+   },
+   "Limited": {
+    "drivetrain": [
+     "FWD",
+     "AWD"
+    ],
+    "seats": [
+     7
+    ],
+    "msrpBaseUsd": 49945,
+    "msrpByDriveUsd": {
+     "FWD": 49945,
+     "AWD": 51945
+    },
+    "priceNote": "Toyota price list 1/5/24 (launch LE FWD $37,185, $500 lower per grade); DPH $1,395.",
+    "standard": [
+     "Toyota Safety Sense 2.0",
+     "Blind Spot Monitor + Rear Cross-Traffic Alert",
+     "hybrid 2.5L, 245 hp",
+     "3,500 lb towing (hitch optional except Woodland)",
+     "Premium Audio with Dynamic Navigation 9-in, JBL 12-speaker; Apple CarPlay/Android Auto (press releases first mention WIRELESS CarPlay/AA for 2025; 2021-24 believed wired, unverified)",
+     "leather heated + ventilated front seats with memory",
+     "2nd-row captain's chairs with ottomans (FWD; AWD from 2022)",
+     "JBL 12-speaker",
+     "power tilt/telescoping wheel",
+     "chrome roof rails",
+     "18-in bright wheels"
+    ],
+    "packages": [
+     {
+      "name": "Entertainment Package (rear seat entertainment)",
+      "priceUsd": 1415,
+      "contents": [
+       "ceiling-mounted 1080p 11.6-in screen",
+       "HDMI",
+       "remote",
+       "2 wireless headphones"
+      ],
+      "note": "XLE/XSE needed their Plus package through 2025"
+     },
+     {
+      "name": "Digital Rearview Mirror",
+      "priceUsd": 200,
+      "contents": [
+       "camera mirror with HomeLink"
+      ]
+     },
+     {
+      "name": "1500W inverter (120V AC)",
+      "priceUsd": 300,
+      "contents": [
+       "two 120V outlets"
+      ]
+     },
+     {
+      "name": "Special (extra-cost) paint",
+      "priceUsd": 425,
+      "contents": [
+       "Ruby Flare Pearl / Wind Chill Pearl / Blizzard Pearl (2021) / Heavy Metal (2026+)"
+      ],
+      "note": "2026-27 price from listings, not Toyota"
+     }
+    ]
+   },
+   "Platinum": {
+    "drivetrain": [
+     "FWD",
+     "AWD"
+    ],
+    "seats": [
+     7
+    ],
+    "msrpBaseUsd": 53145,
+    "msrpByDriveUsd": {
+     "FWD": 53145,
+     "AWD": 53905
+    },
+    "priceNote": "Toyota price list 1/5/24 (launch LE FWD $37,185, $500 lower per grade); DPH $1,395.",
+    "standard": [
+     "Toyota Safety Sense 2.0",
+     "Blind Spot Monitor + Rear Cross-Traffic Alert",
+     "hybrid 2.5L, 245 hp",
+     "3,500 lb towing (hitch optional except Woodland)",
+     "Premium Audio with Dynamic Navigation 9-in, JBL 12-speaker; Apple CarPlay/Android Auto (press releases first mention WIRELESS CarPlay/AA for 2025; 2021-24 believed wired, unverified)",
+     "everything in Limited",
+     "heated 2nd-row captain's chairs with ottomans",
+     "10-in color Head-Up Display",
+     "Bird's Eye / Panoramic View Monitor 360",
+     "heated steering wheel",
+     "rain-sensing wipers",
+     "20-in wheels (FWD) / 18-in (AWD)",
+     "leather heated + ventilated front seats with memory (as Limited)"
+    ],
+    "packages": [
+     {
+      "name": "Entertainment Package (rear seat entertainment)",
+      "priceUsd": 1415,
+      "contents": [
+       "ceiling-mounted 1080p 11.6-in screen",
+       "HDMI",
+       "remote",
+       "2 wireless headphones"
+      ],
+      "note": "XLE/XSE needed their Plus package through 2025"
+     },
+     {
+      "name": "Digital Rearview Mirror",
+      "priceUsd": 200,
+      "contents": [
+       "camera mirror with HomeLink"
+      ]
+     },
+     {
+      "name": "1500W inverter (120V AC)",
+      "priceUsd": 300,
+      "contents": [
+       "two 120V outlets"
+      ]
+     },
+     {
+      "name": "Special (extra-cost) paint",
+      "priceUsd": 425,
+      "contents": [
+       "Ruby Flare Pearl / Wind Chill Pearl / Blizzard Pearl (2021) / Heavy Metal (2026+)"
+      ],
+      "note": "2026-27 price from listings, not Toyota"
+     }
+    ]
+   }
+  },
+  "2025": {
+   "LE": {
+    "drivetrain": [
+     "FWD",
+     "AWD"
+    ],
+    "seats": [
+     8
+    ],
+    "msrpBaseUsd": 39185,
+    "msrpByDriveUsd": {
+     "FWD": 39185,
+     "AWD": 41185
+    },
+    "priceNote": "Toyota price list 3/28/25 (LE FWD $39,185 = launch); DPH $1,450.",
+    "standard": [
+     "Toyota Safety Sense 2.0",
+     "Blind Spot Monitor + Rear Cross-Traffic Alert",
+     "hybrid 2.5L, 245 hp",
+     "3,500 lb towing (hitch optional except Woodland)",
+     "Advanced Rear Seat Reminder (radar)",
+     "8-in Toyota Audio Multimedia, wireless CarPlay/Android Auto",
+     "8 seats (2nd-row bench with stowable center seat)",
+     "fabric seats, 8-way power driver",
+     "3-zone auto climate",
+     "dual power sliding doors (not hands-free)",
+     "17-in alloy wheels",
+     "moonroof/roof rails/auto-dim mirror via LE Plus Pkg"
+    ],
+    "packages": [
+     {
+      "name": "LE Plus Package",
+      "priceUsd": 1700,
+      "contents": [
+       "power moonroof",
+       "auto-dim mirror + HomeLink",
+       "black roof rails",
+       "8 speakers",
+       "1-yr Remote Connect"
+      ]
+     },
+     {
+      "name": "Special (extra-cost) paint",
+      "priceUsd": 475,
+      "contents": [
+       "Ruby Flare Pearl / Wind Chill Pearl / Blizzard Pearl (2021) / Heavy Metal (2026+)"
+      ],
+      "note": "2026-27 price from listings, not Toyota"
+     }
+    ]
+   },
+   "XLE": {
+    "drivetrain": [
+     "FWD",
+     "AWD"
+    ],
+    "seats": [
+     7,
+     8
+    ],
+    "msrpBaseUsd": 43995,
+    "msrpByDriveUsd": {
+     "FWD": 43995,
+     "AWD": 45995
+    },
+    "priceNote": "Toyota price list 3/28/25 (LE FWD $39,185 = launch); DPH $1,450.",
+    "standard": [
+     "Toyota Safety Sense 2.0",
+     "Blind Spot Monitor + Rear Cross-Traffic Alert",
+     "hybrid 2.5L, 245 hp",
+     "3,500 lb towing (hitch optional except Woodland)",
+     "Advanced Rear Seat Reminder (radar)",
+     "12.3-in Toyota Audio Multimedia, wireless CarPlay/Android Auto",
+     "SofTex heated front seats",
+     "4-zone climate",
+     "hands-free (kick) power sliding doors",
+     "power liftgate",
+     "power moonroof",
+     "17-in wheels (18-in optional)",
+     "7-seat captain's chairs (Super Long Slide) or 8-seat FWD"
+    ],
+    "packages": [
+     {
+      "name": "XLE Plus Package",
+      "priceUsd": 885,
+      "contents": [
+       "JBL 12-speaker",
+       "black roof rails",
+       "12.3-in screen"
+      ]
+     },
+     {
+      "name": "Entertainment Package (rear seat entertainment)",
+      "priceUsd": 1415,
+      "contents": [
+       "ceiling-mounted 1080p 11.6-in screen",
+       "HDMI",
+       "remote",
+       "2 wireless headphones"
+      ],
+      "note": "XLE/XSE needed their Plus package through 2025"
+     },
+     {
+      "name": "1500W inverter (120V AC)",
+      "priceUsd": 300,
+      "contents": [
+       "two 120V outlets"
+      ]
+     },
+     {
+      "name": "Special (extra-cost) paint",
+      "priceUsd": 475,
+      "contents": [
+       "Ruby Flare Pearl / Wind Chill Pearl / Blizzard Pearl (2021) / Heavy Metal (2026+)"
+      ],
+      "note": "2026-27 price from listings, not Toyota"
+     }
+    ]
+   },
+   "XSE": {
+    "drivetrain": [
+     "FWD",
+     "AWD"
+    ],
+    "seats": [
+     7
+    ],
+    "msrpBaseUsd": 46640,
+    "msrpByDriveUsd": {
+     "FWD": 46640,
+     "AWD": 47530
+    },
+    "priceNote": "Toyota price list 3/28/25 (LE FWD $39,185 = launch); DPH $1,450.",
+    "standard": [
+     "Toyota Safety Sense 2.0",
+     "Blind Spot Monitor + Rear Cross-Traffic Alert",
+     "hybrid 2.5L, 245 hp",
+     "3,500 lb towing (hitch optional except Woodland)",
+     "Advanced Rear Seat Reminder (radar)",
+     "12.3-in Toyota Audio Multimedia, wireless CarPlay/Android Auto",
+     "sport-tuned suspension",
+     "20-in dark wheels (FWD) / 18-in (AWD)",
+     "SofTex sport seats, heated",
+     "7 seats",
+     "hands-free sliding doors, moonroof",
+     "leather/ventilated seats via XSE Premium Pkg"
+    ],
+    "packages": [
+     {
+      "name": "XSE Plus Package",
+      "priceUsd": 925,
+      "contents": [
+       "JBL 12-speaker",
+       "black roof rails"
+      ]
+     },
+     {
+      "name": "XSE Premium Package",
+      "priceUsd": 3880,
+      "contents": [
+       "XSE Plus contents",
+       "leather heated + ventilated front seats",
+       "driver memory (seat, wheel, mirrors)",
+       "power tilt/telescoping wheel",
+       "power-folding auto-dim mirrors with puddle lights",
+       "2nd/3rd-row sunshades"
+      ]
+     },
+     {
+      "name": "Entertainment Package (rear seat entertainment)",
+      "priceUsd": 1415,
+      "contents": [
+       "ceiling-mounted 1080p 11.6-in screen",
+       "HDMI",
+       "remote",
+       "2 wireless headphones"
+      ],
+      "note": "XLE/XSE needed their Plus package through 2025"
+     },
+     {
+      "name": "1500W inverter (120V AC)",
+      "priceUsd": 300,
+      "contents": [
+       "two 120V outlets"
+      ]
+     },
+     {
+      "name": "Special (extra-cost) paint",
+      "priceUsd": 475,
+      "contents": [
+       "Ruby Flare Pearl / Wind Chill Pearl / Blizzard Pearl (2021) / Heavy Metal (2026+)"
+      ],
+      "note": "2026-27 price from listings, not Toyota"
+     }
+    ]
+   },
+   "Woodland Edition": {
+    "drivetrain": [
+     "AWD"
+    ],
+    "seats": [
+     7
+    ],
+    "msrpBaseUsd": 50425,
+    "msrpByDriveUsd": {
+     "FWD": null,
+     "AWD": 50425
+    },
+    "priceNote": "Toyota price list 3/28/25 (LE FWD $39,185 = launch); DPH $1,450.",
+    "standard": [
+     "Toyota Safety Sense 2.0",
+     "Blind Spot Monitor + Rear Cross-Traffic Alert",
+     "hybrid 2.5L, 245 hp",
+     "3,500 lb towing (hitch optional except Woodland)",
+     "Advanced Rear Seat Reminder (radar)",
+     "12.3-in Toyota Audio Multimedia, wireless CarPlay/Android Auto",
+     "AWD only, nearly 0.5 in extra ground clearance",
+     "tow hitch (3,500 lb)",
+     "1500W/120V inverter",
+     "roof rails (crossbars through 2025)",
+     "JBL 12-speaker",
+     "18-in dark wheels",
+     "7 seats",
+     "SofTex heated front seats (Toyota 2026 release: XLE, XSE and Woodland get SofTex)"
+    ],
+    "packages": [
+     {
+      "name": "Entertainment Package (rear seat entertainment)",
+      "priceUsd": 1415,
+      "contents": [
+       "ceiling-mounted 1080p 11.6-in screen",
+       "HDMI",
+       "remote",
+       "2 wireless headphones"
+      ],
+      "note": "XLE/XSE needed their Plus package through 2025"
+     },
+     {
+      "name": "Special (extra-cost) paint",
+      "priceUsd": 475,
+      "contents": [
+       "Ruby Flare Pearl / Wind Chill Pearl / Blizzard Pearl (2021) / Heavy Metal (2026+)"
+      ],
+      "note": "2026-27 price from listings, not Toyota"
+     }
+    ]
+   },
+   "Limited": {
+    "drivetrain": [
+     "FWD",
+     "AWD"
+    ],
+    "seats": [
+     7
+    ],
+    "msrpBaseUsd": 50200,
+    "msrpByDriveUsd": {
+     "FWD": 50200,
+     "AWD": 52200
+    },
+    "priceNote": "Toyota price list 3/28/25 (LE FWD $39,185 = launch); DPH $1,450.",
+    "standard": [
+     "Toyota Safety Sense 2.0",
+     "Blind Spot Monitor + Rear Cross-Traffic Alert",
+     "hybrid 2.5L, 245 hp",
+     "3,500 lb towing (hitch optional except Woodland)",
+     "Advanced Rear Seat Reminder (radar)",
+     "12.3-in Toyota Audio Multimedia, wireless CarPlay/Android Auto",
+     "leather heated + ventilated front seats with memory",
+     "2nd-row captain's chairs with ottomans (FWD; AWD from 2022)",
+     "JBL 12-speaker",
+     "power tilt/telescoping wheel",
+     "chrome roof rails",
+     "18-in bright wheels",
+     "12.3-in digital gauge cluster; FridgeBox+vacuum available"
+    ],
+    "packages": [
+     {
+      "name": "Entertainment Package (rear seat entertainment)",
+      "priceUsd": 1415,
+      "contents": [
+       "ceiling-mounted 1080p 11.6-in screen",
+       "HDMI",
+       "remote",
+       "2 wireless headphones"
+      ],
+      "note": "XLE/XSE needed their Plus package through 2025"
+     },
+     {
+      "name": "Digital Rearview Mirror",
+      "priceUsd": 200,
+      "contents": [
+       "camera mirror with HomeLink"
+      ]
+     },
+     {
+      "name": "1500W inverter (120V AC)",
+      "priceUsd": 300,
+      "contents": [
+       "two 120V outlets"
+      ]
+     },
+     {
+      "name": "Vacuum + FridgeBox",
+      "priceUsd": null,
+      "contents": [
+       "console vacuum",
+       "FridgeBox cooler"
+      ],
+      "note": "not in 2025 SourceBook factory options; 2026 dealer 'Console Cooler/Vacuum Pkg' $2,895 per CarGurus"
+     },
+     {
+      "name": "Special (extra-cost) paint",
+      "priceUsd": 475,
+      "contents": [
+       "Ruby Flare Pearl / Wind Chill Pearl / Blizzard Pearl (2021) / Heavy Metal (2026+)"
+      ],
+      "note": "2026-27 price from listings, not Toyota"
+     }
+    ]
+   },
+   "Platinum": {
+    "drivetrain": [
+     "FWD",
+     "AWD"
+    ],
+    "seats": [
+     7
+    ],
+    "msrpBaseUsd": 56145,
+    "msrpByDriveUsd": {
+     "FWD": 56145,
+     "AWD": 56905
+    },
+    "priceNote": "Toyota price list 3/28/25 (LE FWD $39,185 = launch); DPH $1,450.",
+    "standard": [
+     "Toyota Safety Sense 2.0",
+     "Blind Spot Monitor + Rear Cross-Traffic Alert",
+     "hybrid 2.5L, 245 hp",
+     "3,500 lb towing (hitch optional except Woodland)",
+     "Advanced Rear Seat Reminder (radar)",
+     "12.3-in Toyota Audio Multimedia, wireless CarPlay/Android Auto",
+     "everything in Limited",
+     "heated 2nd-row captain's chairs with ottomans",
+     "10-in color Head-Up Display",
+     "Bird's Eye / Panoramic View Monitor 360",
+     "heated steering wheel",
+     "rain-sensing wipers",
+     "20-in wheels (FWD) / 18-in (AWD)",
+     "Vacuum + FridgeBox standard",
+     "12.3-in digital cluster",
+     "kick-sensor hands-free liftgate: optional (O) per 2025 SourceBook; standard status on Platinum unverified",
+     "leather heated + ventilated front seats with memory (as Limited)"
+    ],
+    "packages": [
+     {
+      "name": "Entertainment Package (rear seat entertainment)",
+      "priceUsd": 1415,
+      "contents": [
+       "ceiling-mounted 1080p 11.6-in screen",
+       "HDMI",
+       "remote",
+       "2 wireless headphones"
+      ],
+      "note": "XLE/XSE needed their Plus package through 2025"
+     },
+     {
+      "name": "Digital Rearview Mirror",
+      "priceUsd": 200,
+      "contents": [
+       "camera mirror with HomeLink"
+      ]
+     },
+     {
+      "name": "1500W inverter (120V AC)",
+      "priceUsd": 300,
+      "contents": [
+       "two 120V outlets"
+      ]
+     },
+     {
+      "name": "Special (extra-cost) paint",
+      "priceUsd": 475,
+      "contents": [
+       "Ruby Flare Pearl / Wind Chill Pearl / Blizzard Pearl (2021) / Heavy Metal (2026+)"
+      ],
+      "note": "2026-27 price from listings, not Toyota"
+     }
+    ]
+   }
+  },
+  "2026": {
+   "LE": {
+    "drivetrain": [
+     "FWD",
+     "AWD"
+    ],
+    "seats": [
+     8
+    ],
+    "msrpBaseUsd": 40420,
+    "msrpByDriveUsd": {
+     "FWD": 40420,
+     "AWD": 42420
+    },
+    "priceNote": "Toyota price list 2/26/26 (launch LE FWD $40,120); DPH $1,495. CarGurus later shows +$900 per grade (not confirmed by Toyota). Platinum FWD dropped.",
+    "standard": [
+     "Toyota Safety Sense 2.0",
+     "Blind Spot Monitor + Rear Cross-Traffic Alert",
+     "hybrid 2.5L, 245 hp",
+     "3,500 lb towing (hitch optional except Woodland)",
+     "Advanced Rear Seat Reminder (radar)",
+     "8-in Toyota Audio Multimedia, wireless CarPlay/Android Auto",
+     "8 seats (2nd-row bench with stowable center seat)",
+     "fabric seats, 8-way power driver",
+     "3-zone auto climate",
+     "dual power sliding doors (not hands-free)",
+     "17-in alloy wheels",
+     "power liftgate, auto-dim mirror, black roof rails, rear sunshades, 8 speakers now standard"
+    ],
+    "packages": [
+     {
+      "name": "Special (extra-cost) paint",
+      "priceUsd": 475,
+      "contents": [
+       "Ruby Flare Pearl / Wind Chill Pearl / Blizzard Pearl (2021) / Heavy Metal (2026+)"
+      ],
+      "note": "2026-27 price from listings, not Toyota"
+     }
+    ]
+   },
+   "XLE": {
+    "drivetrain": [
+     "FWD",
+     "AWD"
+    ],
+    "seats": [
+     7,
+     8
+    ],
+    "msrpBaseUsd": 45120,
+    "msrpByDriveUsd": {
+     "FWD": 45120,
+     "AWD": 47120
+    },
+    "priceNote": "Toyota price list 2/26/26 (launch LE FWD $40,120); DPH $1,495. CarGurus later shows +$900 per grade (not confirmed by Toyota). Platinum FWD dropped.",
+    "standard": [
+     "Toyota Safety Sense 2.0",
+     "Blind Spot Monitor + Rear Cross-Traffic Alert",
+     "hybrid 2.5L, 245 hp",
+     "3,500 lb towing (hitch optional except Woodland)",
+     "Advanced Rear Seat Reminder (radar)",
+     "12.3-in Toyota Audio Multimedia, wireless CarPlay/Android Auto",
+     "SofTex heated front seats",
+     "4-zone climate",
+     "hands-free (kick) power sliding doors",
+     "power liftgate",
+     "power moonroof",
+     "17-in wheels (18-in optional)",
+     "7-seat captain's chairs (Super Long Slide) or 8-seat FWD",
+     "black roof rails std; JBL standalone option"
+    ],
+    "packages": [
+     {
+      "name": "JBL Premium Audio (standalone)",
+      "priceUsd": 580,
+      "contents": [
+       "JBL 12-speaker"
+      ],
+      "note": "price from CarGurus/dealer listings, not Toyota"
+     },
+     {
+      "name": "Entertainment Package (rear seat entertainment)",
+      "priceUsd": 1415,
+      "contents": [
+       "ceiling-mounted 1080p 11.6-in screen",
+       "HDMI",
+       "remote",
+       "2 wireless headphones"
+      ],
+      "note": "2026 price from CarGurus"
+     },
+     {
+      "name": "Special (extra-cost) paint",
+      "priceUsd": 475,
+      "contents": [
+       "Ruby Flare Pearl / Wind Chill Pearl / Blizzard Pearl (2021) / Heavy Metal (2026+)"
+      ],
+      "note": "2026-27 price from listings, not Toyota"
+     }
+    ]
+   },
+   "XSE": {
+    "drivetrain": [
+     "FWD",
+     "AWD"
+    ],
+    "seats": [
+     7
+    ],
+    "msrpBaseUsd": 48345,
+    "msrpByDriveUsd": {
+     "FWD": 48345,
+     "AWD": 49235
+    },
+    "priceNote": "Toyota price list 2/26/26 (launch LE FWD $40,120); DPH $1,495. CarGurus later shows +$900 per grade (not confirmed by Toyota). Platinum FWD dropped.",
+    "standard": [
+     "Toyota Safety Sense 2.0",
+     "Blind Spot Monitor + Rear Cross-Traffic Alert",
+     "hybrid 2.5L, 245 hp",
+     "3,500 lb towing (hitch optional except Woodland)",
+     "Advanced Rear Seat Reminder (radar)",
+     "12.3-in Toyota Audio Multimedia, wireless CarPlay/Android Auto",
+     "sport-tuned suspension",
+     "20-in dark wheels (FWD) / 18-in (AWD)",
+     "SofTex sport seats, heated",
+     "7 seats",
+     "hands-free sliding doors, moonroof",
+     "JBL 12-speaker standard",
+     "leather/ventilated seats via XSE Premium Pkg"
+    ],
+    "packages": [
+     {
+      "name": "Entertainment Package (rear seat entertainment)",
+      "priceUsd": 1415,
+      "contents": [
+       "ceiling-mounted 1080p 11.6-in screen",
+       "HDMI",
+       "remote",
+       "2 wireless headphones"
+      ],
+      "note": "2026 price from CarGurus"
+     },
+     {
+      "name": "Special (extra-cost) paint",
+      "priceUsd": 475,
+      "contents": [
+       "Ruby Flare Pearl / Wind Chill Pearl / Blizzard Pearl (2021) / Heavy Metal (2026+)"
+      ],
+      "note": "2026-27 price from listings, not Toyota"
+     }
+    ]
+   },
+   "Woodland Edition": {
+    "drivetrain": [
+     "AWD"
+    ],
+    "seats": [
+     7
+    ],
+    "msrpBaseUsd": 51200,
+    "msrpByDriveUsd": {
+     "FWD": null,
+     "AWD": 51200
+    },
+    "priceNote": "Toyota price list 2/26/26 (launch LE FWD $40,120); DPH $1,495. CarGurus later shows +$900 per grade (not confirmed by Toyota). Platinum FWD dropped.",
+    "standard": [
+     "Toyota Safety Sense 2.0",
+     "Blind Spot Monitor + Rear Cross-Traffic Alert",
+     "hybrid 2.5L, 245 hp",
+     "3,500 lb towing (hitch optional except Woodland)",
+     "Advanced Rear Seat Reminder (radar)",
+     "12.3-in Toyota Audio Multimedia, wireless CarPlay/Android Auto",
+     "AWD only, nearly 0.5 in extra ground clearance",
+     "tow hitch (3,500 lb)",
+     "1500W/120V inverter",
+     "roof rails (crossbars through 2025)",
+     "JBL 12-speaker",
+     "18-in dark wheels",
+     "7 seats",
+     "SofTex heated front seats (Toyota 2026 release: XLE, XSE and Woodland get SofTex)"
+    ],
+    "packages": [
+     {
+      "name": "Entertainment Package (rear seat entertainment)",
+      "priceUsd": 1415,
+      "contents": [
+       "ceiling-mounted 1080p 11.6-in screen",
+       "HDMI",
+       "remote",
+       "2 wireless headphones"
+      ],
+      "note": "2026 price from CarGurus"
+     },
+     {
+      "name": "Special (extra-cost) paint",
+      "priceUsd": 475,
+      "contents": [
+       "Ruby Flare Pearl / Wind Chill Pearl / Blizzard Pearl (2021) / Heavy Metal (2026+)"
+      ],
+      "note": "2026-27 price from listings, not Toyota"
+     }
+    ]
+   },
+   "Limited": {
+    "drivetrain": [
+     "FWD",
+     "AWD"
+    ],
+    "seats": [
+     7
+    ],
+    "msrpBaseUsd": 51105,
+    "msrpByDriveUsd": {
+     "FWD": 51105,
+     "AWD": 53105
+    },
+    "priceNote": "Toyota price list 2/26/26 (launch LE FWD $40,120); DPH $1,495. CarGurus later shows +$900 per grade (not confirmed by Toyota). Platinum FWD dropped.",
+    "standard": [
+     "Toyota Safety Sense 2.0",
+     "Blind Spot Monitor + Rear Cross-Traffic Alert",
+     "hybrid 2.5L, 245 hp",
+     "3,500 lb towing (hitch optional except Woodland)",
+     "Advanced Rear Seat Reminder (radar)",
+     "12.3-in Toyota Audio Multimedia, wireless CarPlay/Android Auto",
+     "leather heated + ventilated front seats with memory",
+     "2nd-row captain's chairs with ottomans (FWD; AWD from 2022)",
+     "JBL 12-speaker",
+     "power tilt/telescoping wheel",
+     "chrome roof rails",
+     "18-in bright wheels",
+     "12.3-in digital gauge cluster; FridgeBox+vacuum available"
+    ],
+    "packages": [
+     {
+      "name": "Entertainment Package (rear seat entertainment)",
+      "priceUsd": 1415,
+      "contents": [
+       "ceiling-mounted 1080p 11.6-in screen",
+       "HDMI",
+       "remote",
+       "2 wireless headphones"
+      ],
+      "note": "2026 price from CarGurus"
+     },
+     {
+      "name": "Digital Rearview Mirror",
+      "priceUsd": 200,
+      "contents": [
+       "camera mirror with HomeLink"
+      ]
+     },
+     {
+      "name": "Vacuum + FridgeBox",
+      "priceUsd": null,
+      "contents": [
+       "console vacuum",
+       "FridgeBox cooler"
+      ],
+      "note": "not in 2025 SourceBook factory options; 2026 dealer 'Console Cooler/Vacuum Pkg' $2,895 per CarGurus"
+     },
+     {
+      "name": "Special (extra-cost) paint",
+      "priceUsd": 475,
+      "contents": [
+       "Ruby Flare Pearl / Wind Chill Pearl / Blizzard Pearl (2021) / Heavy Metal (2026+)"
+      ],
+      "note": "2026-27 price from listings, not Toyota"
+     }
+    ]
+   },
+   "Platinum": {
+    "drivetrain": [
+     "AWD"
+    ],
+    "seats": [
+     7
+    ],
+    "msrpBaseUsd": 57810,
+    "msrpByDriveUsd": {
+     "FWD": null,
+     "AWD": 57810
+    },
+    "priceNote": "Toyota price list 2/26/26 (launch LE FWD $40,120); DPH $1,495. CarGurus later shows +$900 per grade (not confirmed by Toyota). Platinum FWD dropped.",
+    "standard": [
+     "Toyota Safety Sense 2.0",
+     "Blind Spot Monitor + Rear Cross-Traffic Alert",
+     "hybrid 2.5L, 245 hp",
+     "3,500 lb towing (hitch optional except Woodland)",
+     "Advanced Rear Seat Reminder (radar)",
+     "12.3-in Toyota Audio Multimedia, wireless CarPlay/Android Auto",
+     "everything in Limited",
+     "heated 2nd-row captain's chairs with ottomans",
+     "10-in color Head-Up Display",
+     "Bird's Eye / Panoramic View Monitor 360",
+     "heated steering wheel",
+     "rain-sensing wipers",
+     "20-in wheels (FWD) / 18-in (AWD)",
+     "Vacuum + FridgeBox standard",
+     "12.3-in digital cluster",
+     "kick-sensor hands-free liftgate: optional (O) per 2025 SourceBook; standard status on Platinum unverified",
+     "leather heated + ventilated front seats with memory (as Limited)"
+    ],
+    "packages": [
+     {
+      "name": "Entertainment Package (rear seat entertainment)",
+      "priceUsd": 1415,
+      "contents": [
+       "ceiling-mounted 1080p 11.6-in screen",
+       "HDMI",
+       "remote",
+       "2 wireless headphones"
+      ],
+      "note": "2026 price from CarGurus"
+     },
+     {
+      "name": "Digital Rearview Mirror",
+      "priceUsd": 200,
+      "contents": [
+       "camera mirror with HomeLink"
+      ]
+     },
+     {
+      "name": "Special (extra-cost) paint",
+      "priceUsd": 475,
+      "contents": [
+       "Ruby Flare Pearl / Wind Chill Pearl / Blizzard Pearl (2021) / Heavy Metal (2026+)"
+      ],
+      "note": "2026-27 price from listings, not Toyota"
+     }
+    ]
+   }
+  },
+  "2027": {
+   "LE": {
+    "drivetrain": [
+     "FWD",
+     "AWD"
+    ],
+    "seats": [
+     8
+    ],
+    "msrpBaseUsd": 42900,
+    "msrpByDriveUsd": {
+     "FWD": 42900,
+     "AWD": 44900
+    },
+    "priceNote": "Toyota price list 12/2/26 = toyota.com; DPH $1,595. Limited dropped; Platinum AWD only.",
+    "standard": [
+     "Toyota Safety Sense 4.0 (adds Proactive Driving Assist, Safe Exit Assist, EDSS)",
+     "Blind Spot Monitor + Rear Cross-Traffic Alert",
+     "6th-gen hybrid, 251 hp, 39/35/37 mpg",
+     "3,500 lb towing (hitch optional except Woodland)",
+     "Advanced Rear Seat Reminder (radar)",
+     "Drive Recorder dash cam",
+     "12.3-in touchscreen + 12.3-in digital cluster on all grades",
+     "8 seats (2nd-row bench with stowable center seat)",
+     "fabric seats, 8-way power driver",
+     "3-zone auto climate",
+     "dual power sliding doors (not hands-free)",
+     "17-in alloy wheels",
+     "power liftgate, auto-dim mirror, black roof rails, rear sunshades, 8 speakers now standard",
+     "hands-free power liftgate (when no hitch)",
+     "kick-sensor rear liftgate"
+    ],
+    "packages": [
+     {
+      "name": "Special (extra-cost) paint",
+      "priceUsd": 475,
+      "contents": [
+       "Ruby Flare Pearl / Wind Chill Pearl / Blizzard Pearl (2021) / Heavy Metal (2026+)"
+      ],
+      "note": "2026-27 price from listings, not Toyota"
+     }
+    ]
+   },
+   "XLE": {
+    "drivetrain": [
+     "FWD",
+     "AWD"
+    ],
+    "seats": [
+     7,
+     8
+    ],
+    "msrpBaseUsd": 47700,
+    "msrpByDriveUsd": {
+     "FWD": 47700,
+     "AWD": 49700
+    },
+    "priceNote": "Toyota price list 12/2/26 = toyota.com; DPH $1,595. Limited dropped; Platinum AWD only.",
+    "standard": [
+     "Toyota Safety Sense 4.0 (adds Proactive Driving Assist, Safe Exit Assist, EDSS)",
+     "Blind Spot Monitor + Rear Cross-Traffic Alert",
+     "6th-gen hybrid, 251 hp, 39/35/37 mpg",
+     "3,500 lb towing (hitch optional except Woodland)",
+     "Advanced Rear Seat Reminder (radar)",
+     "Drive Recorder dash cam",
+     "12.3-in touchscreen + 12.3-in digital cluster on all grades",
+     "SofTex heated front seats",
+     "4-zone climate",
+     "hands-free (kick) power sliding doors",
+     "power liftgate",
+     "power moonroof",
+     "17-in wheels (18-in optional)",
+     "7-seat captain's chairs (Super Long Slide) or 8-seat FWD",
+     "black roof rails std; JBL standalone option"
+    ],
+    "packages": [
+     {
+      "name": "Entertainment Package (rear seat entertainment)",
+      "priceUsd": null,
+      "contents": [
+       "12.9-in touchscreen",
+       "HDMI",
+       "remote",
+       "2 wireless headphones"
+      ],
+      "note": "2027 price not published; offered on Woodland/XSE/Platinum"
+     },
+     {
+      "name": "Special (extra-cost) paint",
+      "priceUsd": 475,
+      "contents": [
+       "Ruby Flare Pearl / Wind Chill Pearl / Blizzard Pearl (2021) / Heavy Metal (2026+)"
+      ],
+      "note": "2026-27 price from listings, not Toyota"
+     }
+    ]
+   },
+   "XSE": {
+    "drivetrain": [
+     "FWD",
+     "AWD"
+    ],
+    "seats": [
+     7
+    ],
+    "msrpBaseUsd": 54300,
+    "msrpByDriveUsd": {
+     "FWD": 54300,
+     "AWD": 55200
+    },
+    "priceNote": "Toyota price list 12/2/26 = toyota.com; DPH $1,595. Limited dropped; Platinum AWD only.",
+    "standard": [
+     "Toyota Safety Sense 4.0 (adds Proactive Driving Assist, Safe Exit Assist, EDSS)",
+     "Blind Spot Monitor + Rear Cross-Traffic Alert",
+     "6th-gen hybrid, 251 hp, 39/35/37 mpg",
+     "3,500 lb towing (hitch optional except Woodland)",
+     "Advanced Rear Seat Reminder (radar)",
+     "Drive Recorder dash cam",
+     "12.3-in touchscreen + 12.3-in digital cluster on all grades",
+     "sport-tuned suspension",
+     "20-in dark wheels (FWD) / 18-in (AWD)",
+     "SofTex sport seats, heated",
+     "7 seats",
+     "hands-free sliding doors, moonroof",
+     "JBL 12-speaker standard",
+     "ventilated front seats, memory, Panoramic View Monitor (360), 10-in HUD, leather, heated 2nd-row captain's chairs with ottomans standard"
+    ],
+    "packages": [
+     {
+      "name": "Entertainment Package (rear seat entertainment)",
+      "priceUsd": null,
+      "contents": [
+       "12.9-in touchscreen",
+       "HDMI",
+       "remote",
+       "2 wireless headphones"
+      ],
+      "note": "2027 price not published; offered on Woodland/XSE/Platinum"
+     },
+     {
+      "name": "Special (extra-cost) paint",
+      "priceUsd": 475,
+      "contents": [
+       "Ruby Flare Pearl / Wind Chill Pearl / Blizzard Pearl (2021) / Heavy Metal (2026+)"
+      ],
+      "note": "2026-27 price from listings, not Toyota"
+     }
+    ]
+   },
+   "Woodland Edition": {
+    "drivetrain": [
+     "AWD"
+    ],
+    "seats": [
+     7
+    ],
+    "msrpBaseUsd": 53000,
+    "msrpByDriveUsd": {
+     "FWD": null,
+     "AWD": 53000
+    },
+    "priceNote": "Toyota price list 12/2/26 = toyota.com; DPH $1,595. Limited dropped; Platinum AWD only.",
+    "standard": [
+     "Toyota Safety Sense 4.0 (adds Proactive Driving Assist, Safe Exit Assist, EDSS)",
+     "Blind Spot Monitor + Rear Cross-Traffic Alert",
+     "6th-gen hybrid, 251 hp, 39/35/37 mpg",
+     "3,500 lb towing (hitch optional except Woodland)",
+     "Advanced Rear Seat Reminder (radar)",
+     "Drive Recorder dash cam",
+     "12.3-in touchscreen + 12.3-in digital cluster on all grades",
+     "AWD only, nearly 0.5 in extra ground clearance",
+     "tow hitch (3,500 lb)",
+     "1500W/120V inverter",
+     "roof rails (crossbars through 2025)",
+     "JBL 12-speaker",
+     "18-in dark wheels",
+     "7 seats",
+     "Panoramic View Monitor standard",
+     "SofTex heated front seats (Toyota 2026 release: XLE, XSE and Woodland get SofTex)"
+    ],
+    "packages": [
+     {
+      "name": "Entertainment Package (rear seat entertainment)",
+      "priceUsd": null,
+      "contents": [
+       "12.9-in touchscreen",
+       "HDMI",
+       "remote",
+       "2 wireless headphones"
+      ],
+      "note": "2027 price not published; offered on Woodland/XSE/Platinum"
+     },
+     {
+      "name": "Special (extra-cost) paint",
+      "priceUsd": 475,
+      "contents": [
+       "Ruby Flare Pearl / Wind Chill Pearl / Blizzard Pearl (2021) / Heavy Metal (2026+)"
+      ],
+      "note": "2026-27 price from listings, not Toyota"
+     }
+    ]
+   },
+   "Platinum": {
+    "drivetrain": [
+     "AWD"
+    ],
+    "seats": [
+     7
+    ],
+    "msrpBaseUsd": 59900,
+    "msrpByDriveUsd": {
+     "FWD": null,
+     "AWD": 59900
+    },
+    "priceNote": "Toyota price list 12/2/26 = toyota.com; DPH $1,595. Limited dropped; Platinum AWD only.",
+    "standard": [
+     "Toyota Safety Sense 4.0 (adds Proactive Driving Assist, Safe Exit Assist, EDSS)",
+     "Blind Spot Monitor + Rear Cross-Traffic Alert",
+     "6th-gen hybrid, 251 hp, 39/35/37 mpg",
+     "3,500 lb towing (hitch optional except Woodland)",
+     "Advanced Rear Seat Reminder (radar)",
+     "Drive Recorder dash cam",
+     "12.3-in touchscreen + 12.3-in digital cluster on all grades",
+     "everything in Limited",
+     "heated 2nd-row captain's chairs with ottomans",
+     "10-in color Head-Up Display",
+     "Bird's Eye / Panoramic View Monitor 360",
+     "heated steering wheel",
+     "rain-sensing wipers",
+     "20-in wheels (FWD) / 18-in (AWD)",
+     "Vacuum + FridgeBox standard",
+     "12.3-in digital cluster",
+     "kick-sensor hands-free liftgate: optional (O) per 2025 SourceBook; standard status on Platinum unverified",
+     "leather heated + ventilated front seats with memory (as Limited)"
+    ],
+    "packages": [
+     {
+      "name": "Entertainment Package (rear seat entertainment)",
+      "priceUsd": null,
+      "contents": [
+       "12.9-in touchscreen",
+       "HDMI",
+       "remote",
+       "2 wireless headphones"
+      ],
+      "note": "2027 price not published; offered on Woodland/XSE/Platinum"
+     },
+     {
+      "name": "Special (extra-cost) paint",
+      "priceUsd": 475,
+      "contents": [
+       "Ruby Flare Pearl / Wind Chill Pearl / Blizzard Pearl (2021) / Heavy Metal (2026+)"
+      ],
+      "note": "2026-27 price from listings, not Toyota"
+     }
+    ]
+   }
+  }
+ },
+ "yearChanges": {
+  "2021": [
+   "All-new 4th generation (TNGA-K), hybrid only (2.5L, 245 hp, 36 mpg combined FWD), optional electric AWD on every grade",
+   "Grades LE, XLE, XSE, Limited, Platinum",
+   "9 colours incl. new Cypress (6X5) and Blueprint (8X8); Blizzard Pearl extra-cost"
+  ],
+  "2022": [
+   "New Woodland Edition (AWD, nearly 0.5 in more ground clearance, Cement or Midnight Black)",
+   "Wind Chill Pearl replaces Blizzard Pearl",
+   "Super White renamed 'White' (040)",
+   "XLE gets optional 18-in wheels",
+   "2nd-row ottomans for Limited/Platinum AWD"
+  ],
+  "2023": [
+   "25th Anniversary Special Edition (XSE-based, 2,525 units, Celestial Silver or Wind Chill Pearl)",
+   "040 white renamed Ice Cap",
+   "Cement added to XSE (SourceBook); Predawn Gray dropped from XSE"
+  ],
+  "2024": [
+   "New XSE Premium Package (leather, ventilated, memory)",
+   "Darkened headlight chrome on LE/XLE, darker wheels on XSE AWD and Woodland"
+  ],
+  "2025": [
+   "Toyota Audio Multimedia replaces Toyota Audio (8-in LE, 12.3-in XLE+), wireless CarPlay/Android Auto",
+   "12.3-in digital gauge cluster on XSE/Woodland/Limited/Platinum",
+   "Advanced Rear Seat Reminder (radar)",
+   "Vacuum + FridgeBox std Platinum, available Limited",
+   "New interiors (Macadamia), new Platinum and Woodland wheels",
+   "Magnetic Gray Metallic added; Predawn Gray and Sunset Bronze dropped",
+   "Cypress added to Woodland",
+   "Special paint up to $475"
+  ],
+  "2026": [
+   "LE gets power liftgate, auto-dim mirror, rear sunshades, roof rails, 8 speakers as standard",
+   "XLE/XSE roof rails standard; XSE gets JBL standard; XLE JBL standalone option",
+   "Heavy Metal added (not Woodland); Ice Cap added to Woodland",
+   "Magnetic Gray and Celestial Silver dropped",
+   "Platinum FWD dropped (AWD only)"
+  ],
+  "2027": [
+   "6th-gen hybrid (251 hp, Li-ion, 37 mpg combined), new steering + brake systems",
+   "Toyota Safety Sense 4.0, Arene software, OTA, dash cam",
+   "12.3-in touchscreen + 12.3-in cluster on all grades",
+   "Limited dropped; XSE gains HUD, 360 camera, ventilated memory seats",
+   "Rear entertainment 12.9-in touchscreen",
+   "Storm Cloud added; Cypress discontinued",
+   "LE hands-free kick liftgate"
+  ]
+ },
+ "vinDecoding": {
+  "notes": "Positions 1-3 '5TD' = TMMI Princeton, Indiana, multipurpose passenger vehicle. Position 4 = grade/package (Toyota 23MY filing 23-005-01 plus vPIC partial decodes): K=LE, B=LE Plus Pkg, Y=XLE, J=XLE Plus Pkg, X=XSE, D=XSE Plus Pkg, Z=Limited, E=Platinum, C=Woodland Edition in practice. vPIC/Toyota call C 'XSE/XLE Dest pkg Hawaii / w/o Dest pkg', but real 5TDC VINs are listed as Woodland, so vPIC's 'XSE' for 5TDC is WRONG. G=no trim (unexplained). B/J/D stop after 2025, when the Plus packages were dropped. 25th Anniversary (2023) code unknown. Position 5 = drive: R=FWD (front motor only), S=AWD (rear motor). Position 6 = K (restraint set). Position 7 = E (40 series, 2WD) or F (45 series, 4WD). Position 8 = C (Sienna Hybrid). So 'SKFC' = AWD, 'RKEC' = FWD. Position 9 = check digit. Position 10 = model year: M=2021, N=2022, P=2023, R=2024, S=2025, T=2026, V=2027 (V not tested). Position 11 = S (TMMI plant). Positions 12-17 = serial. The VIN CANNOT give: paint colour, interior colour, 7 vs 8 seats on XLE, options other than the Plus/Premium flag in position 4 (XSE Premium Pkg, entertainment, inverter, digital mirror are not encoded), or MSRP. Test VINs: 5TDCSKFC0SS178222 = 2025 AWD, position 4 C = Woodland (dealer and JD Power: Cypress over Black). 5TDYSKFC4RS130836 = 2024 XLE AWD, model code 5407, 7-passenger. Colour is conflicting: Zeigler dealer listing says Midnight Black Metallic, JD Power says Wind Chill Pearl.",
+  "perVinOptionSources": [
+   {
+    "name": "NHTSA vPIC DecodeVinValues",
+    "url": "https://vpic.nhtsa.dot.gov/api/vehicles/DecodeVinValues/<VIN>?format=json",
+    "works": true,
+    "notes": "Free JSON API, decoded both VINs clean. Gives year, model, trim (from position 4; wrong for 'C', which it decodes as XSE although it is Woodland), drive, plant, engine. No colour, options or MSRP."
+   },
+   {
+    "name": "Toyota guest dealer app (window sticker / v-spec)",
+    "url": "https://guest.dealer.toyota.com/smui/window-sticker/pdf/<VIN> ; https://guest.dealer.toyota.com/v-spec/<dealerCd>/<VIN>",
+    "works": "unverified",
+    "notes": "Toyota's own Monroney/spec viewer. Behind an AWS WAF challenge; data comes from api.rti.toyota.com, which needs a token. Plain curl returns an Angular shell. Headless render gave 'not found' even for an in-stock control VIN, so the cause is unclear. Not tested in a real browser."
+   },
+   {
+    "name": "toyota.com guessed window-sticker URLs",
+    "url": "https://www.toyota.com/config/pub/static/windowsticker/<VIN>.pdf",
+    "works": false,
+    "notes": "502/404. Not a real endpoint."
+   },
+   {
+    "name": "api.toyotainventory.com monroney",
+    "url": "https://api.toyotainventory.com/vehicles/<VIN>/monroney",
+    "works": false,
+    "notes": "Expired TLS certificate, then 403. Dead."
+   },
+   {
+    "name": "JD Power VIN lookup",
+    "url": "https://www.jdpower.com/cars/vin-lookup-and-decoder/<vin>-vehicle-history-report",
+    "works": true,
+    "notes": "Free, HTTP 200. Gives trim, exterior/interior colour name, some equipment and base MSRP. Rebuilt from vendor data, not the actual sticker. 2025 VIN: Woodland AWD, Cypress/Black, $50,725. 2024 VIN: XLE AWD, Wind Chill Pearl (conflicts with dealer)."
+   },
+   {
+    "name": "Dealer listing search by VIN",
+    "url": "search engines / dealer.com inventory pages",
+    "works": true,
+    "notes": "Used-car listings often show colour, model code (e.g. 5407) and sometimes a window-sticker link, only while the car is listed."
+   },
+   {
+    "name": "caredge.com window sticker",
+    "url": "https://caredge.com/window-sticker",
+    "works": "unverified",
+    "notes": "Claims free OEM PDF for recent Toyota model years. Free account required (3 lookups per 10 min). Not tested."
+   },
+   {
+    "name": "iseecars window sticker",
+    "url": "https://www.iseecars.com/window-sticker-show?vin=<VIN>",
+    "works": false,
+    "notes": "Paid ($9.99). Returned 'unknown error' for the 2025 VIN."
+   },
+   {
+    "name": "monroneylabels.com",
+    "url": "https://www.monroneylabels.com/",
+    "works": false,
+    "notes": "Dealer printing service: /cars/<VIN> 403, /vin/<VIN> 404."
+   },
+   {
+    "name": "vindowsticker.com / windowstickerlookup.com / windowsticker.app",
+    "url": "https://www.vindowsticker.com/vin/<VIN>",
+    "works": false,
+    "notes": "404 or no connection. windowstickerlookup sends Toyota to iseecars (paid)."
+   },
+   {
+    "name": "Paid: monroneydecals, MarketCheck, Carfax, AutoCheck",
+    "url": null,
+    "works": "unverified",
+    "notes": "Not tested ($2-13). Any Toyota dealer can print the original window sticker or build sheet from a VIN."
+   }
+  ]
+ }
+}

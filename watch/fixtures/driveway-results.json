@@ -1,0 +1,176 @@
+[
+ {
+  "vehicleId": "88214694",
+  "vin": "5TDESKFC2PS107538",
+  "year": 2023,
+  "make": "Toyota",
+  "model": "Sienna",
+  "trim": "Hybrid Platinum",
+  "condition": "USED",
+  "mileage": 54502,
+  "msrp": 0,
+  "price": 42538,
+  "priceWithFees": 43351,
+  "priceInCents": 4253800,
+  "priceWithFeesInCents": 4335100,
+  "frozenPriceInCents": null,
+  "frozenPriceWithFeesInCents": null,
+  "previousPriceInCents": 4332500,
+  "previousPriceWithFeesInCents": 4413800,
+  "priceHasDropped": true,
+  "isLowMileage": false,
+  "isGoodDeal": false,
+  "shippingFee": 690,
+  "inventoryDate": "2026-11-02",
+  "fuel": "Hybrid",
+  "financeable": true,
+  "exteriorColor": {
+   "name": "Black"
+  },
+  "mpg": {
+   "city": 35,
+   "combined": 35,
+   "highway": 36
+  },
+  "image": {
+   "heroUrl": "https://vehicle-images.driveway.com/t_dw_iso/108990/5TDESKFC2PS107538/6af5b1f3b1bce2676331f801-ISOLATED.jpg",
+   "spinUrl": null
+  },
+  "availability": {
+   "inventoryInTransit": false,
+   "purchasePending": false,
+   "salesBooked": false,
+   "salesPending": false,
+   "orderSubmitted": false
+  },
+  "dealership": {
+   "state": "MI",
+   "fees": [
+    {
+     "type": "DOCUMENT",
+     "amountInCents": 28000
+    },
+    {
+     "type": "ADDITIONAL_FEES",
+     "amountInCents": 53300
+    }
+   ]
+  }
+ },
+ {
+  "vehicleId": "87932153",
+  "vin": "5TDXSKFC6RS135144",
+  "year": 2024,
+  "make": "Toyota",
+  "model": "Sienna",
+  "trim": "Hyb XSE",
+  "condition": "USED",
+  "mileage": 40066,
+  "msrp": 0,
+  "price": 43291,
+  "priceWithFees": 44104,
+  "priceInCents": 4329100,
+  "priceWithFeesInCents": 4410400,
+  "frozenPriceInCents": null,
+  "frozenPriceWithFeesInCents": null,
+  "previousPriceInCents": 4371600,
+  "previousPriceWithFeesInCents": 4452900,
+  "priceHasDropped": true,
+  "isLowMileage": false,
+  "isGoodDeal": false,
+  "shippingFee": 690,
+  "inventoryDate": "2026-10-21",
+  "fuel": "Hybrid",
+  "financeable": true,
+  "exteriorColor": {
+   "name": "Black"
+  },
+  "mpg": {
+   "city": 35,
+   "combined": 35,
+   "highway": 36
+  },
+  "image": {
+   "heroUrl": "https://vehicle-images.driveway.com/t_dw_iso/108990/5TDXSKFC6RS135144/6afcd585d90a8ac7b6176169-ISOLATED.jpg",
+   "spinUrl": null
+  },
+  "availability": {
+   "inventoryInTransit": false,
+   "purchasePending": false,
+   "salesBooked": false,
+   "salesPending": false,
+   "orderSubmitted": false
+  },
+  "dealership": {
+   "state": "MI",
+   "fees": [
+    {
+     "type": "DOCUMENT",
+     "amountInCents": 28000
+    },
+    {
+     "type": "ADDITIONAL_FEES",
+     "amountInCents": 53300
+    }
+   ]
+  }
+ },
+ {
+  "vehicleId": "88649520",
+  "vin": "5TDYSKFC4TS277892",
+  "year": 2026,
+  "make": "Toyota",
+  "model": "Sienna",
+  "trim": "Hyb XLE",
+  "condition": "CPO",
+  "mileage": 5662,
+  "msrp": 0,
+  "price": 51995,
+  "priceWithFees": 52394,
+  "priceInCents": 5199500,
+  "priceWithFeesInCents": 5239400,
+  "frozenPriceInCents": null,
+  "frozenPriceWithFeesInCents": null,
+  "previousPriceInCents": null,
+  "previousPriceWithFeesInCents": null,
+  "priceHasDropped": false,
+  "isLowMileage": false,
+  "isGoodDeal": false,
+  "shippingFee": 690,
+  "inventoryDate": "2026-11-30",
+  "fuel": "Hybrid",
+  "financeable": true,
+  "exteriorColor": {
+   "name": "White"
+  },
+  "mpg": {
+   "city": 35,
+   "combined": 35,
+   "highway": 36
+  },
+  "image": {
+   "heroUrl": "https://vehicle-images.driveway.com/t_dw_iso/109645/5TDYSKFC4TS277892/6b123120a93f8b8de2e1b643-ISOLATED.jpg",
+   "spinUrl": null
+  },
+  "availability": {
+   "inventoryInTransit": false,
+   "purchasePending": false,
+   "salesBooked": false,
+   "salesPending": false,
+   "orderSubmitted": false
+  },
+  "dealership": {
+   "state": "WI",
+   "fees": [
+    {
+     "type": "DOCUMENT",
+     "amountInCents": 39900
+    },
+    {
+     "type": "ADDITIONAL_FEES",
+     "amountInCents": 0
+    }
+   ]
+  }
+ }
+]
