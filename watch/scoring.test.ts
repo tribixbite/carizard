@@ -150,7 +150,7 @@ describe("grade credit", () => {
 describe("build-record seat material", () => {
   const opt = (name: string) => ({ group: "Seating", code: "", name });
   test("one stated material is used; several say nothing", () => {
-    expect(buildSeatMaterial({ options: [opt("SofTex Seat Trim"), opt("Front Heated Bucket Seats")] })).toBe("SofTex synthetic leather");
+    expect(buildSeatMaterial({ options: [opt("SofTex Seat Trim"), opt("Front Heated Bucket Seats")] })).toBe("SofTex leatherette");
     expect(buildSeatMaterial({ options: [opt("Leather Seat Trim"), opt("Leather Seat Material")] })).toBe("leather");
     expect(buildSeatMaterial({ options: [opt("Fabric Seat Trim"), opt("Leather Seat Trim")] })).toBe(null);
     expect(buildSeatMaterial(null)).toBe(null);

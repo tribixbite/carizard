@@ -51,6 +51,8 @@ describe("search box", () => {
     expect(matchesQuery(r, parseQuery("leather"))).toBe(true);
     expect(matchesQuery(r, parseQuery("=leather"))).toBe(false);
     expect(matchesQuery(row(), parseQuery("interior:=leather"))).toBe(true);
+    // Bare material words look only at the interior, not at equipment text.
+    expect(matchesQuery(row({ interior: "Gray SofTex leatherette", standard: ["leather-wrapped steering wheel"] }), parseQuery("=leather"))).toBe(false);
   });
   test("an unknown prefix stays part of the word", () => {
     expect(parseQuery("foo:bar")).toEqual([[{ text: "foo:bar", neg: false, field: null }]]);
@@ -81,8 +83,11 @@ describe("page labels", () => {
   });
   test("interior keeps the listing's material, else the grade's, and drops non-interior text", () => {
     expect(interiorLabel("Black leather", ["SofTex heated front seats"])).toBe("Black leather");
-    expect(interiorLabel("Gray", ["SofTex heated front seats"])).toBe("Gray SofTex synthetic leather (per grade)");
+    expect(interiorLabel("Gray", ["SofTex heated front seats"])).toBe("Gray SofTex leatherette (per grade)");
     expect(interiorLabel("Gray", ["leather/ventilated seats via XSE Premium Pkg", "leather heated + ventilated front seats"])).toBe("Gray leather (per grade)");
+    // A build record upgrades (XSE Premium leather) but never downgrades (a Limited's generic "cloth").
+    expect(interiorLabel("Black", ["SofTex sport seats, heated"], "leather")).toBe("Black leather (build record)");
+    expect(interiorLabel("Gray", ["leather heated + ventilated front seats"], "cloth")).toBe("Gray leather (per grade)");
     expect(interiorLabel("Roof Rails", [])).toBe("");
     expect(interiorLabel(null, ["fabric seats, 8-way power driver"])).toBe("cloth (per grade)");
   });

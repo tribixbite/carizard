@@ -1586,7 +1586,10 @@ const SEAT_MATERIAL = /leather|softex|cloth|fabric|suede|vinyl/i;
 
 /** A seat material in display form, from any text naming one. */
 const materialName = (t: string): string | null =>
-  /softex/i.test(t) ? "SofTex synthetic leather" : /leather/i.test(t) ? "leather" : /fabric|cloth/i.test(t) ? "cloth" : null;
+  /softex/i.test(t) ? "SofTex leatherette" : /leather/i.test(t) ? "leather" : /fabric|cloth/i.test(t) ? "cloth" : null;
+
+/** Seat materials from plainest to richest. */
+const MATERIAL_RANK: Readonly<Record<string, number>> = { cloth: 0, "SofTex leatherette": 1, leather: 2 };
 
 /**
  * The seat material a JD Power build record states ("Seating: SofTex Seat Trim"), when it names
@@ -1606,12 +1609,15 @@ export function buildSeatMaterial(b: Pick<Build, "options"> | null): string | nu
  */
 export function interiorLabel(interior: string | null | undefined, standard: string[], buildMaterial: string | null = null): string {
   const text = interior && INTERIOR_WORDS.test(interior) ? interior.trim() : "";
-  if (SEAT_MATERIAL.test(text)) return text.replace(/softex/i, "SofTex synthetic leather");
-  if (buildMaterial) return [text, `${buildMaterial} (build record)`].filter(Boolean).join(" ");
+  if (SEAT_MATERIAL.test(text)) return text.replace(/softex/i, "SofTex leatherette");
   const item = standard.find((x) => /softex/i.test(x)) ?? standard.find((x) => /leather/i.test(x) && !/pkg|package/i.test(x))
     ?? standard.find((x) => /fabric|cloth/i.test(x));
-  const material = item ? materialName(item) : null;
-  return [text, material ? `${material} (per grade)` : ""].filter(Boolean).join(" ");
+  const graded = item ? materialName(item) : null;
+  // A build record can show an upgrade (an XSE's Premium Package leather) but not a downgrade:
+  // generic records list a base style's cloth even for a Limited, which always has leather.
+  if (buildMaterial && (!graded || MATERIAL_RANK[buildMaterial] > MATERIAL_RANK[graded]))
+    return [text, `${buildMaterial} (build record)`].filter(Boolean).join(" ");
+  return [text, graded ? `${graded} (per grade)` : ""].filter(Boolean).join(" ");
 }
 
 /** Serialise the inventory for the page: every tracked VIN, with ranking and value for Siennas. */
@@ -1648,6 +1654,7 @@ h1{font-size:17px;margin:0 0 2px}#updated,#count{color:var(--dim);font-size:12.5
 .controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .controls input[type=search],.controls select{background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:9px 10px;font-size:15px;min-height:42px}
 .controls input[type=search]{flex:1 1 100%;min-width:0}.controls select{flex:1 1 0;min-width:0}.controls label{display:flex;align-items:center;gap:6px;color:var(--dim);min-height:42px}
+@media (max-width:560px){.controls label{flex:1 1 100%;min-height:32px}}
 .controls input[type=checkbox]{width:20px;height:20px}
 #list{display:grid;gap:12px;padding:12px;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr))}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;min-width:0}.body>*{overflow-wrap:anywhere}
@@ -1681,7 +1688,7 @@ function writePage(inv: Inventory): void {
 <body><header><h1>Car inventory <a class="rep" href="https://carizard.win/analysis.html">sales history &amp; price model →</a></h1><div id="updated"></div>
 <div class="controls">
 <input id="q" type="search" placeholder='blue awd leather price<50k mi<30k · "black leather"' aria-label="Search" title='Words must all match. "Quotes" keep a phrase together, =word matches whole words only, -word excludes, a comma or "or" gives alternatives. paint:, interior:, trim:, drive:, dealer:, source: limit a word to one field. price<50k, mi<=30000, year>=2023, value<55k, days>30 limit numbers.'>
-<details class="help"><summary>Search tips</summary><p>Words must all match: <code>blue awd leather</code>. <code>"black leather"</code> keeps a phrase together; <code>=leather</code> skips leatherette; <code>-xse</code> excludes; <code>blue, cypress</code> or <code>blue or cypress</code> gives alternatives. <code>interior:black</code>, <code>paint:</code>, <code>trim:</code>, <code>drive:</code>, <code>dealer:</code>, <code>source:</code> limit a word to one field. <code>price&lt;50k</code>, <code>mi&lt;=30000</code>, <code>year&gt;=2023</code>, <code>value&lt;55k</code>, <code>days&gt;30</code> limit numbers. The address keeps the search, so a link opens the same view.</p></details>
+<details class="help"><summary>Search tips</summary><p>Words must all match: <code>blue awd leather</code>. <code>"black leather"</code> keeps a phrase together; <code>=leather</code> skips leatherette and SofTex; <code>-xse</code> excludes; <code>blue, cypress</code> or <code>blue or cypress</code> gives alternatives. <code>interior:black</code>, <code>paint:</code>, <code>trim:</code>, <code>drive:</code>, <code>dealer:</code>, <code>source:</code> limit a word to one field. <code>price&lt;50k</code>, <code>mi&lt;=30000</code>, <code>year&gt;=2023</code>, <code>value&lt;55k</code>, <code>days&gt;30</code> limit numbers. The address keeps the search, so a link opens the same view.</p></details>
 <select id="family" aria-label="Model"></select>
 <select id="scope" aria-label="Which listings"><option value="matches">Used matches</option><option value="new">For comparison (new cars, RAV4)</option><option value="all">All tracked</option><option value="rejected">Rejected only</option></select>
 <select id="sort" aria-label="Sort"><option value="value">Best value</option><option value="price">Lowest price</option><option value="miles">Lowest miles</option><option value="newest">Newest</option><option value="year">Newest year</option><option value="drop">Biggest drop</option><option value="market">Most below market</option></select>

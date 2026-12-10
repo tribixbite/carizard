@@ -65,6 +65,8 @@ const NUM_ALIASES: Record<string, NumKey> = {
 };
 
 const DRIVE_WORDS = /^(awd|fwd|rwd|4wd)$/i;
+/** Seat-material words look only at the interior: "leather" mustn't match "leather-wrapped steering wheel". */
+const MATERIAL_WORDS = /^(leather|leatherette|softex|cloth|fabric)$/i;
 
 /** "50k" → 50000, "49,500" → 49500, "2023" → 2023; NaN when not a number. */
 const parseNumber = (s: string): number => {
@@ -98,7 +100,8 @@ export function parseQuery(q: string): Term[][] {
     }
     if (m[10] || (!m[5] && !m[6] && !m[7] && m[9]?.toLowerCase() === "or")) { groups.push([]); continue; }
     // A bare drivetrain word means the drivetrain: "awd" mustn't match a rejection reason like "not AWD".
-    const field = m[6] ? FIELD_ALIASES[m[6].toLowerCase()] ?? null : DRIVE_WORDS.test(m[9] ?? "") ? "drive" : null;
+    const bare = m[9] ?? "";
+    const field = m[6] ? FIELD_ALIASES[m[6].toLowerCase()] ?? null : DRIVE_WORDS.test(bare) ? "drive" : MATERIAL_WORDS.test(bare) ? "interior" : null;
     // An unknown "name:" prefix stays part of the word (e.g. a time "10:30" or a typo).
     const text = ((m[6] && !field ? `${m[6]}:` : "") + (m[8] ?? m[9] ?? "")).toLowerCase().trim();
     if (text) cur.push({ text, neg: m[5] === "-", field, ...(m[7] ? { whole: true } : {}) });
@@ -268,20 +271,29 @@ function render(): void {
   $("list").innerHTML = rows.map(card).join("") || `<p class="empty">Nothing matches these filters.</p>`;
 }
 
+/** Put the filter values into the controls (after a load or an address change). */
+function syncControls(): void {
+  const fam = $<HTMLSelectElement>("family");
+  const fams = Array.from(fam.options, (o) => o.value);
+  filters.family = fams.includes(filters.family) ? filters.family : "all";
+  $<HTMLInputElement>("q").value = filters.q; fam.value = filters.family; $<HTMLSelectElement>("scope").value = filters.scope;
+  $<HTMLSelectElement>("sort").value = filters.sort; $<HTMLInputElement>("gone").checked = filters.showGone;
+}
+
 function bind(): void {
-  Object.assign(filters, filtersFromHash(location.hash));
   const q = $<HTMLInputElement>("q"), fam = $<HTMLSelectElement>("family"), scope = $<HTMLSelectElement>("scope");
   const sort = $<HTMLSelectElement>("sort"), gone = $<HTMLInputElement>("gone");
-  q.value = filters.q; fam.value = filters.family; scope.value = filters.scope; sort.value = filters.sort; gone.checked = filters.showGone;
+  const fams = [...new Set(data.rows.map((r) => r.family ?? "other"))].sort();
+  fam.innerHTML = `<option value="all">All models</option>${fams.map((f) => `<option value="${f}">${f}</option>`).join("")}`;
+  Object.assign(filters, filtersFromHash(location.hash));
+  syncControls();
   q.addEventListener("input", () => { filters.q = q.value; render(); });
   fam.addEventListener("change", () => { filters.family = fam.value; render(); });
   scope.addEventListener("change", () => { filters.scope = scope.value as Filters["scope"]; render(); });
   sort.addEventListener("change", () => { filters.sort = sort.value as SortKey; render(); });
   gone.addEventListener("change", () => { filters.showGone = gone.checked; render(); });
-  const fams = [...new Set(data.rows.map((r) => r.family ?? "other"))].sort();
-  fam.innerHTML = `<option value="all">All models</option>${fams.map((f) => `<option value="${f}">${f}</option>`).join("")}`;
-  fam.value = fams.includes(filters.family) || filters.family === "all" ? filters.family : "all";
-  filters.family = fam.value;
+  // A link opened while the page is already showing changes only the address after "#".
+  window.addEventListener("hashchange", () => { Object.assign(filters, filtersFromHash(location.hash)); syncControls(); render(); });
   $("updated").textContent = `Last search ${ago(data.lastRun)} (${new Date(data.lastRun).toLocaleString()})`;
 }
 
