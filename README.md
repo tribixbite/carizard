@@ -161,6 +161,7 @@ An hourly used-car listings watcher for 3-row AWD hybrids (mainly the 2021+ Toyo
     - The same AWD, year (2021+), price, distance and colour rules apply. A RAV4 that passes them is recorded with the reason "2 rows (for comparison)" and appears under the page's "For comparison" filter. It is never a match, ranked, posted or notified.
     - RAV4s that fail another rule stay under "Rejected only" / "All tracked".
     - Gas RAV4s aren't tracked.
+    - Every new 2027 Sienna in the US (`toyota-sienna-2027-new-us`, cars.com, any price, up to 25 pages; 262 listed on 2026-12-11), as comparables for a dealer negotiation. The local search's $55k cap and cheapest-first page limit had kept only 14.
     - Carvana's RAV4 search leaves out gray (from 2026-12-10): with gray it ran to 8 pages, past the 6-page cap, and the colour rule rejects grays anyway.
     - A colour taken out of a Carvana search is listed in that search's `dropped`. Its cars then end as "no longer searched" (`untracked`; `end_reason = 'untracked'` in history.db) instead of counting as sales. The 79 gray RAV4s marked gone at 21:07Z on 2026-12-10, before this existed, were corrected by hand. It isn't inferred from the filter, because Carvana's "Green" results include cars it labels black, silver and red.
     - analysis.md's "RAV4 Hybrid and Prime for comparison": AWD asking prices by year and grade, used and new (any colour, as the market sample), then the used ones that pass every other rule, cheapest first.

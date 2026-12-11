@@ -219,8 +219,10 @@ interface CarsSearch {
   slug: string; make: string; yearMin: number;
   /** Search id (listing searchId); defaults to the slug. */
   id?: string;
-  /** Nationwide (run once, distances from the GRR ZIP), used stock, no price cap, optionally one colour slug. */
-  national?: { color?: string };
+  /** Nationwide (run once, distances from the GRR ZIP), no price cap, used stock unless `stock` says new, optionally one colour slug. */
+  national?: { color?: string; stock?: "new" | "used" };
+  /** Result pages read at most (default CARS_MAX_PAGES). */
+  maxPages?: number;
   /** Also run cars.com's history filters on this search every HISTORY_EVERY_MS. */
   history?: boolean;
 }
@@ -228,6 +230,9 @@ const CARS_SEARCHES: CarsSearch[] = [
   { make: "toyota", slug: "toyota-sienna", yearMin: 2021, history: true },
   // Every green 4th-generation Sienna in the US, for the sales history (the criteria apply later).
   { make: "toyota", slug: "toyota-sienna", yearMin: 2021, id: "toyota-sienna-green-us", national: { color: "green" }, history: true },
+  // Every new 2027 Sienna in the US, any price, as comparables for a dealer negotiation (2026-12-11).
+  // The local search's $55k cap and cheapest-first page limit left out most of them; 262 listed then.
+  { make: "toyota", slug: "toyota-sienna", yearMin: 2027, id: "toyota-sienna-2027-new-us", national: { stock: "new" }, maxPages: 25 },
   { make: "toyota", slug: "toyota-highlander_hybrid", yearMin: 2020 },
   { make: "toyota", slug: "toyota-grand_highlander_hybrid", yearMin: 2025 },
   { make: "hyundai", slug: "hyundai-santa_fe_hev", yearMin: 2025 },
@@ -485,7 +490,7 @@ const unescapeHtml = (s: string): string =>
 
 export function carsUrl(s: CarsSearch, zip: string, page: number, extra: Record<string, string> = {}): string {
   const q = new URLSearchParams(s.national
-    ? { zip, maximum_distance: "all", year_min: String(s.yearMin), stock_type: "used", sort: "list_price", page: String(page), ...extra }
+    ? { zip, maximum_distance: "all", year_min: String(s.yearMin), stock_type: s.national.stock ?? "used", sort: "list_price", page: String(page), ...extra }
     : {
       zip, maximum_distance: String(RADIUS_MI), list_price_max: String(CAP_ALL_IN),
       year_min: String(s.yearMin), stock_type: "all", include_shippable: "true", sort: "list_price", page: String(page), ...extra,
@@ -1203,7 +1208,7 @@ const HISTORY_FALSE_AFTER = 2;
 const loadFlags = (): HistoryFlags => (existsSync(HISTORY_FLAGS_PATH) ? JSON.parse(readFileSync(HISTORY_FLAGS_PATH, "utf8")) : {});
 
 /** Read every results page of a cars.com search (up to maxPages); complete = nothing left unread. */
-async function readCars(s: CarsSearch, origin: Origin, extra: Record<string, string> = {}, maxPages = CARS_MAX_PAGES): Promise<{ listings: Listing[]; complete: boolean }> {
+async function readCars(s: CarsSearch, origin: Origin, extra: Record<string, string> = {}, maxPages = s.maxPages ?? CARS_MAX_PAGES): Promise<{ listings: Listing[]; complete: boolean }> {
   const id = `${s.id ?? s.slug}@${origin}`;
   const listings: Listing[] = [];
   let pages = 1, complete = true;
