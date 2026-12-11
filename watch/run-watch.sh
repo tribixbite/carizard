@@ -12,6 +12,8 @@ flock -n 9 || { echo "$(date -Is) previous run still active, skipping" >>"$DIR/w
 cd "$DIR/.." || exit 1
 # The private shortlist whose VINs the report marks 📄 (kept outside this public repository).
 [ -f "$HOME/git/highlander/REPLACEMENT-VEHICLES.md" ] && export WATCH_CURATED_DOC="$HOME/git/highlander/REPLACEMENT-VEHICLES.md"
+# LAN phone for CarMax/Edmunds/CarGurus colours: the Saga, pinned to 5555 with `adb tcpip` (until it reboots).
+export WATCH_PHONE_SERIAL="${WATCH_PHONE_SERIAL:-192.168.0.202:5555}"
 
 # Post one plain message to the watcher's Discord webhook (JSON built by jq, so any text is safe).
 discord() {
