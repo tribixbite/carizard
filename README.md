@@ -290,3 +290,21 @@ An hourly used-car listings watcher for 3-row AWD hybrids (mainly the 2021+ Toyo
 - The $8,000 not-blue/green repaint charge is far above the market's colour premium (green +$1,060 overall, n.s. for AWD; blue none); it's kept as the buyer's preference unless they say otherwise.
 - JD Power builds fill slowly (40/run; partial coverage). Toyota's window-sticker viewer returned no data; a per-VIN option source with full coverage is still missing.
 - Not done: Edmunds nationwide green search; history `misses` counts start fresh (flags written before 2026-12-08 still have single-miss falses until the next passes).
+
+## 2027 Sienna alert and toyota.com tracker (added 2026-12-14)
+
+`watch/toyota-2027.ts`, run every 10 minutes by cron through `watch/run-toyota-2027.sh` (log: `watch/toyota-2027.log`).
+
+- **Source:** toyota.com's dealer inventory API, which lists every Toyota dealer's stock, including cars still in build or in transit, with MSRP, advertised price, paint, accessories and a pre-sold flag.
+  - The API answers only with an `x-aws-waf-token` header that the page's own `AwsWafIntegration` script issues, so the query runs inside a toyota.com tab on the LAN phone's Chrome (`openPhoneChrome().evaluate`).
+- **Tracked:** every 2027 Sienna within 150 mi of Grand Rapids (49506) or DTW (48242).
+  - Each car keeps first/last seen, its price history and when it went pre-sold.
+  - It is **gone** after 3 runs in a row without it. Gone means sold and delivered, or moved to a dealer outside the area; toyota.com doesn't say which.
+  - State: `watch/toyota-2027.json`. Full table after every run: `watch/toyota-2027.md` and `.csv`. All three are gitignored.
+- **Alert:** the first time a wanted car is listed and not pre-sold, it sends an urgent Termux notification (opens the dealer's page) and a Discord post that pings the buyer.
+  - Wanted: an XSE or Woodland Edition in Cement (01H5), Blueprint (08X8) or Storm Cloud (01L6), within 80 mi of either point.
+  - A wanted car that was pre-sold alerts if the pre-sale falls through.
+  - The first run only records a baseline. It was seeded with a dump from 11:44 local time on 2026-12-14. Seven wanted cars were already listed then (five available, two pre-sold).
+  - The Discord ping needs the buyer's numeric user id in `watch/discord-mention.id` (gitignored) or `WATCH_DISCORD_MENTION`. Without it the post names @tribixbite as plain text, which doesn't ping.
+  - Three failed runs in a row post one notice to Discord, and one more when runs work again.
+- Woodland Edition 2027 paints are Cement, Ice Cap and Midnight Black only, so a blue Woodland can't appear; the blue alerts can only be XSEs.

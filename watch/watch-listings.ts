@@ -792,16 +792,21 @@ function render(matches: StateEntry[], newVins: Set<string>, drops: Map<string, 
 /** How long a phone notification may take before it is abandoned. */
 const NOTIFY_TIMEOUT_MS = 25_000;
 
+/** A Termux notification; `urgent` raises it as a heads-up with vibration. */
+export interface TermuxNote { id: string; title: string; content: string; action?: string; urgent?: boolean }
+
 /**
- * Post the phone notification. termux-notification can hang for good when the Termux:API app is
+ * Post a phone notification. termux-notification can hang for good when the Termux:API app is
  * frozen, and `timeout` can't stop it here: crond (started from a shell that blocks signals) passes
  * its blocked SIGALRM/SIGTERM on, so a 25 s `timeout` hung a run for 65 min (2026-12-14). The
  * client runs in its own process group (setsid) and the whole group gets SIGKILL, which can't be blocked.
+ * Returns false when Termux:API didn't answer in time.
  */
-async function notify(title: string, content: string): Promise<void> {
+export async function termuxNotify(n: TermuxNote): Promise<boolean> {
   const p = Bun.spawn(
-    ["setsid", "termux-notification", "--id", "highlander-watch", "--title", title, "--content", content,
-      "--action", `termux-open ${PHONE_COPY}`],
+    ["setsid", "termux-notification", "--id", n.id, "--title", n.title, "--content", n.content,
+      ...(n.action ? ["--action", n.action] : []),
+      ...(n.urgent ? ["--priority", "max", "--vibrate", "500,300,500,300,500"] : [])],
     { stdout: "ignore", stderr: "ignore" },
   );
   let timer: ReturnType<typeof setTimeout> | undefined;
@@ -810,8 +815,13 @@ async function notify(title: string, content: string): Promise<void> {
     new Promise<boolean>((done) => { timer = setTimeout(() => done(true), NOTIFY_TIMEOUT_MS); }),
   ]);
   clearTimeout(timer);
-  if (timedOut) {
-    try { process.kill(-p.pid, "SIGKILL"); } catch { p.kill("SIGKILL"); }
+  if (timedOut) { try { process.kill(-p.pid, "SIGKILL"); } catch { p.kill("SIGKILL"); } }
+  return !timedOut;
+}
+
+/** The watcher's own notification, which opens the markdown copy on the phone. */
+async function notify(title: string, content: string): Promise<void> {
+  if (!(await termuxNotify({ id: "highlander-watch", title, content, action: `termux-open ${PHONE_COPY}` }))) {
     log(`notification: no answer from Termux:API in ${NOTIFY_TIMEOUT_MS / 1000} s; abandoned`);
   }
 }

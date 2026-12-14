@@ -387,6 +387,11 @@ export interface PhoneChrome {
   load: (url: string) => Promise<string>;
   /** GET a same-origin JSON API from a tab on `pageUrl` (loaded first if the tab is elsewhere). */
   getJson: <T>(pageUrl: string, apiPath: string) => Promise<T>;
+  /**
+   * Run `fn(arg)` inside a tab on `pageUrl` (loaded first if the tab is on another origin), for
+   * APIs that need the page's own scripts, e.g. toyota.com's bot-manager token.
+   */
+  evaluate: <T, A>(pageUrl: string, fn: (arg: A) => Promise<T>, arg: A) => Promise<T>;
   close: () => Promise<void>;
 }
 
@@ -429,19 +434,27 @@ export async function openPhoneChrome(log: (m: string) => void): Promise<PhoneCh
     }
     return page.content();
   };
+  /** Put the tab on `pageUrl` unless it is already on that origin. */
+  const onOrigin = async (pageUrl: string): Promise<void> => {
+    if (new URL(page.url() === "about:blank" ? "about:blank" : page.url()).origin !== new URL(pageUrl).origin) {
+      await page.goto(pageUrl, { waitUntil: "domcontentloaded", timeout: 90_000 });
+      await Bun.sleep(8_000); // let the bot manager's script set its cookies
+    }
+  };
   return {
     load,
     async getJson<T>(pageUrl: string, apiPath: string): Promise<T> {
-      if (new URL(page.url() === "about:blank" ? "about:blank" : page.url()).origin !== new URL(pageUrl).origin) {
-        await page.goto(pageUrl, { waitUntil: "domcontentloaded", timeout: 90_000 });
-        await Bun.sleep(8_000); // let the bot manager's script set its cookies
-      }
+      await onOrigin(pageUrl);
       const [status, text] = await page.evaluate(async (p: string) => {
         const r = await fetch(p, { headers: { accept: "application/json" } });
         return [r.status, await r.text()] as [number, string];
       }, apiPath);
       if (status !== 200) throw new Error(`HTTP ${status} ${apiPath.slice(0, 80)}`);
       return JSON.parse(text) as T;
+    },
+    async evaluate<T, A>(pageUrl: string, fn: (arg: A) => Promise<T>, arg: A): Promise<T> {
+      await onOrigin(pageUrl);
+      return await page.evaluate(fn as (a: unknown) => Promise<T>, arg) as T;
     },
     async close(): Promise<void> {
       await page.goto("about:blank").catch(() => undefined);
