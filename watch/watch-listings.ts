@@ -789,13 +789,31 @@ function render(matches: StateEntry[], newVins: Set<string>, drops: Map<string, 
   return out.join("\n");
 }
 
+/** How long a phone notification may take before it is abandoned. */
+const NOTIFY_TIMEOUT_MS = 25_000;
+
+/**
+ * Post the phone notification. termux-notification can hang for good when the Termux:API app is
+ * frozen, and `timeout` can't stop it here: crond (started from a shell that blocks signals) passes
+ * its blocked SIGALRM/SIGTERM on, so a 25 s `timeout` hung a run for 65 min (2026-12-14). The
+ * client runs in its own process group (setsid) and the whole group gets SIGKILL, which can't be blocked.
+ */
 async function notify(title: string, content: string): Promise<void> {
   const p = Bun.spawn(
-    ["timeout", "25", "termux-notification", "--id", "highlander-watch", "--title", title, "--content", content,
+    ["setsid", "termux-notification", "--id", "highlander-watch", "--title", title, "--content", content,
       "--action", `termux-open ${PHONE_COPY}`],
     { stdout: "ignore", stderr: "ignore" },
   );
-  await p.exited;
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const timedOut = await Promise.race([
+    p.exited.then(() => false),
+    new Promise<boolean>((done) => { timer = setTimeout(() => done(true), NOTIFY_TIMEOUT_MS); }),
+  ]);
+  clearTimeout(timer);
+  if (timedOut) {
+    try { process.kill(-p.pid, "SIGKILL"); } catch { p.kill("SIGKILL"); }
+    log(`notification: no answer from Termux:API in ${NOTIFY_TIMEOUT_MS / 1000} s; abandoned`);
+  }
 }
 
 // ---------------------------------------------------------------- Discord

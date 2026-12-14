@@ -390,6 +390,20 @@ export interface PhoneChrome {
   close: () => Promise<void>;
 }
 
+/**
+ * Close every blank tab in the phone's Chrome. The `am start … about:blank` that wakes Chrome
+ * opens a new tab each time, and nothing closed them: 26 had piled up by 2026-12-14. Only
+ * about:blank tabs are touched.
+ */
+async function closeBlankTabs(port: number): Promise<void> {
+  try {
+    const tabs = await (await fetch(`http://127.0.0.1:${port}/json/list`, { signal: AbortSignal.timeout(5_000) })).json() as { id: string; type: string; url: string }[];
+    for (const t of tabs) {
+      if (t.type === "page" && t.url === "about:blank") await fetch(`http://127.0.0.1:${port}/json/close/${t.id}`, { signal: AbortSignal.timeout(5_000) });
+    }
+  } catch { /* best effort: a leftover tab costs memory, not correctness */ }
+}
+
 /** Open one tab in the phone's Chrome (starting Chrome if needed). */
 export async function openPhoneChrome(log: (m: string) => void): Promise<PhoneChrome> {
   const port = await connectPhone(log);
@@ -399,6 +413,7 @@ export async function openPhoneChrome(log: (m: string) => void): Promise<PhoneCh
     await Bun.sleep(5_000);
     if (!(await alive())) throw new Error(`Chrome DevTools not reachable on ${PHONE_SERIAL}`);
   }
+  await closeBlankTabs(port);
   const { default: puppeteer } = await import("/data/data/com.termux/files/home/git/termux-tools/kitesurf-mcp/node_modules/puppeteer-core/lib/puppeteer/puppeteer-core.js");
   const browser = await puppeteer.connect({ browserURL: `http://127.0.0.1:${port}`, defaultViewport: null, protocolTimeout: 120_000 });
   const page = await browser.newPage();
