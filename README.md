@@ -43,6 +43,7 @@ An hourly used-car listings watcher for 3-row AWD hybrids (mainly the 2021+ Toyo
   - Every results page is read. cars.com serves 24 listings per page and ignores `page_size`; until 2026-12-07 the watcher stopped after the first 24 of each search.
   - Dealers outside the radius who ship (cars.com's "shippable" cards: `isaContext` `STANDARD_SHIPPABLE`, with `shipPrice`) are accepted, with the shipping fee added to the all-in price ($1,500 estimated when the fee isn't stated). None appeared in the Sienna searches on 2026-12-07. The "nearby" cards cars.com appends past the radius, with no shipping offer, stay excluded. Fetched with headless Chromium using a phone user-agent.
 - **Carvana:** AWD Siennas, AWD Highlander/Grand Highlander hybrids, Santa Fe and Ascent, any colour. Fetched with the local Kitesurf engine over CDP.
+  - Results are sorted by lowest price (from 2026-12-14). Carvana's default order reshuffles between page loads, so multi-page searches repeated some cars and skipped others (3 unsorted RAV4 pages: 31 distinct cars in 67 cards), and skipped cars counted toward "gone". Sorted: 71 distinct in 72.
 - **Green Siennas nationwide (2026-12-08 to 2026-12-14):** cars.com, Autotrader and Carvana searches for every green 2021+ Sienna in the US fed the sales history. Retired with the colour preference; their cars ended as "no longer searched".
 - **Other sources (Siennas only, `watch/sources.ts`):**
   - **CarGurus, TrueCar and eBay Motors** through AutoTempest's results feed (JSON, 100 mi of each ZIP, AWD). The feed has no colour. Requests are signed with a constant from AutoTempest's own web bundle; if they change it, the search shows up as an error in the log.
@@ -154,7 +155,7 @@ An hourly used-car listings watcher for 3-row AWD hybrids (mainly the 2021+ Toyo
     - Only the local cars.com searches list new cars, so these are all within reach.
   - **RAV4 Hybrid and RAV4 Prime** (from 2026-12-09, the buyer's call): tracked for comparison only, like new cars.
     - The RAV4 seats five in two rows, so it fails the 3-row rule.
-    - Sources: cars.com (`rav4_hybrid`, `rav4_prime` and `rav4_plug_in_hybrid`, which holds the 2025+ Primes; both ZIPs, 50 mi) and Carvana (AWD, 36+ mpg, any colour, up to 20 result pages; 15 on 2026-12-14).
+    - Sources: cars.com (`rav4_hybrid`, `rav4_prime` and `rav4_plug_in_hybrid`, which holds the 2025+ Primes; both ZIPs, 50 mi) and Carvana (AWD, 36+ mpg, any colour, up to 20 result pages; 11 on 2026-12-14).
     - The same AWD, year (2021+), price and distance rules apply. A RAV4 that passes them is recorded with the reason "2 rows (for comparison)" and appears under the page's "For comparison" filter. It is never a match, ranked, posted or notified.
     - RAV4s that fail another rule stay under "Rejected only" / "All tracked".
     - Gas RAV4s aren't tracked.

@@ -236,7 +236,7 @@ interface CarvanaSearch {
 }
 /** Carvana result pages read per search unless the search says otherwise. */
 const CARVANA_MAX_PAGES = 6;
-/** All-colour AWD RAV4 hybrids under the price cap filled 15 pages on 2026-12-14; the others 2–3. */
+/** All-colour AWD RAV4 hybrids under the price cap filled 11 pages (sorted) on 2026-12-14; the others 2–3. */
 const CARVANA_RAV4_PAGES = 20;
 const CARVANA_SEARCHES: CarvanaSearch[] = [
   {
@@ -431,25 +431,29 @@ async function fetchDom(url: string, attempts = 2): Promise<string> {
 
 /** Load a page in the local Kitesurf engine (started on demand) and return its rendered HTML. */
 async function fetchKitesurf(url: string): Promise<string> {
-  await Bun.spawn(["bun", KITESURF_CLI, "start"], { stdout: "ignore", stderr: "ignore" }).exited;
-  const browser = await puppeteer.connect({ browserWSEndpoint: KITESURF_WS });
-  try {
-    for (let attempt = 1; attempt <= 2; attempt++) {
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    // Connect afresh each attempt: Kitesurf's engine has died mid-search under the long all-colour
+    // Carvana RAV4 search (after 8 and 13 pages, 2026-12-14). `start` brings up a new engine, and
+    // a connection kept from the first attempt would only fail again with "Connection closed".
+    await Bun.spawn(["bun", KITESURF_CLI, "start"], { stdout: "ignore", stderr: "ignore" }).exited;
+    let browser: Awaited<ReturnType<typeof puppeteer.connect>> | null = null;
+    try {
+      browser = await puppeteer.connect({ browserWSEndpoint: KITESURF_WS });
       const page = await browser.newPage();
       try {
         const res = await page.goto(url, { waitUntil: "load", timeout: 90_000 });
         const html: string = await page.evaluate(() => document.documentElement.outerHTML);
         if (res?.status() === 200 && html.length > 50_000) return html;
         log(`kitesurf attempt ${attempt}: HTTP ${res?.status()} ${html.length} B ${url}`);
-      } catch (e) {
-        log(`kitesurf attempt ${attempt} failed: ${(e as Error).message} ${url}`);
       } finally {
         await page.close().catch(() => {});
       }
-      await Bun.sleep(60_000);
+    } catch (e) {
+      log(`kitesurf attempt ${attempt} failed: ${(e as Error).message} ${url}`);
+    } finally {
+      browser?.disconnect();
     }
-  } finally {
-    browser.disconnect();
+    if (attempt < 2) await Bun.sleep(60_000);
   }
   throw new Error(`blocked: ${url}`);
 }
@@ -526,8 +530,13 @@ export function parseCars(html: string, origin: Origin, searchId: string, nation
 
 // ---------------------------------------------------------------- Carvana
 
+/**
+ * A results page of a Carvana search. Sorted by lowest price: Carvana's default order reshuffles
+ * between page loads, so pages repeated cars and skipped others (3 unsorted RAV4 pages held 31
+ * distinct cars in 67 cards; sorted, 71 in 72, 2026-12-14), and skipped cars counted as missing.
+ */
 const carvanaUrl = (s: CarvanaSearch, page: number): string =>
-  `https://www.carvana.com/cars/filters?cvnaid=${Buffer.from(JSON.stringify({ filters: s.filters })).toString("base64")}&page=${page}`;
+  `https://www.carvana.com/cars/filters?cvnaid=${Buffer.from(JSON.stringify({ sortBy: "LowestPrice", filters: s.filters })).toString("base64")}&page=${page}`;
 
 /** Return the balanced {...} JSON object starting at `start`, honouring strings and escapes. */
 function sliceObject(text: string, start: number): string | null {
