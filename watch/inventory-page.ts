@@ -18,7 +18,7 @@ export interface PageRow {
   deal: string | null;
   /** Dollars below the site's market average (negative = above). */
   belowMarket: number | null;
-  /** Sienna value score (all-in + miles + lapsed warranties + repaint); null for other models. */
+  /** Sienna value score (all-in + tax + miles + lapsed warranties + age + history − grade credit); null for other models. */
   value: number | null;
   /** What the value score adds to the price, e.g. "+$5,250 miles, +$4,500 warranty (basic, powertrain)". */
   valueNote: string | null;

@@ -44,20 +44,26 @@ describe("warranty use", () => {
   });
 });
 
-test("value score parts: tax, miles, warranty, age, history, paint, ToyotaCare", () => {
+test("value score parts: tax, miles, warranty, age, history, ToyotaCare; paint doesn't count", () => {
   const l = van({ history: { noAccidents: true, oneOwner: true, cleanTitle: true, personalUse: true } });
   const v = siennaValue({ listing: l }, NOW);
   const warranty = warrantyUse(l, NOW).reduce((n, w) => n + w.penalty, 0);
-  expect(v).toMatchObject({ tax: 2_100, mileCost: 8_400, ageCost: 6_370, history: 0, repaint: 0, toyotaCare: 0, warranty });
+  expect(v).toMatchObject({ tax: 2_100, mileCost: 8_400, ageCost: 6_370, history: 0, toyotaCare: 0, warranty });
   expect(v.effective).toBe(35_000 + 2_100 + 8_400 + warranty + 6_370);
   const n = siennaValue({ listing: van({ year: 2026, miles: 2, allIn: 50_000, specs: { stockType: "New" }, history: l.history }) }, NOW);
   expect(n).toMatchObject({ warranty: 0, ageCost: 0, toyotaCare: 350 });
   expect(n.effective).toBe(50_000 + 3_000 + 0 - 350);
-  expect(siennaValue({ listing: van({ paint: "Midnight Black Metallic", colorGeneric: "black" }) }, NOW).repaint).toBe(8_000);
+  expect(siennaValue({ listing: van({ paint: "Midnight Black Metallic", colorGeneric: "black", history: l.history }) }, NOW).effective).toBe(v.effective);
 });
 
 describe("judge", () => {
   test("a matching van passes", () => expect(judge(van()).ok).toBe(true));
+  test("any colour passes, on every model", () => {
+    for (const [paint, colorGeneric] of [["Super White", "white"], ["Midnight Black Metallic", "black"], ["Cement", "gray"], [null, ""]] as const) {
+      expect(judge(van({ paint, colorGeneric })).ok).toBe(true);
+      expect(judge(van({ make: "Toyota", model: "Highlander Hybrid", trim: "XLE 7-Passenger", year: 2022, paint, colorGeneric })).ok).toBe(true);
+    }
+  });
   test("FWD, over 100k, over the cap, no price", () => {
     expect(judge(van({ drivetrain: "Front-wheel Drive" })).reason).toBe("not AWD");
     expect(judge(van({ miles: 100_500 })).reason).toBe("over 100k mi (hybrid warranty)");
@@ -158,11 +164,11 @@ describe("build-record seat material", () => {
 });
 
 describe("searchCovers", () => {
-  test("only a Carvana search's dropped colours are out of scope", () => {
-    expect(searchCovers("cv-rav4", { colorGeneric: "gray" })).toBe(false);
-    expect(searchCovers("cv-rav4", { colorGeneric: "Silver" })).toBe(true);
-    // The green facet also returns black Siennas; they stay covered.
-    expect(searchCovers("cv-sienna-green", { colorGeneric: "black" })).toBe(true);
-    expect(searchCovers("toyota-sienna@GRR", { colorGeneric: "gray" })).toBe(true);
+  test("retired searches no longer cover their cars; running ones do", () => {
+    expect(searchCovers("cv-sienna-green")).toBe(false);
+    expect(searchCovers("toyota-sienna-green-us@GRR")).toBe(false);
+    expect(searchCovers("toyota-sienna-2027-new-us@GRR")).toBe(false);
+    expect(searchCovers("cv-rav4")).toBe(true);
+    expect(searchCovers("toyota-sienna@GRR")).toBe(true);
   });
 });

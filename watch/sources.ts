@@ -7,8 +7,7 @@
  *    and "eb"). Requests carry a SHA-256 token built with a constant from AutoTempest's own
  *    front-end bundle; if they rotate it, requests fail and the search is reported as an error.
  *  - Autotrader: search page through headless Chromium (curl gets Akamai's block page); listings
- *    come from its schema.org ld+json block. Distance is computed from the dealer's ZIP. Also
- *    searched nationwide for green Siennas (one page holds them all).
+ *    come from its schema.org ld+json block. Distance is computed from the dealer's ZIP.
  *  - Driveway (Lithia): public JSON search API; every car ships, with its fee in the data.
  *  - Edmunds: through a dedicated LAN phone's real Chrome over adb-forwarded DevTools; includes
  *    CarMax's national stock with transfer to Michigan.
@@ -230,13 +229,12 @@ export function autotraderListing(c: SchemaCar, origin: Origin, searchId: string
   });
 }
 
-/** Autotrader searches: AWD Siennas around each centre, plus every green 2021+ Sienna nationwide. */
+/** Autotrader searches: AWD Siennas around each centre. */
 const AUTOTRADER_SEARCHES: { id: string; origin: Origin; national: boolean; params: (env: SourceEnv, o: Origin) => Record<string, string> }[] = [
   ...(["GRR", "DTW"] as Origin[]).map((origin) => ({
     id: "autotrader-sienna", origin, national: false,
     params: (env: SourceEnv, o: Origin) => ({ zip: env.zips[o], searchRadius: String(env.radiusMi), maxPrice: String(env.priceCap), driveGroup: "AWD4WD" }),
   })),
-  { id: "autotrader-sienna-green-us", origin: "GRR", national: true, params: (env, o) => ({ zip: env.zips[o], searchRadius: "0", extColorsSimple: "GREEN" }) },
 ];
 
 export async function searchAutotrader(env: SourceEnv): Promise<SourceRun> {

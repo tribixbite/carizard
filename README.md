@@ -6,18 +6,16 @@ An hourly used-car listings watcher for 3-row AWD hybrids (mainly the 2021+ Toyo
 
 ## Criteria
 
-**Criteria:** 3-row and AWD. Over 25 mpg combined. 2nd-row captain's chairs, with room for 3 car seats (2 in the captain's chairs, 1 in the 3rd row). An IIHS TSP/TSP+ award for that model year **or** a 5-star NHTSA overall rating. Blue preferred, silver allowed. No Kia, Mazda, Volvo, Palisade, light grey, or white minivans. Within 50 mi of GRR (49506) or DTW (48242), or online delivery.
+**Criteria:** 3-row and AWD. Over 25 mpg combined. 2nd-row captain's chairs, with room for 3 car seats (2 in the captain's chairs, 1 in the 3rd row). An IIHS TSP/TSP+ award for that model year **or** a 5-star NHTSA overall rating. Any colour. No Kia, Mazda, Volvo or Palisade. Within 50 mi of GRR (49506) or DTW (48242), or online delivery.
 
 **Update 2026-12-03:**
 - An **8-seat Sienna** (2021+) now counts. Its 2nd-row middle seat lifts out and leaves two outboard seats with a walk-through, though a seat base stays on the floor (r/ToyotaSienna owner reports). Every 2021+ Sienna AWD trim qualifies whichever seating it has.
 - An 8-seat **Highlander, Grand Highlander, Ascent or Santa Fe** still doesn't count. Their 2nd row is a 60/40 bench with a fixed middle.
-- "Cool" colors (red, green) are acceptable alongside blue and silver.
-- Toyota **Heavy Metal** and **Predawn Gray Mica** are allowed. Other grays (Cement, Magnetic Gray, Magnetite Gray) stay excluded.
 - An hourly watcher (`watch/watch-listings.ts`) re-runs these searches; see "Hourly listings watcher" below. Price under $55k all-in: vehicle + dealer fees + shipping, before tax, title and plates.
 
-**Sources:** cars.com searches (49506 and 48242, 50 mi) and their detail pages; Carvana filtered search (AWD, blue/silver, 6–8 seats, over 25 mpg); NHTSA 5-Star API; IIHS TSP lists for 2020–2026; listing photos checked by eye for seating. All data is from 2026-12-03.
+**Sources:** cars.com searches (49506 and 48242, 50 mi) and their detail pages; Carvana filtered search (AWD, 6–8 seats, over 25 mpg); NHTSA 5-Star API; IIHS TSP lists for 2020–2026; listing photos checked by eye for seating. All data is from 2026-12-03.
 
-**"Deepwater Blue Pearl"** is a Chrysler/Dodge/Ram paint, and no qualifying 3-row AWD vehicle offers it. The closest colors are Toyota **Blueprint** (dark navy) and Hyundai **Atlantis Blue**.
+**Colour (2026-12-14):** no colour is required, rejected or scored. Until then the watcher enforced one buyer's preference (blue/green favoured, white/black/most greys rejected on non-Siennas, an $8,000 repaint charge on other Sienna colours) and ran nationwide green-Sienna trackers; all of that was removed so the watcher suits anyone shopping these models.
 
 **Prices:** cars.com "all-in" = vehicle price + $280 MI doc fee + $24–34 CVR fee, as the dealer posts it. Carvana's shipping depends on the buyer's location. Carvana quotes shipping to the buyer's location at checkout. The search-tile data showed feesMinusShipping = 0.
 
@@ -44,10 +42,10 @@ An hourly used-car listings watcher for 3-row AWD hybrids (mainly the 2021+ Toyo
 - **cars.com:** Sienna 2021+, Highlander Hybrid 2020+, Grand Highlander Hybrid 2025+, Santa Fe HEV 2025+ and Ascent 2025+, each within 100 mi of 49506 and 48242, up to $55k.
   - Every results page is read. cars.com serves 24 listings per page and ignores `page_size`; until 2026-12-07 the watcher stopped after the first 24 of each search.
   - Dealers outside the radius who ship (cars.com's "shippable" cards: `isaContext` `STANDARD_SHIPPABLE`, with `shipPrice`) are accepted, with the shipping fee added to the all-in price ($1,500 estimated when the fee isn't stated). None appeared in the Sienna searches on 2026-12-07. The "nearby" cards cars.com appends past the radius, with no shipping offer, stay excluded. Fetched with headless Chromium using a phone user-agent.
-- **Carvana:** AWD Siennas in any colour, plus AWD Highlander/Grand Highlander hybrids, Santa Fe and Ascent in the allowed colors. Fetched with the local Kitesurf engine over CDP.
-- **Green Siennas nationwide (from 2026-12-08), for the sales history:** every used green 2021+ Sienna in the US, any trim, drivetrain or price, on cars.com (`exterior_color_slugs[]=green`, `maximum_distance=all`; 71 cars), Autotrader (`extColorsSimple=GREEN`, `searchRadius=0`; 92) and Carvana (colour Green); about 125 VINs in all. The criteria still apply to them as to any listing; they're tracked so every green Sienna's listing and sale is recorded.
+- **Carvana:** AWD Siennas, AWD Highlander/Grand Highlander hybrids, Santa Fe and Ascent, any colour. Fetched with the local Kitesurf engine over CDP.
+- **Green Siennas nationwide (2026-12-08 to 2026-12-14):** cars.com, Autotrader and Carvana searches for every green 2021+ Sienna in the US fed the sales history. Retired with the colour preference; their cars ended as "no longer searched".
 - **Other sources (Siennas only, `watch/sources.ts`):**
-  - **CarGurus, TrueCar and eBay Motors** through AutoTempest's results feed (JSON, 100 mi of each ZIP, AWD). The feed has no colour, so a Sienna seen only there is ranked as if it needs a repaint. Requests are signed with a constant from AutoTempest's own web bundle; if they change it, the search shows up as an error in the log.
+  - **CarGurus, TrueCar and eBay Motors** through AutoTempest's results feed (JSON, 100 mi of each ZIP, AWD). The feed has no colour. Requests are signed with a constant from AutoTempest's own web bundle; if they change it, the search shows up as an error in the log.
   - **Autotrader** through headless Chromium (100 mi, AWD), reading the page's schema.org listing data. Distance is computed from the dealer's ZIP: dealer ZIPs are geocoded through zippopotam.us and cached in `watch/zip-cache.json`, and the two search centres are hard-coded.
   - **Driveway** (Lithia's national store) through its public search API. Every car ships; the fee is in the data and is added to the all-in price.
   - **CarMax** (from 2026-12-08) through its own search API, called from a carmax.com tab in the LAN phone's Chrome (Akamai blocks curl). All ~525 Siennas nationwide come back in 6 calls; the 2021+ ones (~360) are kept. Each has CarMax's exact transfer fee to the Grand Rapids (Kentwood) store, which is added to the all-in price; fees seen ran $199–$1,399. Cars CarMax won't transfer ("Only at …") are outside the radius and rejected. Also: listing date, reserved (pending), single-owner and rental/fleet history, colour, interior and features. Runs every hour.
@@ -71,11 +69,11 @@ An hourly used-car listings watcher for 3-row AWD hybrids (mainly the 2021+ Toyo
     - Vroom (shut down).
     - The phone's Edge through the CFC bridge works too, but only while the phone is unlocked, so it isn't used for the hourly run.
 
-**Filters:** the criteria above, with 8-seat Siennas allowed, Heavy Metal and Predawn Gray allowed, and fees estimated at +$314 where a dealer hides them. Listings priced under $1,000 ("call for price") are rejected.
+**Filters:** the criteria above, with 8-seat Siennas allowed and fees estimated at +$314 where a dealer hides them. Listings priced under $1,000 ("call for price") are rejected.
 
 **Vehicle history (from 2026-12-08):**
 - cars.com's search filters `no_accidents`, `one_owner`, `clean_title` and `personal_use` each work as a query parameter, but cards carry no history text.
-- So every 6 hours (`--history-flags` forces it) the local Sienna searches and the nationwide green one are re-run once per filter. A VIN in the filtered results has the flag. One the unfiltered search returned (inside the radius) but the filtered one didn't lacks it, or its report doesn't say.
+- So every 6 hours (`--history-flags` forces it) the local Sienna searches are re-run once per filter. A VIN in the filtered results has the flag. One the unfiltered search returned (inside the radius) but the filtered one didn't lacks it, or its report doesn't say.
 - A flag once seen true stays true, and it turns false only after two passes in a row miss the car, since one shifting results page shouldn't cost $3,000–$10,000. Flags are kept by VIN in `watch/history-flags.json` and apply to every source's listing of that VIN.
 - CarMax adds single owner and rental/fleet use.
 - First pass: 196 VINs judged; 94 had all four flags.
@@ -108,7 +106,7 @@ An hourly used-car listings watcher for 3-row AWD hybrids (mainly the 2021+ Toyo
     2. The phone's Edge through the CFC bridge on port 18963 (about 20 s). It reuses one tab and leaves it on `about:blank`.
   - If both fail, the van stays "trim unknown", is left out of the Discord ranking, and is retried a day later.
 - **Example:** the 2024 silver at $40,174 (5TDGSKFC3RS138311) is an **LE**, per its seller's notes ("2024 Toyota Sienna LE AWD"). It is now recorded as an override and excluded.
-- Any colour is accepted. Blue or green is preferred; any other colour is marked *repaint*.
+- Any colour is accepted.
 
 **Inventory** (`watch/inventory.json`, `watch/inventory.ts`):
 - Every VIN any search returns is kept, matching or not, with its latest listing, the verdict and reason, and a price history (one point per change).
@@ -141,8 +139,7 @@ An hourly used-car listings watcher for 3-row AWD hybrids (mainly the 2021+ Toyo
 - A new dated file in `Download/car-watch/` when a run finds new, cheaper or gone listings.
 - A Termux notification for new listings and price drops of $500 or more.
 - **Discord, only when something changed:**
-  - Triggers: a Sienna matched for the first time, got $500+ cheaper, or went gone; the top 15 of the ranking moved; a green Sienna was listed or sold anywhere in the US; or a search started failing or recovered.
-  - **Green Siennas card:** every green 2021+ Sienna newly listed (🟢) or sold/delisted (⚪) anywhere in the US, with year, trim, AWD/FWD, price, miles, paint, state, source and days listed.
+  - Triggers: a Sienna matched for the first time, got $500+ cheaper, or went gone; the top 15 of the ranking moved; or a search started failing or recovered.
   - One ranking card: the top 15 Siennas as one line each (link, price, miles, colour, distance, value score) with 🆕 / ⬇️ −$X / ▲n / ▼n against the previous post, plus a "sold or delisted" list.
   - A full card for each new or cheaper Sienna (link, year, trim, mileage, colour, all-in price, value score, seller and distance, seating, VIN, photo), up to 9.
   - Market verdicts are shown, not ranked: cars.com's badge (Great / Good / Fair Deal, plus "$X below the average market price" on Great Deals), Edmunds' "great/good/fair price, $X below market", and CarGurus' rating through AutoTempest. They appear on each ranking line and card and as an inventory-page badge, with a "Most below market" sort. When several sites list a car, the one that gives a dollar gap wins. Autotrader and Driveway give no verdict.
@@ -157,13 +154,12 @@ An hourly used-car listings watcher for 3-row AWD hybrids (mainly the 2021+ Toyo
     - Only the local cars.com searches list new cars, so these are all within reach.
   - **RAV4 Hybrid and RAV4 Prime** (from 2026-12-09, the buyer's call): tracked for comparison only, like new cars.
     - The RAV4 seats five in two rows, so it fails the 3-row rule.
-    - Sources: cars.com (`rav4_hybrid`, `rav4_prime` and `rav4_plug_in_hybrid`, which holds the 2025+ Primes; both ZIPs, 50 mi) and Carvana (AWD, 36+ mpg, the same colours as the other models).
-    - The same AWD, year (2021+), price, distance and colour rules apply. A RAV4 that passes them is recorded with the reason "2 rows (for comparison)" and appears under the page's "For comparison" filter. It is never a match, ranked, posted or notified.
+    - Sources: cars.com (`rav4_hybrid`, `rav4_prime` and `rav4_plug_in_hybrid`, which holds the 2025+ Primes; both ZIPs, 50 mi) and Carvana (AWD, 36+ mpg, any colour, up to 20 result pages; 15 on 2026-12-14).
+    - The same AWD, year (2021+), price and distance rules apply. A RAV4 that passes them is recorded with the reason "2 rows (for comparison)" and appears under the page's "For comparison" filter. It is never a match, ranked, posted or notified.
     - RAV4s that fail another rule stay under "Rejected only" / "All tracked".
     - Gas RAV4s aren't tracked.
-    - Every new 2027 Sienna in the US (`toyota-sienna-2027-new-us`, cars.com, any price, up to 25 pages; 262 listed on 2026-12-11), as comparables for a dealer negotiation. The local search's $55k cap and cheapest-first page limit had kept only 14.
-    - Carvana's RAV4 search leaves out gray (from 2026-12-10): with gray it ran to 8 pages, past the 6-page cap, and the colour rule rejects grays anyway.
-    - A colour taken out of a Carvana search is listed in that search's `dropped`. Its cars then end as "no longer searched" (`untracked`; `end_reason = 'untracked'` in history.db) instead of counting as sales. The 79 gray RAV4s marked gone at 21:07Z on 2026-12-10, before this existed, were corrected by hand. It isn't inferred from the filter, because Carvana's "Green" results include cars it labels black, silver and red.
+    - Carvana's RAV4 search left out gray from 2026-12-10 to 2026-12-14; it covers every colour again.
+- **Retired searches** (`RETIRED_SEARCHES` in `watch-listings.ts`): a car that only they listed ends as "no longer searched" (`untracked`; `end_reason = 'untracked'` in history.db) instead of counting as a sale. Retired 2026-12-14: the nationwide green Sienna searches and the nationwide new-2027 Sienna search (comparables for one buyer's negotiation, 2026-12-11 to 2026-12-14). The 79 gray RAV4s marked gone at 21:07Z on 2026-12-10, before this existed, were corrected by hand.
     - analysis.md's "RAV4 Hybrid and Prime for comparison": AWD asking prices by year and grade, used and new (any colour, as the market sample), then the used ones that pass every other rule, cheapest first.
     - Safety: IIHS gave the 2021 RAV4 Prime a TSP (specific headlights) and the 2022–24 RAV4 a TSP. 2025–26 awards and NHTSA ratings weren't checked.
     - Highlanders stay hybrid-only (the buyer's call, 2026-12-09).
@@ -178,7 +174,7 @@ An hourly used-car listings watcher for 3-row AWD hybrids (mainly the 2021+ Toyo
     - **Age:** each model year's resale discount against a 2026, from the used-only price model: 2025 $2,340, 2024 $3,020, 2023 $3,690, 2022 $5,550, 2021 $6,370. This replaced a flat $900 per year, which undercharged a 2023–24 by about $1,000.
     - **ToyotaCare:** a new car is credited $350 for its 2 yr/25k free maintenance.
     - **Grade** (from 2026-12-10): each grade's market premium over an otherwise equal XLE is credited, from the AWD-only price model (323 used Siennas, R² 0.92): XSE $1,700, Woodland $2,250, Limited $3,450 (95% ranges ±$585, ±$843, ±$764). This values the extra equipment, the Limited's leather included, at what the market charges for it.
-    - **History** and **paint:** as below.
+    - **History:** as below. Paint colour doesn't count (an $8,000 charge for non-blue/green paint was removed 2026-12-14).
     - **Effect:** the best used cars now score about $2k behind the best new 2026 XLE ($52.6k): the 2023 Limited at 32k mi scores $54.6k and the 2024 XLE Plus at 23k mi $55.7k. Before the change the gap was $5.3–5.7k. New is competitive because used Sienna asks are firm, not because new is cheap: used 2026 XLE AWDs at ~10k mi ask a median $49,354, against new from $49,997.
     - **Toyota Certified** (Gold): a 12-month/12,000-mile comprehensive warranty from the certified purchase, valued as a third of the basic warranty, and powertrain to 7 yr/100k from first use (toyota.com).
       - Until the audit a CPO car was credited a new car's coverage, which put a 2021 at 46k miles at #1.
@@ -192,7 +188,7 @@ An hourly used-car listings watcher for 3-row AWD hybrids (mainly the 2021+ Toyo
       - Title not confirmed clean +$10,000.
     - Warranty age is counted from April 1 of the model year, the middle of its sales year; listings don't give the in-service date.
     - Siennas over 100k miles are rejected outright, so they're left off the list.
-  - A post pings only for a new or cheaper match, a new green AWD Sienna, or a search that just started failing. Anything else (a sale, a reorder, a green FWD listing) goes out silently, with Discord's SUPPRESS_NOTIFICATIONS flag. Runs where nothing changed don't post.
+  - A post pings only for a new or cheaper match or a search that just started failing. Anything else (a sale, a reorder) goes out silently, with Discord's SUPPRESS_NOTIFICATIONS flag. Runs where nothing changed don't post.
   - The webhook URL is in `watch/discord-webhook.url` (gitignored, mode 600); `DISCORD_WEBHOOK_URL` overrides it.
   - `--only=…` runs and `--no-discord` skip the post; `--discord-now` posts the current ranking regardless.
 
@@ -206,17 +202,14 @@ An hourly used-car listings watcher for 3-row AWD hybrids (mainly the 2021+ Toyo
   - An episode is *censored* when the car was probably already listed when first seen, so its days listed are a floor (shown "≥"). That means first seen in a baseline run (the inventory's first, or returned only by a search on its first run), or in a run that first saw 10+ VINs. Normal runs see 1–7 new VINs; each search addition showed up as a burst of 11–384.
   - The first sync backfilled from the inventory's own price history.
 - Exported every run to `Download/car-watch/listings-history.csv`, one row per episode with the vehicle's specs. Also `Download/car-watch/analysis.md` (`watch/analyze.ts`; `env -u BUN_BINARY_PATH bun watch/analyze.ts` prints it). The analysis covers:
-  - Green Siennas listed and sold, with days to sell.
   - Sales of cars that met the criteria, and how many sold after a price cut.
-  - A linear model of 2021+ Sienna asking prices: per 10k miles, model year, grade, AWD, green, Toyota CPO, confirmed accident-free.
+  - A linear model of 2021+ Sienna asking prices: per 10k miles, model year, grade, AWD, Toyota CPO and seller group (paint terms removed 2026-12-14).
   - The current matches priced furthest below that model.
 - **The price model, revised after the audit:**
   - One row per VIN.
   - The price is with fees (stated or estimated) and without shipping.
   - Seller groups are controlled for: CarMax asks about $2,000 more than cars.com dealers for the same car, and that had made "accident-free" look like a −$549 effect.
   - Errors are robust (HC3).
-  - Green and blue premiums come from an AWD-only fit.
-  - The first, unadjusted model's "green +$495" was not significant with robust errors, and AWD-only estimates ranged from +$291 to +$1,805 depending on the sample. The report now prints the adjusted figure each run.
 - **National market** (from 2026-12-08, `watch/market.ts`):
   - **Daily counts:** cars.com's filter panel states national counts of used 2021+ Siennas per colour, grade, drivetrain, CPO programme, deal rating and feature. It's read once a day for all used cars, AWD, and AWD ≤100k mi ≤$55k (`market_counts`).
   - **First day:** 3,421 used 2021+ Siennas: white 917, gray 752, black 688, silver 467, blue 262, red 169, green 71, brown 18, gold 8, beige 7; 1,388 AWD; 443 Toyota Certified.
@@ -270,9 +263,8 @@ An hourly used-car listings watcher for 3-row AWD hybrids (mainly the 2021+ Toyo
 
 **Limits:**
 - Seating for Highlander, Grand Highlander and Ascent listings without a "7-Passenger" label shows as "check seating".
-- Carvana's "Gray" Toyotas are kept but flagged, since Carvana doesn't name the shade.
 - A failed search leaves its listings as they were instead of counting them as missing.
-- Narrowing a search's filters makes the cars it no longer covers look sold, unless the change is declared (Carvana colours via `dropped`). Nothing else is detected automatically.
+- Narrowing a search's filters makes the cars it no longer covers look sold, unless the search is listed in `RETIRED_SEARCHES`. Nothing else is detected automatically.
 - A sold car is announced up to about 3 hours late, the price of not reporting scrape gaps as sales. A car that was also on Edmunds waits for 3 Edmunds runs, about 9 hours.
 - CarMax distances are from its Kentwood store, and every other CarMax store counts as a transfer, including those near Detroit. Their fee to Kentwood is added even though the car could be picked up there.
 - A cars.com history flag of "no" can mean the report says so or the report is missing.
@@ -287,24 +279,6 @@ An hourly used-car listings watcher for 3-row AWD hybrids (mainly the 2021+ Toyo
 - New-car listings may include conditional manufacturer incentives, and dealer add-ons at signing aren't visible. Get an out-the-door quote before comparing.
 - The year and mileage terms of the value score are fixed numbers from the 2026-12-09 refit. They need refreshing when 2027s are listed in numbers (TODO in `RESALE_BY_MODEL_YEAR`).
 - The grade credit is the market's price for the extra equipment. If the buyer values a Limited's leather and features less than the market does, lower TRIM_CREDIT. It needs refreshing with the resale table (TODO in `TRIM_CREDIT`). Leather on an XSE (Premium Package) gets no separate credit.
-- The $8,000 not-blue/green repaint charge is far above the market's colour premium (green +$1,060 overall, n.s. for AWD; blue none); it's kept as the buyer's preference unless they say otherwise.
 - JD Power builds fill slowly (40/run; partial coverage). Toyota's window-sticker viewer returned no data; a per-VIN option source with full coverage is still missing.
-- Not done: Edmunds nationwide green search; history `misses` counts start fresh (flags written before 2026-12-08 still have single-miss falses until the next passes).
+- Not done: history `misses` counts start fresh (flags written before 2026-12-08 still have single-miss falses until the next passes).
 
-## 2027 Sienna alert and toyota.com tracker (added 2026-12-14)
-
-`watch/toyota-2027.ts`, run every 10 minutes by cron through `watch/run-toyota-2027.sh` (log: `watch/toyota-2027.log`).
-
-- **Source:** toyota.com's dealer inventory API, which lists every Toyota dealer's stock, including cars still in build or in transit, with MSRP, advertised price, paint, accessories and a pre-sold flag.
-  - The API answers only with an `x-aws-waf-token` header that the page's own `AwsWafIntegration` script issues, so the query runs inside a toyota.com tab on the LAN phone's Chrome (`openPhoneChrome().evaluate`).
-- **Tracked:** every 2027 Sienna within 150 mi of Grand Rapids (49506) or DTW (48242).
-  - Each car keeps first/last seen, its price history and when it went pre-sold.
-  - It is **gone** after 3 runs in a row without it. Gone means sold and delivered, or moved to a dealer outside the area; toyota.com doesn't say which.
-  - State: `watch/toyota-2027.json`. Full table after every run: `watch/toyota-2027.md` and `.csv`. All three are gitignored.
-- **Alert:** the first time a wanted car is listed and not pre-sold, it sends an urgent Termux notification (opens the dealer's page) and a Discord post that pings the buyer.
-  - Wanted: an XSE or Woodland Edition in Cement (01H5), Blueprint (08X8) or Storm Cloud (01L6), within 80 mi of either point.
-  - A wanted car that was pre-sold alerts if the pre-sale falls through.
-  - The first run only records a baseline. It was seeded with a dump from 11:44 local time on 2026-12-14. Seven wanted cars were already listed then (five available, two pre-sold).
-  - The Discord ping needs the buyer's numeric user id in `watch/discord-mention.id` (gitignored) or `WATCH_DISCORD_MENTION`. Without it the post names @tribixbite as plain text, which doesn't ping.
-  - Three failed runs in a row post one notice to Discord, and one more when runs work again.
-- Woodland Edition 2027 paints are Cement, Ice Cap and Midnight Black only, so a blue Woodland can't appear; the blue alerts can only be XSEs.

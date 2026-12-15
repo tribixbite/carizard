@@ -144,13 +144,13 @@ export const modelPrice = (r: HistRow): number => r.last_all_in - (r.ship_price 
 function designFor(years: number[]): { names: string[]; row: (r: HistRow) => number[] } {
   const levels = years.slice(1);
   return {
-    names: ["intercept", "per 10k miles", ...levels.map(String), ...MODEL_TRIMS, "AWD", "green", "blue", "Toyota CPO",
+    names: ["intercept", "per 10k miles", ...levels.map(String), ...MODEL_TRIMS, "AWD", "Toyota CPO",
       ...MODEL_SELLERS.map(([nm]) => `sold by ${nm}`)],
     row: (r) => [
       1, r.last_miles / 10_000,
       ...levels.map((y) => (r.year === y ? 1 : 0)),
       ...MODEL_TRIMS.map((t) => (r.trim_group === t ? 1 : 0)),
-      r.awd ? 1 : 0, r.paint_family === "green" || r.green ? 1 : 0, r.paint_family === "blue" ? 1 : 0, r.toyota_cpo ? 1 : 0,
+      r.awd ? 1 : 0, r.toyota_cpo ? 1 : 0,
       ...MODEL_SELLERS.map(([, src]) => (src.includes(r.source) ? 1 : 0)),
     ],
   };
@@ -161,9 +161,9 @@ const WANTED_GRADES = new Set(["XLE", "Woodland", "XSE", "Limited"]);
 
 /**
  * Asking price (modelPrice) of 2021+ used Siennas, one row per VIN (its latest episode; listed or
- * sold), not new, 500–150k mi, known grade and drivetrain, on mileage, model year, grade, AWD, paint family
- * (green, blue), Toyota CPO and the seller group. Coefficients are dollars against the oldest
- * model year's FWD XLE at a cars.com dealer. `awdOnly` fits AWD cars alone (the buyer's market).
+ * sold), not new, 500–150k mi, known grade and drivetrain, on mileage, model year, grade, AWD,
+ * Toyota CPO and the seller group. Paint isn't a term (2026-12-14: no colour preference). Coefficients are dollars against the oldest
+ * model year's FWD XLE at a cars.com dealer. `awdOnly` fits AWD cars alone.
  */
 export function priceModel(rows: HistRow[], awdOnly = false): { model: OlsResult; sample: HistRow[]; row: (r: HistRow) => number[]; base: number } | null {
   const latest = new Map<string, HistRow>();
@@ -214,28 +214,6 @@ export function report(rows: HistRow[], meta: { since: string | null; runs: numb
   const sienna = rows.filter((r) => r.family === "sienna" && r.year >= 2021);
   const live = (r: HistRow): boolean => r.status === "listed" && now - Date.parse(r.last_seen) < STALE_DAYS * DAY;
 
-  // Green tracker
-  const green = sienna.filter((r) => r.green);
-  const gSold = green.filter((r) => r.status === "sold").sort((a, b) => b.ended_at!.localeCompare(a.ended_at!));
-  const gLive = green.filter(live);
-  out.push("## Green Siennas, 2021+, anywhere in the US", "",
-    `- Listed now: **${gLive.length}** (${gLive.filter((r) => r.awd).length} AWD). Sold or delisted: **${gSold.length}** (${gSold.filter((r) => r.awd).length} AWD).`,
-    `- Speed: ${sellSpeed(gSold)}; AWD: ${sellSpeed(gSold.filter((r) => r.awd))}.`,
-    `- Median asking price now, AWD by model year: ${[...new Set(gLive.filter((r) => r.awd).map((r) => r.year))].sort().map((y) => `${y} ${usd(median(gLive.filter((r) => r.awd && r.year === y && r.last_price >= 1_000).map((r) => r.last_price)))}`).join(", ") || "–"}.`,
-    "");
-  if (gSold.length) {
-    out.push(`### Sold or delisted (${gSold.length})`, "", ...table(
-      ["Last seen", "Car", "Miles", "Last price", "Cut", "Days", "Where", "Source"],
-      gSold.slice(0, 60).map((r) => [day(r.ended_at), `[${r.year} ${md(r.trim)} ${drive(r)}](${r.url})`, mi(r.last_miles), usd(r.last_price),
-        cutText(r), daysText(r), md(r.seller_state ?? r.ship_from ?? ""), r.source]),
-    ), "");
-  }
-  out.push(`### Listed now (${gLive.length}), cheapest first`, "", ...table(
-    ["Car", "Paint", "Miles", "Price", "Days", "Where", "History", "Source"],
-    gLive.sort((a, b) => priced(a) - priced(b)).map((r) => [`[${r.year} ${md(r.trim)} ${drive(r)}](${r.url})`, md(r.paint ?? r.color_generic),
-      mi(r.last_miles), r.last_price >= 1_000 ? usd(r.last_price) : "not priced", daysText(r), md(r.seller_state ?? r.ship_from ?? ""), historyCell(r), r.source]),
-  ), "");
-
   // Criteria matches (used; new cars have their own section)
   const matched = sienna.filter((r) => r.ever_matched && !r.is_new);
   const mSold = matched.filter((r) => r.status === "sold").sort((a, b) => b.ended_at!.localeCompare(a.ended_at!));
@@ -254,7 +232,6 @@ export function report(rows: HistRow[], meta: { since: string | null; runs: numb
 
   // Price model
   const pm = priceModel(rows);
-  const awdModel = priceModel(rows, true);
   out.push("## What moves a 2021+ Sienna's asking price", "");
   if (!pm) out.push("Not enough data yet for the price model.", "");
   else {
@@ -264,15 +241,6 @@ export function report(rows: HistRow[], meta: { since: string | null; runs: numb
     out.push(`Linear model over ${model.n} Siennas, one per VIN (${listed} listed now, ${sold} sold${dropped ? `, ${dropped} no longer searched` : ""}; R² ${model.r2.toFixed(2)}). Price is the asking price with dealer fees (stated or the $314 Michigan estimate), shipping removed. Each line is the dollar difference against a ${pm.base} FWD XLE at a cars.com dealer, with a 95% range from robust (HC3) errors.`, "",
       ...table(["Term", "Effect", "95% range"], model.names.map((nm, i) => [nm, usd(model.coef[i]), `${usd(model.coef[i] - 1.96 * model.se[i])} to ${usd(model.coef[i] + 1.96 * model.se[i])}`])),
       "");
-    // Colour premiums from the AWD-only fit: the buyer's market, and green is sampled nationwide.
-    const colourModel = awdModel ?? pm;
-    for (const fam of ["green", "blue"] as const) {
-      const g = colourModel.model.names.indexOf(fam);
-      if (g < 0) continue;
-      const c = colourModel.model.coef[g], se = colourModel.model.se[g], lo = c - 1.96 * se, hi = c + 1.96 * se;
-      const n = colourModel.sample.filter((r) => (fam === "green" ? r.paint_family === "green" || r.green : r.paint_family === "blue")).length;
-      out.push(`**${fam[0].toUpperCase() + fam.slice(1)} paint${awdModel ? ", AWD Siennas" : ""}:** ${usd(c)} (${usd(lo)} to ${usd(hi)}; ${n} ${fam} of ${colourModel.model.n}). ${lo > 0 ? `${fam} ones ask more than otherwise-equal Siennas.` : hi < 0 ? `${fam} ones ask less than otherwise-equal Siennas.` : "No clear premium either way yet."}`, "");
-    }
     out.push(...newCarSection(sienna, pm, live));
     const under = sample.filter((r) => live(r) && r.ever_matched)
       .map((r) => ({ r, gap: modelPrice(r) - model.fitted(pm.row(r)) })).sort((a, b) => a.gap - b.gap).slice(0, 12);
@@ -317,7 +285,7 @@ function rav4Section(rows: HistRow[], live: (r: HistRow) => boolean): string[] {
     ...table(["Year and grade", "Used", "Used median price + fees", "Used median miles", "New", "New median price + fees"],
       [...groups].sort(([a], [b]) => a.localeCompare(b)).map(([k, g]) => [k, String(g.used.length), usd(median(g.used.map(modelPrice))),
         g.used.length ? mi(Math.round(median(g.used.map((r) => r.last_miles))!)) : "–", String(g.fresh.length), usd(median(g.fresh.map(modelPrice)))])), "",
-    `Used RAV4s that pass every other rule (AWD, price, distance, colour): **${passing.length}**, cheapest first.`, "",
+    `Used RAV4s that pass every other rule (AWD, price, distance): **${passing.length}**, cheapest first.`, "",
     ...table(["Car", "Paint", "Miles", "Price + fees", "Days", "Seller", "Where"],
       passing.slice(0, 20).map((r) => [`[${r.year} ${md(r.model)} ${md(r.trim)}](${r.url})`, md(r.paint ?? r.color_generic), mi(r.last_miles),
         usd(modelPrice(r)), daysText(r), md(r.seller), md(r.ship_from ? `ships from ${r.ship_from}` : `${r.distance_mi ?? "?"} mi ${r.seller_state ?? ""}`)])),

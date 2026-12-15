@@ -15,8 +15,6 @@
  * Every run is also recorded in the sales history (watch/history.db, see history.ts): each VIN's
  * specs, each listing episode from first sighting to sale/delisting, and price/mileage changes,
  * exported as Download/car-watch/listings-history.csv with the report Download/car-watch/analysis.md.
- * Green Siennas are tracked nationwide (any price, trim or drivetrain) for that history, and each
- * one listed or sold is named in the Discord post.
  *
  * Usage:  env -u BUN_BINARY_PATH bun watch/watch-listings.ts [--no-notify] [--no-discord] [--discord-now]
  *         [--only=carscom|carvana|extra] [--page-only] [--edmunds] [--history-flags] [--market]
@@ -163,7 +161,7 @@ const TOYOTACARE_USD = 350;
  * TODO: refresh from analyze.ts's AWD model alongside RESALE_BY_MODEL_YEAR.
  */
 const TRIM_CREDIT: Readonly<Record<string, number>> = { XLE: 0, XSE: 1_700, Woodland: 2_250, Limited: 3_450 };
-/** Paint names that make a Sienna "green" for the nationwide green tracker. */
+/** Paint names recorded as green in the sales history (history.db `vehicles.green`). */
 const GREEN = /green|cypress/i;
 /** Edmunds (via the LAN phone's Chrome, ~11 min) runs at most this often; --edmunds forces it. */
 const EDMUNDS_EVERY_MS = 3 * 3_600_000;
@@ -176,15 +174,13 @@ const NO_PRICE_BELOW_USD = 1_000;
 const MI_FEE_ESTIMATE = 314;
 /** Wanted Sienna grades. Platinum and LE are out; a listing with no trim is kept and flagged. */
 const SIENNA_TRIMS = /\b(xle|xse|woodland|limited)\b/i;
-/** Paint the buyer wants on a Sienna; any other colour can be repainted or wrapped. */
-const BLUE_GREEN = /blue|green|cypress|sapphire|atlantis|ocean gem|lunar rock/i;
 /** Discord webhook URL lives outside git; the env var wins when set. */
 const DISCORD_URL_PATH = join(import.meta.dir, "discord-webhook.url");
 /**
  * Value ranking: all-in with tax + this per mile driven (the used-only price model's slope,
  * $0.117/mi on 2026-12-09) + the used-up share of each Toyota warranty (below) + the model year's
- * resale discount (RESALE_BY_MODEL_YEAR) + history + REPAINT_USD when the paint isn't blue or
- * green − TOYOTACARE_USD for a new car − the grade's TRIM_CREDIT. The miles and year terms estimate what the car gives up
+ * resale discount (RESALE_BY_MODEL_YEAR) + history − TOYOTACARE_USD for a new car − the grade's
+ * TRIM_CREDIT. Paint colour doesn't count (2026-12-14: no colour preference is enforced). The miles and year terms estimate what the car gives up
  * at resale; the warranty term is the repair exposure on top.
  */
 const VALUE_PER_MILE = 0.12;
@@ -205,11 +201,6 @@ const WARRANTY_GATES = [
   { name: "hybrid parts", miles: 100_000, years: 8, penalty: 900 },
 ] as const;
 const SIENNA_MAX_MILES = 100_000;
-/**
- * Penalty for paint that isn't blue or green: a full respray or wrap of a minivan plus a margin for
- * preferring factory blue/green (estimate, not a quote).
- */
-const REPAINT_USD = 8_000;
 /** Lines in the ranked Sienna list of each Discord post; a change in this top slice triggers a post. */
 const DISCORD_RANK_LINES = 15;
 /** Discord allows 10 embeds per message: one ranking embed plus up to 9 new/cheaper cars. */
@@ -219,20 +210,13 @@ interface CarsSearch {
   slug: string; make: string; yearMin: number;
   /** Search id (listing searchId); defaults to the slug. */
   id?: string;
-  /** Nationwide (run once, distances from the GRR ZIP), no price cap, used stock unless `stock` says new, optionally one colour slug. */
-  national?: { color?: string; stock?: "new" | "used" };
-  /** Result pages read at most (default CARS_MAX_PAGES). */
-  maxPages?: number;
+  /** Nationwide (run once, distances from the GRR ZIP), used stock, no price cap, optionally one colour slug (the market census). */
+  national?: { color?: string };
   /** Also run cars.com's history filters on this search every HISTORY_EVERY_MS. */
   history?: boolean;
 }
 const CARS_SEARCHES: CarsSearch[] = [
   { make: "toyota", slug: "toyota-sienna", yearMin: 2021, history: true },
-  // Every green 4th-generation Sienna in the US, for the sales history (the criteria apply later).
-  { make: "toyota", slug: "toyota-sienna", yearMin: 2021, id: "toyota-sienna-green-us", national: { color: "green" }, history: true },
-  // Every new 2027 Sienna in the US, any price, as comparables for a dealer negotiation (2026-12-11).
-  // The local search's $55k cap and cheapest-first page limit left out most of them; 262 listed then.
-  { make: "toyota", slug: "toyota-sienna", yearMin: 2027, id: "toyota-sienna-2027-new-us", national: { stock: "new" }, maxPages: 25 },
   { make: "toyota", slug: "toyota-highlander_hybrid", yearMin: 2020 },
   { make: "toyota", slug: "toyota-grand_highlander_hybrid", yearMin: 2025 },
   { make: "hyundai", slug: "hyundai-santa_fe_hev", yearMin: 2025 },
@@ -244,33 +228,28 @@ const CARS_SEARCHES: CarsSearch[] = [
   { make: "toyota", slug: "toyota-rav4_plug_in_hybrid", yearMin: 2021 },
 ];
 
-/** Carvana colour facets worth fetching; "Gray" is kept for Heavy Metal / Predawn Gray Toyotas. */
-const CARVANA_COLORS = ["Blue", "Silver", "Green", "Red", "Brown", "Gray", "Orange", "Purple"];
-
 interface CarvanaSearch {
   id: string;
   filters: Record<string, unknown>;
-  /**
-   * Colours (as listings name them, lower case) taken out of `filters` after the search had listed
-   * cars in them. Those cars end as untracked rather than sold (searchCovers). Explicit, because
-   * a colour facet's results don't all carry that colour: "Green" returns black and red Siennas.
-   */
-  dropped?: string[];
+  /** Result pages read at most (default CARVANA_MAX_PAGES); a search with more is incomplete. */
+  maxPages?: number;
 }
+/** Carvana result pages read per search unless the search says otherwise. */
+const CARVANA_MAX_PAGES = 6;
+/** All-colour AWD RAV4 hybrids under the price cap filled 15 pages on 2026-12-14; the others 2–3. */
+const CARVANA_RAV4_PAGES = 20;
 const CARVANA_SEARCHES: CarvanaSearch[] = [
   {
     id: "cv-toyota",
     filters: {
       makes: [{ name: "Toyota", parentModels: [{ name: "Highlander" }, { name: "Grand Highlander" }] }],
       driveTypes: ["Awd", "4wd"],
-      colors: CARVANA_COLORS,
       mpg: { min: 26 }, // hybrids only (gas Highlanders are ~24)
       year: { min: 2020 },
       price: { max: CAP_ALL_IN },
     },
   },
   {
-    // Every colour: a Sienna that isn't blue or green can be repainted.
     id: "cv-sienna",
     filters: {
       makes: [{ name: "Toyota", parentModels: [{ name: "Sienna" }] }],
@@ -280,20 +259,10 @@ const CARVANA_SEARCHES: CarvanaSearch[] = [
     },
   },
   {
-    // Green Siennas in any trim, drivetrain or price, for the nationwide green tracker.
-    id: "cv-sienna-green",
-    filters: {
-      makes: [{ name: "Toyota", parentModels: [{ name: "Sienna" }] }],
-      colors: ["Green"],
-      year: { min: 2021 },
-    },
-  },
-  {
     id: "cv-hyundai",
     filters: {
       makes: [{ name: "Hyundai", parentModels: [{ name: "Santa Fe" }] }],
       driveTypes: ["Awd", "4wd"],
-      colors: CARVANA_COLORS,
       mpg: { min: 26 },
       year: { min: 2025 },
       price: { max: CAP_ALL_IN },
@@ -305,20 +274,16 @@ const CARVANA_SEARCHES: CarvanaSearch[] = [
     filters: {
       makes: [{ name: "Toyota", parentModels: [{ name: "RAV4" }] }],
       driveTypes: ["Awd", "4wd"],
-      // No "Gray": the Heavy Metal / Predawn exception is for Highlanders, and gray RAV4s filled
-      // 8 result pages, past the page cap (2026-12-09).
-      colors: CARVANA_COLORS.filter((c) => c !== "Gray"),
       mpg: { min: 36 },
       year: { min: 2021 },
       price: { max: CAP_ALL_IN },
     },
-    dropped: ["gray"],
+    maxPages: CARVANA_RAV4_PAGES,
   },
   {
     id: "cv-ascent",
     filters: {
       makes: [{ name: "Subaru", parentModels: [{ name: "Ascent" }] }],
-      colors: CARVANA_COLORS,
       year: { min: 2025 },
       price: { max: CAP_ALL_IN },
     },
@@ -326,13 +291,20 @@ const CARVANA_SEARCHES: CarvanaSearch[] = [
 ];
 
 /**
- * Whether a search still takes in a listing; inventory.ts ends a car none of its searches covers
- * as untracked rather than sold. Only a Carvana search's `dropped` colours are excluded: dropping
- * "Gray" from cv-rav4 (2026-12-10) otherwise turned 79 listed gray RAV4s into sales.
+ * Searches that no longer run. A car only they listed would otherwise wait forever for them to
+ * vouch for its absence; inventory.ts ends it as untracked ("no longer searched") instead of sold.
+ * - Removed 2026-12-14 with the colour preference and the 2027 negotiation comparables: the
+ *   nationwide green Sienna trackers (cars.com, Carvana, Autotrader) and every new 2027 Sienna in the US.
+ * - "cv-rav4" listed no gray RAV4s from 2026-12-10 to 2026-12-14; those ended untracked then and
+ *   revive when the all-colour search lists them again.
  */
-export function searchCovers(key: string, l: Pick<Listing, "colorGeneric">): boolean {
-  const dropped = CARVANA_SEARCHES.find((s) => s.id === key)?.dropped ?? [];
-  return !dropped.includes(l.colorGeneric.toLowerCase());
+const RETIRED_SEARCHES: ReadonlySet<string> = new Set([
+  "toyota-sienna-green-us", "toyota-sienna-2027-new-us", "cv-sienna-green", "autotrader-sienna-green-us",
+]);
+
+/** Whether a search key (`id` or `id@ORIGIN`) still runs, so its absence can count against a car. */
+export function searchCovers(key: string): boolean {
+  return !RETIRED_SEARCHES.has(key.split("@")[0]);
 }
 
 // ---------------------------------------------------------------- types
@@ -413,7 +385,7 @@ export interface VehicleHistory {
 }
 
 /** Result of applying the buyer's criteria to a listing. */
-export interface Verdict { ok: boolean; reason: string; family: Family | null; seating: string; colorNote: string; trimNote: string }
+export interface Verdict { ok: boolean; reason: string; family: Family | null; seating: string; trimNote: string }
 
 interface StateEntry {
   firstSeen: string;
@@ -423,7 +395,6 @@ interface StateEntry {
   searchId: string;
   listing: Listing;
   seating: string;
-  colorNote: string;
   /** Absent in state written before the Sienna trim rule. */
   trimNote?: string;
 }
@@ -490,7 +461,7 @@ const unescapeHtml = (s: string): string =>
 
 export function carsUrl(s: CarsSearch, zip: string, page: number, extra: Record<string, string> = {}): string {
   const q = new URLSearchParams(s.national
-    ? { zip, maximum_distance: "all", year_min: String(s.yearMin), stock_type: s.national.stock ?? "used", sort: "list_price", page: String(page), ...extra }
+    ? { zip, maximum_distance: "all", year_min: String(s.yearMin), stock_type: "used", sort: "list_price", page: String(page), ...extra }
     : {
       zip, maximum_distance: String(RADIUS_MI), list_price_max: String(CAP_ALL_IN),
       year_min: String(s.yearMin), stock_type: "all", include_shippable: "true", sort: "list_price", page: String(page), ...extra,
@@ -627,26 +598,6 @@ export function familyOf(l: Listing): Family | null {
 // RAV4 2021: IIHS TSP (Prime, specific headlights) and TSP 2022–24; later years unchecked (comparison only).
 const YEAR_MIN: Record<Family, number> = { sienna: 2021, highlander: 2020, grandhighlander: 2025, santafe: 2025, ascent: 2025, rav4: 2021 };
 
-/**
- * Paint rule: blue/silver/"cool" colours plus Heavy Metal and Predawn Gray; no white/black/beige/other greys.
- * Siennas take any colour (the buyer will repaint one that isn't blue or green); those are noted "repaint".
- */
-function colorVerdict(l: Listing, fam: Family): { ok: boolean; note: string } {
-  const c = `${l.paint ?? ""} ${l.colorGeneric}`.toLowerCase();
-  // Unknown colour (CarGurus via AutoTempest doesn't give one) is ranked as if it needs a repaint.
-  if (fam === "sienna") return { ok: true, note: BLUE_GREEN.test(c) ? "" : c.trim() ? "repaint" : "colour not stated (repaint assumed)" };
-  if (/heavy metal|predawn/.test(c)) return { ok: true, note: "" };
-  // Named white/black paints lose even when a "pearl"/"metallic" suffix or blank generic colour hides them.
-  if (/white|wind chill|blizzard|ice cap|serenity|snow|black|midnight/.test(c)) return { ok: false, note: `colour ${l.paint ?? l.colorGeneric}` };
-  if (/silver/.test(c)) return { ok: true, note: "" };
-  if (/blue|green|red|ruby|crimson|brown|mahogany|bronze|cypress|sapphire|cosmic|atlantis|orange|purple/.test(c)) return { ok: true, note: "" };
-  // Carvana only says "Gray": a Toyota grey may be Heavy Metal or Predawn Gray, so keep it flagged.
-  if (l.source === "Carvana" && /gr[ae]y/.test(c) && (fam === "highlander" || fam === "grandhighlander"))
-    return { ok: true, note: "grey shade unknown (check for Heavy Metal / Predawn Gray)" };
-  if (/white|black|beige|vanilla|cement|gr[ae]y|gold|tan\b|ice\b/.test(c)) return { ok: false, note: `colour ${l.paint ?? l.colorGeneric}` };
-  return { ok: true, note: "colour not stated" };
-}
-
 function seatingVerdict(l: Listing, fam: Family): { ok: boolean; seating: string } {
   const t = l.trim;
   if (fam === "sienna") return { ok: true, seating: "7 or 8 (middle seat removable)" };
@@ -683,7 +634,7 @@ export function drivetrainOk(l: Listing, fam: Family): boolean {
 
 export function judge(l: Listing): Verdict {
   const fam = familyOf(l);
-  const no = (reason: string): Verdict => ({ ok: false, reason, family: fam, seating: "", colorNote: "", trimNote: "" });
+  const no = (reason: string): Verdict => ({ ok: false, reason, family: fam, seating: "", trimNote: "" });
   if (!fam) return no("model");
   if (fam === "santafe" && l.vin.startsWith("KM8R")) return no("Palisade VIN");
   if (l.year < YEAR_MIN[fam]) return no("year/safety");
@@ -693,15 +644,13 @@ export function judge(l: Listing): Verdict {
   // "Call for price" cards list $0; they'd top every price ranking.
   if (l.price < NO_PRICE_BELOW_USD) return no("no price");
   if (fam === "sienna" && l.miles > SIENNA_MAX_MILES) return no("over 100k mi (hybrid warranty)");
-  const col = colorVerdict(l, fam);
-  if (!col.ok) return no(col.note);
   const trim = fam === "sienna" ? siennaTrimVerdict(l) : { ok: true, note: l.trimNote ?? "" };
   if (!trim.ok) return no(trim.note);
   // Passed every other rule; still not a match, only a comparison row.
-  if (COMPARE_ONLY.has(fam)) return { ok: false, reason: COMPARE_REASON, family: fam, seating: "5 (2 rows)", colorNote: col.note, trimNote: trim.note };
+  if (COMPARE_ONLY.has(fam)) return { ok: false, reason: COMPARE_REASON, family: fam, seating: "5 (2 rows)", trimNote: trim.note };
   const seat = seatingVerdict(l, fam);
   if (!seat.ok) return no(seat.seating);
-  return { ok: true, reason: "", family: fam, seating: seat.seating, colorNote: col.note, trimNote: trim.note };
+  return { ok: true, reason: "", family: fam, seating: seat.seating, trimNote: trim.note };
 }
 
 // ---------------------------------------------------------------- state, output, notify
@@ -721,7 +670,7 @@ function entryOf(it: InvItem): StateEntry {
     firstSeen: it.firstMatched ?? it.firstSeen, lastSeen: it.lastSeen,
     firstAllIn: it.prices[0]?.allIn ?? it.listing.allIn, lastAllIn: lastPrice(it),
     searchId: `${it.listing.searchId}${it.listing.origin ? "@" + it.listing.origin : ""}`,
-    listing: it.listing, seating: it.verdict.seating, colorNote: it.verdict.colorNote, trimNote: it.verdict.trimNote,
+    listing: it.listing, seating: it.verdict.seating, trimNote: it.verdict.trimNote,
   };
 }
 
@@ -753,7 +702,7 @@ function row(e: StateEntry, inDoc: Set<string>, tag: string): string {
   const seat = l.seatImg ? `[${esc(e.seating)}](${l.seatImg})` : esc(e.seating);
   const where = esc(whereText(l));
   const change = e.lastAllIn !== e.firstAllIn ? ` (was ${usd(e.firstAllIn)})` : "";
-  const colour = `${esc(l.paint ?? l.colorGeneric)}${e.colorNote ? ` *(${esc(e.colorNote)})*` : ""}`;
+  const colour = esc(l.paint ?? (l.colorGeneric || "not stated"));
   const trimFlag = e.trimNote ? ` *(${esc(e.trimNote)})*` : l.trimSource && l.trimSource !== "listing" ? ` *(trim from ${esc(l.trimSource)})*` : "";
   return `| ${photo} | ${tag}${inDoc.has(l.vin) ? " 📄" : ""} | [${l.year} ${esc(l.make)} ${esc(l.model)} ${esc(l.trim)}](${l.url})${trimFlag} | ${colour} | ${l.miles.toLocaleString("en-US")} | **${usd(l.allIn)}**${change}<br><sub>${esc(l.priceNote)}</sub> | ${where} | ${seat} | \`${l.vin}\` | ${e.firstSeen.slice(0, 10)} |`;
 }
@@ -773,7 +722,7 @@ function render(matches: StateEntry[], newVins: Set<string>, drops: Map<string, 
     "**Criteria applied:**",
     `- 3-row AWD, under $55k all-in, within ${RADIUS_MI} mi of 49506 or 48242, a cars.com dealer that ships (fee added), or Carvana delivery.`,
     "- Models and years: Sienna 2021+ (XLE, Woodland, XSE or Limited), Highlander Hybrid 2020+, Grand Highlander Hybrid 2025+, Santa Fe Hybrid Calligraphy 2025+, Ascent 2025+.",
-    "- Colours: blue, silver, green, red or brown, plus Heavy Metal and Predawn Gray. No white, black, beige or other greys. Siennas in any colour; ones that aren't blue or green are marked *repaint*.",
+    "- Colours: any.",
     "- Seating: 8-seat Siennas count because the middle seat comes out; other 8-seat benches are excluded.",
     "",
     `**Key:** 🆕 = matched the criteria for the first time this run; ⬇️ = price dropped; 📄 = already on the private shortlist. Carvana shipping is quoted to ${deliverTo} (Carvana works out the location from this phone's IP). Seating links open Carvana's back-seat photo. A listing missing from ${GONE_AFTER_MISSES} successful searches in a row counts as gone. The filterable inventory, including rejected and gone listings, is \`car-watch/inventory.html\` in Download.`,
@@ -911,7 +860,7 @@ export function historyText(l: Listing): string {
 
 /**
  * The value score's additions in words:
- * "+$3,180 tax, +$5,250 miles, +$3,900 warranty used (basic 100%, powertrain 58%), +$2,700 age, +$8,000 not blue/green".
+ * "+$3,180 tax, +$5,250 miles, +$3,900 warranty used (basic 100%, powertrain 58%), +$2,700 age".
  */
 function valueNote(e: StateEntry): string {
   const v = siennaValue(e);
@@ -920,8 +869,7 @@ function valueNote(e: StateEntry): string {
     v.ageCost ? `+${usd(v.ageCost)} age` : "",
     v.toyotaCare ? `−${usd(v.toyotaCare)} ToyotaCare` : "",
     v.trimCredit ? `−${usd(v.trimCredit)} ${v.grade} over XLE` : "",
-    v.history ? `+${usd(v.history)} history (${v.historyNotes.join(", ")})` : "",
-    v.repaint ? `+${usd(v.repaint)} not blue/green` : ""].filter(Boolean).join(", ");
+    v.history ? `+${usd(v.history)} history (${v.historyNotes.join(", ")})` : ""].filter(Boolean).join(", ");
 }
 
 /** The value score's parts; see VALUE_PER_MILE. */
@@ -931,7 +879,7 @@ export interface SiennaValue {
   toyotaCare: number;
   /** The grade's market premium over an XLE (TRIM_CREDIT; subtracted), and the grade it is for. */
   trimCredit: number; grade: string | null;
-  history: number; historyNotes: string[]; repaint: number;
+  history: number; historyNotes: string[];
 }
 
 /** A model year's resale discount against the newest year in RESALE_BY_MODEL_YEAR. */
@@ -961,11 +909,10 @@ export function siennaValue(e: Pick<StateEntry, "listing">, now = Date.now()): S
   const grade = trimCreditGrade(l.trim);
   const trimCredit = grade ? TRIM_CREDIT[grade] : 0;
   const hist = historyPenalty(l);
-  const repaint = BLUE_GREEN.test(`${l.paint ?? ""} ${l.colorGeneric}`) ? 0 : REPAINT_USD;
   return {
-    effective: l.allIn + tax + mileCost + warranty + ageCost + hist.usd + repaint - toyotaCare - trimCredit,
+    effective: l.allIn + tax + mileCost + warranty + ageCost + hist.usd - toyotaCare - trimCredit,
     tax, mileCost, warranty, ageCost, toyotaCare, trimCredit, grade,
-    history: hist.usd, historyNotes: hist.notes, repaint,
+    history: hist.usd, historyNotes: hist.notes,
     lapsed: use.filter((w) => w.used >= 0.005).map((w) => `${w.name} ${Math.round(w.used * 100)}%${w.used < 1 && w.by === "age" ? " by age" : ""}`),
   };
 }
@@ -986,19 +933,18 @@ function siennaEmbed(e: StateEntry, rank: number, tag: string): DiscordEmbed {
   const l = e.listing;
   const v = siennaValue(e);
   const paint = l.paint ?? (l.colorGeneric || "not stated");
-  const blueGreen = v.repaint === 0;
   const where = whereText(l);
   const was = e.lastAllIn !== e.firstAllIn ? ` (was ${usd(e.firstAllIn)})` : "";
   const em: DiscordEmbed = {
     title: `${tag ? tag + " " : ""}#${rank} · ${l.year} Toyota Sienna ${l.trim} AWD`.slice(0, 256),
     url: l.url,
-    description: `**${usd(l.allIn)} all-in**${was} · ${l.miles.toLocaleString("en-US")} mi · ${paint}${blueGreen ? "" : " (repaint)"}`,
-    color: /green|cypress/i.test(`${paint} ${l.colorGeneric}`) ? 0x2e8b57 : blueGreen ? 0x2f6fd6 : 0x8a8f98,
+    description: `**${usd(l.allIn)} all-in**${was} · ${l.miles.toLocaleString("en-US")} mi · ${paint}`,
+    color: 0x2f6fd6,
     fields: [
       { name: "Year", value: String(l.year), inline: true },
       { name: "Trim", value: `${l.trim || "unknown"}\n*from ${l.trimSource ?? "listing"}${e.trimNote ? `; ${e.trimNote}` : ""}*`.slice(0, 1024), inline: true },
       { name: "Mileage", value: `${l.miles.toLocaleString("en-US")} mi`, inline: true },
-      { name: "Colour", value: `${paint}${blueGreen ? "" : `\n+${usd(REPAINT_USD)} est. repaint`}`.slice(0, 1024), inline: true },
+      { name: "Colour", value: paint.slice(0, 1024), inline: true },
       { name: "All-in price", value: `${usd(l.allIn)}\n${l.priceNote}`.slice(0, 1024), inline: true },
       { name: "Value score", value: `${usd(v.effective)}\n${valueNote(e)}`.slice(0, 1024), inline: true },
       ...(historyText(l) ? [{ name: "History", value: historyText(l).slice(0, 1024), inline: true }] : []),
@@ -1029,36 +975,20 @@ function rankLine(it: InvItem, rank: number, marker: string): string {
     + ` · ${whereText(l, true)}${dealText(l) ? ` · **${dealText(l)}**` : ""} · value ${usd(siennaValue(entryOf(it)).effective)}`;
 }
 
-/** A 2021+ Sienna with green paint (the nationwide green tracker). */
+/** A 2021+ Sienna with green paint (the sales history's `green` column). */
 export const isGreenSienna = (l: Listing): boolean =>
   familyOf(l) === "sienna" && l.year >= YEAR_MIN.sienna && GREEN.test(`${l.paint ?? ""} ${l.colorGeneric}`);
 
-/** Days between listing (the source's date, else first sighting) and the last sighting. */
-const daysListed = (it: InvItem): number =>
-  Math.max(0, Math.round((Date.parse(it.lastSeen) - Date.parse(it.listing.listedAt ?? it.firstSeen)) / 86_400_000));
-
-/** One green-tracker line: "[2024 XLE AWD](url) $47,499 · 30,177 mi · Cypress · VA · cars.com". */
-function greenLine(it: InvItem): string {
-  const l = it.listing;
-  const awd = drivetrainOk(l, "sienna") ? "AWD" : "FWD";
-  const state = l.sellerLoc?.state ?? (l.source === "Carvana" ? "Carvana" : "?");
-  return `[${l.year} ${l.trim || "?"} ${awd}](${l.url}) ${usd(lastPrice(it))} · ${l.miles.toLocaleString("en-US")} mi · ${l.paint ?? l.colorGeneric} · ${state} · ${l.source}`;
-}
-
-/** What else a post reports besides the ranking: green Siennas listed/sold, source health. */
+/** What else a post reports besides the ranking: source health. */
 export interface DiscordExtras {
-  greenNew: InvItem[];
-  greenSold: InvItem[];
   health: { failing: string[]; recovered: string[] };
 }
 
 /**
  * Post to Discord only when the Sienna picture changed: a Sienna matched for the first time, got
- * cheaper, sold, or the top of the ranking moved; a green Sienna was listed or sold anywhere in the
- * US; or a search started failing or recovered. Each post carries the reranked list (▲/▼ against
- * the previous post), a green-tracker embed when there is green news, and a full embed per new or
- * cheaper Sienna. Posts ping only for a new or cheaper match, a new green AWD Sienna, or a search
- * that just started failing; the rest go out with SUPPRESS_NOTIFICATIONS. `force` posts regardless.
+ * cheaper, sold, or the top of the ranking moved; or a search started failing or recovered. Each
+ * post carries the reranked list (▲/▼ against the previous post) and a full embed per new or
+ * cheaper Sienna. Posts ping only for a new or cheaper match or a search that just started failing; the rest go out with SUPPRESS_NOTIFICATIONS. `force` posts regardless.
  */
 async function postDiscord(inv: Inventory, ch: Changes, force: boolean, extras: DiscordExtras): Promise<void> {
   const url = process.env.DISCORD_WEBHOOK_URL ?? (existsSync(DISCORD_URL_PATH) ? readFileSync(DISCORD_URL_PATH, "utf8").trim() : "");
@@ -1072,10 +1002,10 @@ async function postDiscord(inv: Inventory, ch: Changes, force: boolean, extras: 
   const sold = ch.gone.filter((it) => prev.includes(it.vin));
   const topNow = vins.slice(0, DISCORD_RANK_LINES).join();
   const reordered = topNow !== prev.slice(0, DISCORD_RANK_LINES).join();
-  const { greenNew, greenSold, health } = extras;
+  const { health } = extras;
   const healthNews = health.failing.length + health.recovered.length > 0;
-  if (!force && !fresh.length && !sold.length && !reordered && !greenNew.length && !greenSold.length && !healthNews) {
-    log("discord: no new, cheaper or sold Siennas, no green news, no health change and the ranking didn't move; not posted");
+  if (!force && !fresh.length && !sold.length && !reordered && !healthNews) {
+    log("discord: no new, cheaper or sold Siennas, no health change and the ranking didn't move; not posted");
     return;
   }
 
@@ -1094,7 +1024,7 @@ async function postDiscord(inv: Inventory, ch: Changes, force: boolean, extras: 
     title: `Sienna ranking: ${ranked.length} used AWD XLE/Woodland/XSE/Limited under ${usd(CAP_ALL_IN)} all-in`.slice(0, 256),
     description,
     color: 0x2f6fd6,
-    footer: { text: `Ranked by all-in + ${MI_SALES_TAX * 100}% tax + $${VALUE_PER_MILE}/mi + used share of each Toyota warranty (${WARRANTY_GATES.map((g) => `${g.name} ${g.years}yr/${g.miles / 1000}k ${usd(g.penalty)}`).join(", ")}; Toyota CPO: 12mo/12k comprehensive, powertrain ${TOYOTA_CPO.powertrain.years}yr/${TOYOTA_CPO.powertrain.miles / 1000}k) + model-year resale discount (${Object.entries(RESALE_BY_MODEL_YEAR).filter(([, v]) => v).map(([y, v]) => `${y} ${usd(v)}`).join(", ")}) + history (accident +${usd(HISTORY_PENALTY.accident)}, unknown +${usd(HISTORY_PENALTY.accidentUnknown)}, 2+ owners +${usd(HISTORY_PENALTY.notOneOwner)}, rental/fleet +${usd(HISTORY_PENALTY.notPersonalUse)}, title not clean +${usd(HISTORY_PENALTY.titleNotClean)}) + ${usd(REPAINT_USD)} if not blue/green − grade premium over XLE (${Object.entries(TRIM_CREDIT).filter(([, v]) => v).map(([g, v]) => `${g} ${usd(v)}`).join(", ")}); over ${SIENNA_MAX_MILES / 1000}k mi excluded · ▲▼ = places moved since the last post`.slice(0, 2048) },
+    footer: { text: `Ranked by all-in + ${MI_SALES_TAX * 100}% tax + $${VALUE_PER_MILE}/mi + used share of each Toyota warranty (${WARRANTY_GATES.map((g) => `${g.name} ${g.years}yr/${g.miles / 1000}k ${usd(g.penalty)}`).join(", ")}; Toyota CPO: 12mo/12k comprehensive, powertrain ${TOYOTA_CPO.powertrain.years}yr/${TOYOTA_CPO.powertrain.miles / 1000}k) + model-year resale discount (${Object.entries(RESALE_BY_MODEL_YEAR).filter(([, v]) => v).map(([y, v]) => `${y} ${usd(v)}`).join(", ")}) + history (accident +${usd(HISTORY_PENALTY.accident)}, unknown +${usd(HISTORY_PENALTY.accidentUnknown)}, 2+ owners +${usd(HISTORY_PENALTY.notOneOwner)}, rental/fleet +${usd(HISTORY_PENALTY.notPersonalUse)}, title not clean +${usd(HISTORY_PENALTY.titleNotClean)}) − grade premium over XLE (${Object.entries(TRIM_CREDIT).filter(([, v]) => v).map(([g, v]) => `${g} ${usd(v)}`).join(", ")}); over ${SIENNA_MAX_MILES / 1000}k mi excluded · ▲▼ = places moved since the last post`.slice(0, 2048) },
   };
   const carEmbeds = fresh.slice(0, DISCORD_MAX_CAR_EMBEDS)
     .map((it) => siennaEmbed(entryOf(it), vins.indexOf(it.vin) + 1, ch.newMatches.has(it.vin) ? "🆕" : "⬇️"));
@@ -1104,30 +1034,14 @@ async function postDiscord(inv: Inventory, ch: Changes, force: boolean, extras: 
     const ok = await fetch(em.image.url, { method: "HEAD" }).then((r) => r.ok, () => false);
     if (!ok) delete em.image;
   }));
-  const greenLines = [
-    ...greenNew.map((it) => `🟢 **listed** ${greenLine(it)}`),
-    ...greenSold.map((it) => `⚪ **sold/delisted** ${greenLine(it)} · ${daysListed(it)} d listed`),
-  ];
-  let greenText = "";
-  for (const line of greenLines) { if (greenText.length + line.length + 1 > 4000) { greenText += "\n…more in analysis.md"; break; } greenText += (greenText ? "\n" : "") + line; }
-  const greenEmbed: DiscordEmbed[] = greenLines.length ? [{
-    title: `Green Siennas (US, any trim or price): ${greenNew.length} listed, ${greenSold.length} sold or delisted`,
-    description: greenText, color: 0x2e8b57,
-  }] : [];
-  const embeds = [rankingEmbed, ...greenEmbed, ...carEmbeds];
+  const embeds = [rankingEmbed, ...carEmbeds];
   // Discord rejects the whole message when the embeds' text passes 6000 characters; drop cars from the end.
   const total = (): number => embeds.reduce((n, em) => n + embedChars(em), 0);
-  while (embeds.length > 1 + greenEmbed.length && total() > 6000) embeds.pop();
-  // Ranking + green alone can still pass 6000: cut whole green lines rather than lose the embed.
-  const over = total() - 6000;
-  if (over > 0 && greenEmbed.length) {
-    greenEmbed[0].description = greenText.slice(0, Math.max(0, greenText.length - over - 40)).replace(/\n[^\n]*$/, "") + "\n…more in analysis.md";
-  }
+  while (embeds.length > 1 && total() > 6000) embeds.pop();
 
   const newCount = fresh.filter((it) => ch.newMatches.has(it.vin)).length;
   const summary = [
     newCount && `${newCount} new`, fresh.length - newCount && `${fresh.length - newCount} cheaper`, sold.length && `${sold.length} sold`,
-    greenNew.length && `${greenNew.length} green listed`, greenSold.length && `${greenSold.length} green sold`,
   ].filter(Boolean).join(", ") || (reordered ? "ranking changed" : healthNews ? "source health" : "current ranking");
   const unknownTrim = currentMatches(inv).filter((it) => familyOf(it.listing) === "sienna" && !it.listing.trim.trim() && !isNewCar(it.listing));
   const failing = unhealthy(inv);
@@ -1136,7 +1050,7 @@ async function postDiscord(inv: Inventory, ch: Changes, force: boolean, extras: 
     + (unknownTrim.length ? `\nNot ranked (trim unknown): ${unknownTrim.map((it) => `[${it.listing.year} ${usd(it.listing.allIn)}](<${it.listing.url}>)`).join(", ")}.` : "")
     + (failing.length ? `\n⚠️ Failing ${HEALTH_ALERT_AFTER}+ runs in a row (their cars are kept as last seen): ${failing.map(([k, h]) => `${k} since ${h.failingSince?.slice(5, 16).replace("T", " ")} UTC (${(h.lastError ?? "").slice(0, 80)})`).join("; ")}` : "")
     + (health.recovered.length ? `\n✅ Working again: ${health.recovered.join(", ")}` : "");
-  const ping = fresh.length > 0 || health.failing.length > 0 || greenNew.some((it) => drivetrainOk(it.listing, "sienna"));
+  const ping = fresh.length > 0 || health.failing.length > 0;
   const body = JSON.stringify({
     username: "Sienna watch", content: content.slice(0, 2000), embeds,
     allowed_mentions: { parse: [] },
@@ -1236,7 +1150,7 @@ const HISTORY_FALSE_AFTER = 2;
 const loadFlags = (): HistoryFlags => (existsSync(HISTORY_FLAGS_PATH) ? JSON.parse(readFileSync(HISTORY_FLAGS_PATH, "utf8")) : {});
 
 /** Read every results page of a cars.com search (up to maxPages); complete = nothing left unread. */
-async function readCars(s: CarsSearch, origin: Origin, extra: Record<string, string> = {}, maxPages = s.maxPages ?? CARS_MAX_PAGES): Promise<{ listings: Listing[]; complete: boolean }> {
+async function readCars(s: CarsSearch, origin: Origin, extra: Record<string, string> = {}, maxPages = CARS_MAX_PAGES): Promise<{ listings: Listing[]; complete: boolean }> {
   const id = `${s.id ?? s.slug}@${origin}`;
   const listings: Listing[] = [];
   let pages = 1, complete = true;
@@ -1483,9 +1397,9 @@ async function main(): Promise<void> {
           seen.push(...r.listings);
           total = r.totalPages;
           if (r.deliverTo !== "unknown") deliverTo = r.deliverTo;
-        } while (++page <= Math.min(total, 6));
-        if (total <= 6) okSearches.add(s.id);
-        else log(`${s.id}: ${total} pages, first 6 read`);
+        } while (++page <= Math.min(total, s.maxPages ?? CARVANA_MAX_PAGES));
+        if (total <= (s.maxPages ?? CARVANA_MAX_PAGES)) okSearches.add(s.id);
+        else log(`${s.id}: ${total} pages, first ${s.maxPages ?? CARVANA_MAX_PAGES} read`);
       } catch (e) { errors.push(s.id); log(`ERROR ${s.id}: ${(e as Error).message}`); }
     }
   }
@@ -1540,9 +1454,9 @@ async function main(): Promise<void> {
   } finally {
     if (phone.p) await (await phone.p.catch(() => null))?.close();
   }
-  // Build records (JD Power, builds.ts) for 2021+ Siennas: matches first, then green ones.
+  // Build records (JD Power, builds.ts) for 2021+ Siennas, matches first.
   if (!only || only === "extra") {
-    const order = (e: { l: Listing; v: Verdict }): number => (e.v.ok ? 0 : isGreenSienna(e.l) ? 1 : 2);
+    const order = (e: { l: Listing; v: Verdict }): number => (e.v.ok ? 0 : 1);
     const siennas = [...best.values()].filter((e) => familyOf(e.l) === "sienna" && e.l.year >= YEAR_MIN.sienna).sort((a, b) => order(a) - order(b));
     try { await fetchBuilds(siennas.map((e) => e.l.vin), USER_AGENT, log); } catch (e) { log(`builds: ${(e as Error).message}`); }
   }
@@ -1562,9 +1476,6 @@ async function main(): Promise<void> {
   const health = updateHealth(inv, okSearches, new Map(errors.map((k) => [k, errorText.get(k) ?? errorText.get(k.split("@")[0]) ?? "failed"])), now);
   for (const k of health.failing) log(`HEALTH ${k}: failed ${HEALTH_ALERT_AFTER} runs in a row`);
   const matches = currentMatches(inv);
-  // New cars are recorded (history.db, analysis.md) but not posted.
-  const greenNew = [...ch.seenNew].map((v) => inv.items[v]).filter((it) => it && isGreenSienna(it.listing) && !isNewCar(it.listing));
-  const greenSold = ch.goneAll.filter((it) => isGreenSienna(it.listing) && !isNewCar(it.listing));
 
   const md = render(matches.map(entryOf), ch.newMatches, ch.drops, ch.gone.map(entryOf), pending, errors, deliverTo);
   writeFileSync(OUT_PATH, md);
@@ -1580,7 +1491,7 @@ async function main(): Promise<void> {
   const counts = Object.values(inv.items).reduce((m, it) => m.set(it.status, (m.get(it.status) ?? 0) + 1), new Map<string, number>());
   const bySource = seen.reduce((m, l) => m.set(l.searchId, (m.get(l.searchId) ?? 0) + 1), new Map<string, number>());
   log(`seen ${seen.length} (${best.size} VINs), matches ${matches.length}, new ${ch.newMatches.size}, drops ${ch.drops.size}, gone ${ch.gone.length}, untracked ${ch.untracked}, back ${ch.back.size}, pending ${pending.length}, `
-    + `green listed ${greenNew.length} sold ${greenSold.length}, inventory ${JSON.stringify(Object.fromEntries(counts))}, `
+    + `inventory ${JSON.stringify(Object.fromEntries(counts))}, `
     + `by search ${JSON.stringify(Object.fromEntries(bySource))}, errors [${errors.join(",")}]; rejected ${JSON.stringify(Object.fromEntries(rejected))}`);
 
   // Phone notification for used cars only (new ones are recorded, not announced).
@@ -1597,7 +1508,7 @@ async function main(): Promise<void> {
     await notify(`Car watch: ${usedNew.length} new, ${usedDrops.length} cheaper`, lines.slice(0, 8).join("\n"));
   }
   // Partial (--only) runs would post a half-refreshed list, so they skip Discord.
-  if (!args.has("--no-discord") && !only) await postDiscord(inv, ch, args.has("--discord-now"), { greenNew, greenSold, health });
+  if (!args.has("--no-discord") && !only) await postDiscord(inv, ch, args.has("--discord-now"), { health });
   saveInventory(INVENTORY_PATH, inv);
   writePage(inv);
 
@@ -1683,7 +1594,7 @@ function pageRows(inv: Inventory): PageRow[] {
       vin: it.vin, status: it.status, pending: l.pending,
       firstSeen: it.firstSeen, firstMatched: it.firstMatched ?? null, lastSeen: it.lastSeen, goneAt: it.goneAt ?? null, untracked: it.untracked ?? false,
       prices: it.prices, ok: it.verdict.ok, reason: it.verdict.reason, family: it.verdict.family ?? familyOf(l), seating: it.verdict.seating,
-      notes: [it.verdict.colorNote, it.verdict.trimNote, l.trimSource && l.trimSource !== "listing" ? `trim from ${l.trimSource}` : "",
+      notes: [it.verdict.trimNote, l.trimSource && l.trimSource !== "listing" ? `trim from ${l.trimSource}` : "",
         l.alsoOn?.length ? `also on ${l.alsoOn.join(", ")}` : "", historyText(l),
         l.listedAt ? `listed since ${l.listedAt.slice(0, 10)}` : ""].filter(Boolean),
       year: l.year, make: l.make, model: l.model, trim: l.trim, paint: l.paint ?? (l.colorGeneric || "colour not stated"),

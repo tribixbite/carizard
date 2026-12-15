@@ -9,8 +9,8 @@
  *             cars.com result sets vary run to run, so one absence is not a sale, and a car also
  *             on Edmunds (every 3 h) isn't counted missing by the hourly runs that skip Edmunds.
  *  - gone:    absent GONE_AFTER_MISSES successful runs in a row; pruned after PRUNE_GONE_DAYS.
- *             Also, with `untracked` set, a car that no search covers any more (its filters were
- *             narrowed, e.g. a colour dropped): it wasn't sold, so it isn't counted as a sale.
+ *             Also, with `untracked` set, a car that no search covers any more (its search was
+ *             retired, or its filters narrowed): it wasn't sold, so it isn't counted as a sale.
  * A VIN only counts as "new" the first time it ever passes the criteria, so a listing that drops
  * out of one scrape and comes back is not re-announced.
  */
@@ -111,7 +111,7 @@ interface LegacyState {
   lastRun: string | null;
   matches: Record<string, {
     firstSeen: string; lastSeen: string; firstAllIn: number; lastAllIn: number; listing: Listing;
-    seating: string; colorNote: string; trimNote?: string;
+    seating: string; colorNote?: string; trimNote?: string;
   }>;
 }
 
@@ -133,7 +133,7 @@ export function loadInventory(path: string, legacyPath: string, family: (l: List
     inv.items[vin] = {
       vin, firstSeen: e.firstSeen, lastSeen: e.lastSeen, firstMatched: e.firstSeen, status: "active", missedRuns: 0,
       listing: e.listing, prices,
-      verdict: { ok: true, reason: "", family: family(e.listing), seating: e.seating, colorNote: e.colorNote, trimNote: e.trimNote ?? "" },
+      verdict: { ok: true, reason: "", family: family(e.listing), seating: e.seating, trimNote: e.trimNote ?? "" },
     };
   }
   return inv;
@@ -150,8 +150,8 @@ export function saveInventory(path: string, inv: Inventory): void {
  * @param searchOk Whether a search key ran completely this run. A listing counts as missing only
  *                 when every search that has listed it recently did; otherwise it is left as is.
  * @param judge    Re-judges unseen items so criteria changes apply to the whole inventory.
- * @param covers   Whether a search's current filters still take in a listing. An unseen car that
- *                 none of its searches covers is ended as untracked at once, without a sale.
+ * @param covers   Whether a search still runs and its filters still take in a listing. An unseen
+ *                 car that none of its searches covers is ended as untracked at once, without a sale.
  */
 export function reconcile(
   inv: Inventory,

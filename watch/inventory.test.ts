@@ -10,8 +10,8 @@ const listing = (vin: string, allIn: number, extra: Partial<Listing> = {}): List
   priceNote: "", seller: "Dealer", distanceMi: 10, origin: "GRR", inRadius: true, url: `https://x/${vin}`,
   img: null, seatImg: null, seatingCapacity: null, pending: false, ...extra,
 });
-const ok: Verdict = { ok: true, reason: "", family: "sienna", seating: "7", colorNote: "", trimNote: "" };
-const no: Verdict = { ok: false, reason: "Sienna trim", family: "sienna", seating: "7", colorNote: "", trimNote: "" };
+const ok: Verdict = { ok: true, reason: "", family: "sienna", seating: "7", trimNote: "" };
+const no: Verdict = { ok: false, reason: "Sienna trim", family: "sienna", seating: "7", trimNote: "" };
 const judgeOk = (): Verdict => ok;
 const allOk = (): boolean => true;
 let hour = 0;

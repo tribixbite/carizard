@@ -14,7 +14,7 @@ const listing = (vin: string, allIn: number, extra: Partial<Listing> = {}): List
   priceNote: "", seller: "Dealer", distanceMi: 400, origin: "GRR", inRadius: false, url: `https://x/${vin}`,
   img: null, seatImg: null, seatingCapacity: null, pending: false, sellerLoc: { state: "OH" }, ...extra,
 });
-const ok: Verdict = { ok: true, reason: "", family: "sienna", seating: "7", colorNote: "", trimNote: "" };
+const ok: Verdict = { ok: true, reason: "", family: "sienna", seating: "7", trimNote: "" };
 const rules: HistoryRules = { family: () => "sienna", awd: () => true, green: () => true, toyotaCpo: () => false };
 const KEY = "toyota-sienna-green-us@GRR";
 let hour = 0;
